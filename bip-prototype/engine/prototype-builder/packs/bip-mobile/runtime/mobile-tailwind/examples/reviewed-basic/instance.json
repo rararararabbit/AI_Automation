@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "name": "reviewed-basic",
+  "productionContract": "production-contract.json",
+  "entry": "expense",
+  "now": "2026-09-13T09:30:00+08:00",
+  "datasets": {
+    "expenses": []
+  },
+  "pages": [
+    {
+      "key": "expense",
+      "reviewPage": "设备费用",
+      "mode": "mobile-detail-edit",
+      "title": "设备费用",
+      "dataset": "expenses",
+      "fields": [
+        {
+          "key": "Amount",
+          "label": "金额",
+          "type": "number",
+          "required": true,
+          "default": 0
+        },
+        {
+          "key": "Remark",
+          "label": "备注",
+          "type": "textarea"
+        }
+      ],
+      "listFields": [],
+      "requiredActions": [
+        "save",
+        "cancel"
+      ]
+    }
+  ]
+}

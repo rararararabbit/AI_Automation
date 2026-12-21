@@ -1,0 +1,206 @@
+{
+  "schemaVersion": "yondesign.memory-views/v1",
+  "sourceStoreSha256": "d3d389406c2864159a9c19f6679b8d5120f66adb7e6c3dc580461a3a86ade177",
+  "files": [
+    {
+      "path": "graph/edges.json",
+      "sha256": "69e1714f998b58c34ab918079de09de28ff5e69ccb38f15d72dc8a98296e82bd",
+      "bytes": 4161
+    },
+    {
+      "path": "graph/nodes.json",
+      "sha256": "4dda34eef7a799f318f77015f206563e34a8c5a6aabf6f3bce2209577681cf05",
+      "bytes": 17898
+    },
+    {
+      "path": "graph/summary.json",
+      "sha256": "c0afd60455d632395693066c04279b3bfe379ea8c6fcea66fedb434920e43486",
+      "bytes": 236
+    },
+    {
+      "path": "reports/gaps.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "reports/gaps.md",
+      "sha256": "65d36c57aec286dfe13e43829966a515bf15a2daa5f418746e24b678cf58ae7e",
+      "bytes": 23
+    },
+    {
+      "path": "reports/hotspots.json",
+      "sha256": "89d9b5ba50142fb010a792e6bae8cdf57c042317bc7d61f1c5248532544c8f24",
+      "bytes": 1047
+    },
+    {
+      "path": "reports/hotspots.md",
+      "sha256": "3198dcdd0a30a14a318883215f2d8723e1609e5f7bbe49fd049f028fb9b21edd",
+      "bytes": 1071
+    },
+    {
+      "path": "reports/promotion-candidates.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "reports/promotion-candidates.md",
+      "sha256": "db2cce99a043182ea17749fd5e7bb17796c6e9fc06b892f9dc9d1e0954fa17a0",
+      "bytes": 39
+    },
+    {
+      "path": "reports/recent-changes.json",
+      "sha256": "eb894794bfcdbb2bdf4d96d7f092ff51e0362f94cb66ae7edb76df708710c7ed",
+      "bytes": 590
+    },
+    {
+      "path": "reports/recent-changes.md",
+      "sha256": "3b79e6d7dd15a291cd0e06237edc7407cb70ff76ad416ca5ceec1bb46e4b916f",
+      "bytes": 620
+    },
+    {
+      "path": "source-store.json",
+      "sha256": "d3d389406c2864159a9c19f6679b8d5120f66adb7e6c3dc580461a3a86ade177",
+      "bytes": 18049
+    },
+    {
+      "path": "sources/manifest.json",
+      "sha256": "316b6be52a2648e7b3bdcf745a0bde8225cfd770fee51d4cc90866c2cfcbe765",
+      "bytes": 14803
+    },
+    {
+      "path": "wiki/index.md",
+      "sha256": "86767da10fce60c27e1c3a3d7d26700028fcc90686c8bd0fbe24da388f727ecf",
+      "bytes": 1943
+    },
+    {
+      "path": "wiki/log.md",
+      "sha256": "1fb4b044ad90fadb5981a726576b448eb2212869881da39cfb177202b67f7ac1",
+      "bytes": 378
+    },
+    {
+      "path": "wiki/pages/component--DataForm.md",
+      "sha256": "41da236cdfa624f3d4cf75990fbb0761747df0d4166c69c8fa10e9b0018d14a3",
+      "bytes": 308
+    },
+    {
+      "path": "wiki/pages/component--DataTable.md",
+      "sha256": "79d49ed04271cf8435cc7be0dee898dda776697baf539b624bef385ab1c1b78c",
+      "bytes": 312
+    },
+    {
+      "path": "wiki/pages/component--EditTable.md",
+      "sha256": "fd615e8c70438f2dfb98ce221f3087c6aa551a49833ed86df358ef48609f79a0",
+      "bytes": 312
+    },
+    {
+      "path": "wiki/pages/component--SearchForm.md",
+      "sha256": "9ec0218286435151027dc98b9057a4a48b83690103b09345e60ffde24d656050",
+      "bytes": 316
+    },
+    {
+      "path": "wiki/pages/component--Workbench.md",
+      "sha256": "08ed5591ccd491527fbf5cc0e9387bd19e2ba8ce4ef73431b853eb7dbc302887",
+      "bytes": 312
+    },
+    {
+      "path": "wiki/pages/component--field-number.md",
+      "sha256": "bfff75b1ba1a09820c36ece9e3227fea90109924fc5377acd06af1a5928fdd2c",
+      "bytes": 324
+    },
+    {
+      "path": "wiki/pages/component--field-select.md",
+      "sha256": "f25134028ca769eb41337aa2061a6ca59cecca7abc974e0be10daabd3f7945f9",
+      "bytes": 324
+    },
+    {
+      "path": "wiki/pages/component--field-text.md",
+      "sha256": "ee94ba4e5d83d9804815e30c81e643d24619952b002e9fdf02af7a77d55402ad",
+      "bytes": 316
+    },
+    {
+      "path": "wiki/pages/component--field-textarea.md",
+      "sha256": "504008294b60e286eb71f0992d9d2991bc4d7b73bd6440d51061dd26c2f77e07",
+      "bytes": 332
+    },
+    {
+      "path": "wiki/pages/evidence--run-2026-12-17T02-53-46-909Z-acd8c0.build.md",
+      "sha256": "42b41a2dc6e22ac000ef8073b43876529032bbc77a914cbe1454a206a7ca8371",
+      "bytes": 615
+    },
+    {
+      "path": "wiki/pages/mode--detail.md",
+      "sha256": "b88c8b8ff8e8e9ed55f6a016f57cdcce5e881c59cd776c1b06df098fa1a6c49c",
+      "bytes": 574
+    },
+    {
+      "path": "wiki/pages/mode--edit.md",
+      "sha256": "1789a18b12c4173dc4e738611906e03d5ee507917d78ce0b12ea3618a052bf1f",
+      "bytes": 419
+    },
+    {
+      "path": "wiki/pages/mode--list.md",
+      "sha256": "5745b555e657f65ed0246e6da66ae2aae831990543c72e5c239ac43fb0a87335",
+      "bytes": 565
+    },
+    {
+      "path": "wiki/pages/mode--workbench.md",
+      "sha256": "62bc51f1e1a072afc102f6eaebe7cd5443bad6242c8f9b0ae08fb70cd68209a7",
+      "bytes": 440
+    },
+    {
+      "path": "wiki/pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationFlowDetail.md",
+      "sha256": "6d4a6f5dbe5824d9ff38e6873aa09329f24be8227b372afdd7912e0d6637881c",
+      "bytes": 649
+    },
+    {
+      "path": "wiki/pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationFlowEdit.md",
+      "sha256": "bafb9013834bc2fd9ba0fdabbe474f6c837fd51d3200c834c93c8e626c10b1ea",
+      "bytes": 643
+    },
+    {
+      "path": "wiki/pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationFlowList.md",
+      "sha256": "4eb215145d15bf6ace49b2674c30a50584704150d006b3c1bda102c1b6443a62",
+      "bytes": 641
+    },
+    {
+      "path": "wiki/pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationHome.md",
+      "sha256": "5a7938aeb088eaffa0af3c509d1b5378160988d470f033acfba14b0c916914c2",
+      "bytes": 644
+    },
+    {
+      "path": "wiki/pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationRunList.md",
+      "sha256": "07ac01ad698df15225656fe79a61d357b912dceb576ab5a86c75ba4a308f5e27",
+      "bytes": 632
+    },
+    {
+      "path": "wiki/pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.RunLogDetail.md",
+      "sha256": "d06fb23b03778e2f048ac38b06233321137caf1fac95ef844c4db7820d9892c2",
+      "bytes": 619
+    },
+    {
+      "path": "wiki/pages/source--source-3c67dc5a29efee92.md",
+      "sha256": "0295ee3372fd0dc5e0ab4d78246220a519e8b6deff60a7ed8c82524450cbfc6a",
+      "bytes": 4829
+    },
+    {
+      "path": "wiki/pages/source--source-959138d7180dde6c.md",
+      "sha256": "e8eca51e87c881a5a6db7426dec18e925770cc7c152701d31c3958d017f31ef3",
+      "bytes": 4619
+    },
+    {
+      "path": "wiki/pages/source--source-aae604b461e18ccd.md",
+      "sha256": "f899721005be77d8c8d0588ea6f071f16d7c72de56c38a60a6394cf17704ccba",
+      "bytes": 9474
+    },
+    {
+      "path": "wiki/pages/source--source-e3fae78dd0618b38.md",
+      "sha256": "a96dcd975664d73ca4afa84b3af0599a2f9c02d19e44cbf21d85e96a5036fed4",
+      "bytes": 9386
+    },
+    {
+      "path": "wiki/pages/workflow_run--run-2026-12-17T02-53-46-909Z-acd8c0.md",
+      "sha256": "cc975d0d71f4a2aa302047694d9bbfa59fa7f8a78ed4cf1954919adda962948a",
+      "bytes": 3988
+    }
+  ]
+}

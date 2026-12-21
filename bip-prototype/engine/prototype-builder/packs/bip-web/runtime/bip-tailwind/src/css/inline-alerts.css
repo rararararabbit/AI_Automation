@@ -1,0 +1,25 @@
+/* Official Tinpernext flat Alert; default design variant has no border, radius or shadow. */
+@layer components {
+ /* Only a declared page Alert participates in this viewport layout; the workbench host and other pages keep their own layout. */
+ body[data-inline-alert-page="true"] { @apply flex flex-col h-dvh min-h-0 overflow-hidden; }
+ body[data-inline-alert-page="true"]>[data-inline-alerts] { @apply flex-none; }
+ body[data-inline-alert-page="true"]>main { @apply flex-1 min-h-0 h-auto; }
+ [data-inline-alerts]:empty { @apply hidden; }
+ .bip-dialog-form>[data-inline-alerts] { @apply col-span-full min-w-0; }
+ .bip-inline-alert { @apply relative flex items-start justify-center border-0 rounded-none shadow-none py-3 pr-0 pl-2 text-[14px] leading-[20px]; border-color:transparent; box-shadow:none; }
+ .bip-inline-alert-icon { @apply self-start flex-none ml-1 mr-2 p-0 text-[18px] leading-[20px]; }
+ .bip-inline-alert-icon .bip-standard-icon { @apply w-[18px] h-[20px] text-[18px] leading-[20px] !important; }
+ .bip-inline-alert-content { @apply flex-1 min-w-0 text-[14px] font-normal text-[#111827]; }
+ .bip-inline-alert-message { @apply text-[14px] leading-[20px] font-normal break-words; overflow-wrap:anywhere; }
+ .bip-inline-alert-close { @apply self-start flex-none cursor-pointer font-bold mx-3 text-[#9ca3af] bg-transparent border-0 p-0 text-[12px] leading-[20px]; }
+ .bip-inline-alert-close .bip-standard-icon { @apply w-[12px] h-[20px] text-[12px] leading-[20px] !important; }
+ .bip-inline-alert-close:hover,.bip-inline-alert-close:focus { @apply text-[#4b5563]; }
+ .bip-inline-alert-info { @apply bg-[#eff6ff]; }
+ .bip-inline-alert-info .bip-inline-alert-icon { @apply text-[#3b82f6]; }
+ .bip-inline-alert-warning { @apply bg-[#fffbeb]; }
+ .bip-inline-alert-warning .bip-inline-alert-icon { @apply text-[#f59e0b]; }
+ .bip-inline-alert-error { @apply bg-[#fff1f2]; }
+ .bip-inline-alert-error .bip-inline-alert-icon { @apply text-[#ff3b30]; }
+ .bip-inline-alert-success { @apply bg-[#f0fdf4]; }
+ .bip-inline-alert-success .bip-inline-alert-icon { @apply text-[#10b981]; }
+}

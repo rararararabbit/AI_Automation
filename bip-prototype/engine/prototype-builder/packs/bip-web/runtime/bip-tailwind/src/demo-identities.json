@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "note": "演示人物、组织与头像全部为合成值，与任何真实人员无关。构建期从这里取值，不在源码里散落字面量。",
+  "people": {
+    "primary": "演示用户甲",
+    "secondary": "演示用户乙",
+    "approverA": "演示审批甲",
+    "approverB": "演示审批乙",
+    "collaborator": "演示协同",
+    "applicant": "演示申请人"
+  },
+  "orgs": {
+    "supplier": "演示供应商甲",
+    "supplierAlt": "演示供应商乙",
+    "department": "演示部门",
+    "sharedService": "演示共享中心"
+  },
+  "avatars": [
+    "assets/demo-avatar-a.svg",
+    "assets/demo-avatar-b.svg",
+    "assets/demo-avatar-c.svg",
+    "assets/demo-avatar-d.svg"
+  ],
+  "aliases": {
+    "王洁": "演示用户甲",
+    "张智旻": "演示用户乙",
+    "傅江云": "演示审批甲",
+    "刘玉": "演示审批乙",
+    "协同晓飞": "演示协同"
+  }
+}

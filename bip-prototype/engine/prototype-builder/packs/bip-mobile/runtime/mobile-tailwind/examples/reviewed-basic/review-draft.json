@@ -1,0 +1,72 @@
+{
+  "version": 2,
+  "terminal": "mobile",
+  "requirement": {
+    "file": "requirements.md"
+  },
+  "cleanedRequirement": {
+    "file": "cleaned.md"
+  },
+  "semanticReview": {
+    "status": "complete",
+    "method": "agent",
+    "reviewer": "BIP原型搭建",
+    "unresolved": [],
+    "findings": [],
+    "rules": []
+  },
+  "pages": [
+    {
+      "key": "expense",
+      "mode": "mobile-detail-edit",
+      "reviewPage": "设备费用",
+      "definition": {
+        "key": "expense",
+        "reviewPage": "设备费用",
+        "mode": "mobile-detail-edit",
+        "title": "设备费用",
+        "dataset": "expenses",
+        "fields": [
+          {
+            "key": "Amount",
+            "label": "金额",
+            "type": "number",
+            "required": true,
+            "default": 0
+          },
+          {
+            "key": "Remark",
+            "label": "备注",
+            "type": "textarea"
+          }
+        ],
+        "listFields": [],
+        "requiredActions": [
+          "save",
+          "cancel"
+        ]
+      },
+      "sourceQuote": "## 页面：设备费用\n移动端设备费用详情表单。Amount 金额必填，可编辑；Remark 备注可编辑。支持保存、取消。只生成这一页，数据集 expenses 采用 OrderNo 标识。",
+      "fieldEvidence": [
+        {
+          "key": "Amount",
+          "sourceQuote": "Amount 金额必填，可编辑"
+        },
+        {
+          "key": "Remark",
+          "sourceQuote": "Remark 备注可编辑"
+        }
+      ],
+      "actionEvidence": [
+        {
+          "key": "save",
+          "sourceQuote": "支持保存、取消"
+        },
+        {
+          "key": "cancel",
+          "sourceQuote": "支持保存、取消"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "yondesign.artefact/v1",
+  "id": "pack-sdk",
+  "kind": "sdk",
+  "version": "0.1.0",
+  "directory": "packages/pack-sdk",
+  "fileBasis": "发行选集：scripts/distribution-policy.mjs 的 selectReleaseFiles（磁盘遍历 ∩ 发行策略 ∩ 具名成员资格，Git 只标身份；冻结时改吃外置库存文件），排除本清单自身与四条历史宿主原件",
+  "entryBudget": 2000,
+  "requires": {
+    "artefacts": [
+      {
+        "id": "core",
+        "versionRange": "^0.1.0",
+        "path": "packages/core",
+        "reason": "index.mjs 从 Core 取 capability 信封的 schema 常量，Pack 侧的解析上界与 Core 同源"
+      }
+    ]
+  },
+  "fileCount": 2,
+  "totalBytes": 15328,
+  "contentDigest": "71d86d5ee3debccf9b65f452fd4d65816f45507473d0e24dc2d2e10ab01079e9",
+  "files": [
+    {
+      "path": "index.mjs",
+      "sha256": "091a386057cd0dd761906ef641cb31f678a9baf05ac29faae79fb6f866c81759",
+      "bytes": 12240
+    },
+    {
+      "path": "install-root.mjs",
+      "sha256": "8c1548cfdf39f6f48c96f43aabfe756a617611f35f8fe4e347b715551d7db91d",
+      "bytes": 3088
+    }
+  ]
+}

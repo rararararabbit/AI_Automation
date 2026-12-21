@@ -1,0 +1,14 @@
+{
+  "name": "mobile-tailwind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tinper-M 移动端离线交付包生产线（标准 Tailwind 链路，与 bip-tailwind 同构）",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "tokens": "node scripts/build-tokens.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

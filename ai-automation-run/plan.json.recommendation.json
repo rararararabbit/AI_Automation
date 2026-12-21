@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "status": "NEEDS_SEMANTIC_REVIEW",
+  "requirementSha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+  "terminal": "pc",
+  "planningLimits": [
+    {
+      "id": "detail-column-formula",
+      "scope": "PC 生产计划明细列",
+      "status": "SUPPORTED",
+      "note": "本地模拟支持原有明细两列非负乘法（两位小数），以及明确声明的同一明细行 2–16 个独立数值列精确求和（0–12 位、half-up、空项传播）。visibleWhen 的 header 作用域控制整列，row 只控制当前行单元格，不删除数据或隐式排除合计。条件计算可声明 formula.when/inactive:blank；原文明示的同一行选项分支可用 case-sum，分别保留求和和手填范围、逐句来源及金额精度，显隐和必填只作用于本行。规则必须带原文、逐项审查；不执行任意 JS 或依赖公式。sum:true 仍是纵向列汇总；entity.detailTotal 仍限两位行金额。",
+      "evidence": "workflows/document-line-items.md"
+    },
+    {
+      "id": "detail-column-minimum",
+      "scope": "PC 生产计划数字明细列",
+      "status": "SUPPORTED",
+      "note": "可编辑列继续按 min / exclusiveMin 做保存校验。标准详情的本实体只读数值列可用 min:0 及本字段的原文声明，在初始数据与通用导入时核对非负值。",
+      "evidence": "workflows/document-line-items.md"
+    },
+    {
+      "id": "local-receipt-link",
+      "scope": "标准 PC 生产计划的浏览器本地订单与收货模拟；不含组合布局或 reference-fidelity",
+      "status": "SUPPORTED",
+      "note": "在收货实体声明 receiptLink，显式映射订单实体/编码、来源订单字段、两侧明细来源、来源行 id 和数量字段，并附原文 sourceQuote。按已保存的合格收货量重算已收与剩余，拒收单独保留；验证非负与来源行归属，重复保存不重复累计。仅支持每个订单数据集对应一个收货数据集；未声明映射时不能以静态值冒充联动。订单实体可声明 detailTotal 汇总行金额；订单详情可在原生 tab 声明 relatedRecords 显示全部关联收货并返回原订单；receiptSummary 可映射合格/拒收合计。均须显式字段映射与原文依据，不含库存、审批等后台规则。",
+      "evidence": "workflows/local-receipt-link.md"
+    }
+  ],
+  "pages": [
+    {
+      "suggestedKey": "Page1",
+      "title": "自动化流程列表页",
+      "fieldSuggestions": [
+        {
+          "key": "field_h_d6315c5212",
+          "scope": "header",
+          "label": "流程编号",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 415,
+            "end": 419
+          },
+          "sourceQuote": "流程编号",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_a2d136b85f",
+          "scope": "header",
+          "label": "流程名称",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 420,
+            "end": 424
+          },
+          "sourceQuote": "流程名称",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_4f40d7021a",
+          "scope": "header",
+          "label": "业务域",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 425,
+            "end": 428
+          },
+          "sourceQuote": "业务域",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_fa115515ee",
+          "scope": "header",
+          "label": "触发方式",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 429,
+            "end": 433
+          },
+          "sourceQuote": "触发方式",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_11ca66d927",
+          "scope": "header",
+          "label": "流程状态",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 434,
+            "end": 438
+          },
+          "sourceQuote": "流程状态",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_36cbdaccd0",
+          "scope": "header",
+          "label": "运行次数",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 439,
+            "end": 443
+          },
+          "sourceQuote": "运行次数",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_ee3a431111",
+          "scope": "header",
+          "label": "成功率",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 444,
+            "end": 447
+          },
+          "sourceQuote": "成功率",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_ef93d4a546",
+          "scope": "header",
+          "label": "最近运行时间和负责人",
+          "semantic": "reference",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 448,
+            "end": 458
+          },
+          "sourceQuote": "最近运行时间和负责人",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION",
+          "pendingProperties": [
+            "referenceScenario"
+          ]
+        },
+        {
+          "key": "field_h_4ab8df24a0",
+          "scope": "header",
+          "label": "运行编号",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 916,
+            "end": 920
+          },
+          "sourceQuote": "运行编号",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_7cd58e3198",
+          "scope": "header",
+          "label": "所属流程",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 921,
+            "end": 925
+          },
+          "sourceQuote": "所属流程",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_db245b0abe",
+          "scope": "header",
+          "label": "触发来源",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 926,
+            "end": 930
+          },
+          "sourceQuote": "触发来源",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_8c3f54e2ba",
+          "scope": "header",
+          "label": "运行状态",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 931,
+            "end": 935
+          },
+          "sourceQuote": "运行状态",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_6732ff33a1",
+          "scope": "header",
+          "label": "开始时间",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 936,
+            "end": 940
+          },
+          "sourceQuote": "开始时间",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        },
+        {
+          "key": "field_h_96e994659d",
+          "scope": "header",
+          "label": "耗时和运行身份",
+          "semantic": "text",
+          "proposedType": "text",
+          "source": {
+            "kind": "text",
+            "start": 941,
+            "end": 948
+          },
+          "sourceQuote": "耗时和运行身份",
+          "basis": "原文明示列表列；类型、编辑范围和查询绑定仍须语义审查",
+          "review": "NEEDS_CONFIRMATION"
+        }
+      ],
+      "fieldInference": {
+        "basis": "原文明示标准列表字段，操作和查询仍待语义审查",
+        "pending": [
+          {
+            "code": "LIST_REFERENCE_BINDING_REVIEW",
+            "label": "最近运行时间和负责人",
+            "sourceQuote": "最近运行时间和负责人",
+            "message": "核对该字段的档案来源和展示结构；未确认的参照保持待审，不从对象名称推定树或表格。"
+          }
+        ],
+        "constraints": {
+          "inferredRequired": false,
+          "inferredUnique": false,
+          "inferredAutoNumber": false,
+          "inferredFormula": false
+        }
+      },
+      "kind": "list",
+      "template": "StandardListTinperTemplate",
+      "recipe": null,
+      "sourceQuote": "运行日志详情为只读。\n\n用于客户演示。\n\n本次保留 BIP 工作台外壳，使用工作台外壳交付。\n\n本次不生成业务流程图。\n\n制作 AI 自动化工作台首页，页面标题为 AI 自动化工作台，首页展示欢迎语、当前用户、待办与预警指标、关注指标、快捷应用、服务入口、区域统计、运行趋势、日程、公告和帮助中心。\n\n首页关注指标包括自动化流程总数、已发布流程数、草稿流程数、异常流程数和今日运行成功率。\n\n首页快捷应用包括自动化流程和运行记录两个入口，分别打开自动化流程列表和运行记录列表。\n\n首页服务入口包括流程治理服务和运行监控服务，流程治理服务提供采购高风险订单复核、员工任职自动分角色和库存低于安全库存自动补货入口，运行监控服务提供运行记录列表和失败运行日志入口。\n\n首页的欢迎语、当前用户、待办与预警指标、今日运行成功率、区域统计、运行趋势、日程、公告和帮助中心均为演示数据。\n\n制作自动化流程列表页，页面标题为自动化流程列表，字段有流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间和负责人，要能查询、高级查询和查看详情。\n\n流程状态包括已发布、草稿、异常和运行中。\n\n业务域包括采购管理、人力资源、库存管理、合同管理和考勤管理。\n\n制作自动化流程详情页，页面标题为自动化流程详情，展示基本信息（流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间、负责人、流程说明）和自动化契约（运行身份、数据范围、触发对象、写操作数量、幂等键、仿真通过率、发布门禁结论）。\n\n自动化流程详情页的页签包括节点清单、问题清单、仿真记录和版本与变更。\n\n节点清单的列有节点序号、节点名称、节点类型、节点说明和需求依据。\n\n问题清单的列有问题编号、问题类型、问题描述、影响范围和处理状态。\n\n仿真记录的列有仿真批次、样例数据、断言结果、覆盖边界和耗时。\n\n版本与变更的列有版本号、变更类型、变更说明、变更人和变更时间。\n\n自动化流程详情页支持编辑，自动化流程编辑页支持修改流程基本信息、节点清单和问题清单，编辑支持增行、删行，保存后跳转到详情页。\n\n制作运行记录列表页，页面标题为运行记录列表，字段有运行编号、所属流程、触发来源、运行状态、开始时间、耗时和运行身份，要能查询、高级查询和查看详情。\n\n运行状态包括成功、失败和运行中。\n\n运行日志详情页展示基本信息（运行编号、所属流程、触发来源、运行状态、开始时间、耗时、运行身份）和节点日志。\n\n节点日志的列有节点序号、节点名称、节点类型、执行状态、耗时、输入摘要、输出摘要和错误信息。\n\n初始8条自动化流程记录如下：\n- AF-2026-001，流程名称采购高风险订单复核，业务域采购管理，触发方式采购订单提交后，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人周敏。\n- AF-2026-002，流程名称员工任职自动分角色，业务域人力资源，触发方式任职变更单审核通过后，流程状态已发布，运行次数128，成功率99.2%，最近运行时间2026-12-20 09:12，负责人林岚。\n- AF-2026-003，流程名称员工离职权限回收，业务域人力资源，触发方式离职单生效后，流程状态已发布，运行次数64，成功率100%，最近运行时间2026-12-20 08:40，负责人林岚。\n- AF-2026-004，流程名称合同到期提醒，业务域合同管理，触发方式每天 09:00，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人陈默。\n- AF-2026-005，流程名称库存低于安全库存自动补货，业务域库存管理，触发方式库存变动，流程状态异常，运行次数212，成功率94.3%，最近运行时间2026-12-20 07:05，负责人陈默。\n- AF-2026-006，流程名称试用期到期转正提醒，业务域人力资源，触发方式每天 08:00，流程状态已发布，运行次数96，成功率100%，最近运行时间2026-12-20 08:00，负责人林岚。\n- AF-2026-007，流程名称月度考勤异常汇总，业务域考勤管理，触发方式每月 1 日 10:00，流程状态运行中，运行次数12，成功率100%，最近运行时间正在运行，负责人周敏。\n- AF-2026-008，流程名称采购申请超时催办，业务域采购管理，触发方式每小时，流程状态已发布，运行次数340，成功率98.8%，最近运行时间2026-12-20 10:00，负责人周敏。\n\n初始4条运行记录如下：\n- RUN-8821，所属流程员工任职自动分角色，触发来源任职变更单 HR-20261220-0117，运行状态成功，开始时间2026-12-20 09:12，耗时861 毫秒，运行身份发起人。\n- RUN-8790，所属流程员工任职自动分角色，触发来源任职变更单 HR-20261220-0114，运行状态成功，开始时间2026-12-20 08:40，耗时842 毫秒，运行身份发起人。\n- RUN-8654，所属流程员工任职自动分角色，触发来源任职变更单 HR-20261219-0089，运行状态失败，开始时间2026-12-19 07:05，耗时6214 毫秒，运行身份发起人。\n- RUN-8702，所属流程库存低于安全库存自动补货，触发来源库存变动 20261220-0705，运行状态失败，开始时间2026-12-20 07:05，耗时3120 毫秒，运行身份发起人。\n\n各条记录的自动化契约、流程说明以及节点清单、问题清单、仿真记录、版本与变更和节点日志明细行均为演示数据。",
+      "ambiguity": [
+        "同段包含列表与详情/编辑，应拆成页面单元而非只选一个模板"
+      ]
+    }
+  ],
+  "deliveryScope": {
+    "version": 1,
+    "scope": "document",
+    "kinds": [
+      "document"
+    ],
+    "requests": [
+      {
+        "kind": "document",
+        "sourceQuote": "制作自动化流程列表页，页面标题为自动化流程列表，字段有流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间和负责人，要能查询、高级查询和查看详情"
+      }
+    ],
+    "rejected": [],
+    "explicitCombined": false,
+    "pending": []
+  },
+  "businessRuleHints": [],
+  "businessFlowDiagramGate": {
+    "status": "REQUIRED_CHOICE",
+    "choices": [
+      "generate",
+      "skip"
+    ],
+    "requiredBefore": "materialize-and-produce",
+    "instruction": "在审查计划中写 businessFlowDiagram.choice，或在 produce 时显式传 --business-flow-diagram generate|skip；未选择不能把页面生成当作流程图已处理。"
+  },
+  "memory": {
+    "warnings": [],
+    "rules": [],
+    "unavailableRules": [],
+    "issues": []
+  },
+  "note": "结构建议不签发语义审查；Agent必须填写实体字段、数据、动作、流程图选择及依据后物化。",
+  "recommendationRecord": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/project/.prototype-builder/recommendations-v2/8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8.json"
+}

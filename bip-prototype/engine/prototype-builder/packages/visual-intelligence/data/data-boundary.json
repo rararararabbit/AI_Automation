@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "yondesign.capability-data-boundary/v1",
+  "capability": "visual-intelligence",
+  "note": "这个能力刻意不带什么，以及为什么。它只按公开的无障碍数值判定页面里已经声明出来的字节：产品的品牌色、令牌表、模板名与硬规范属于各自 Pack，任何一条都不进这里。缺输入是点名拒绝，不是空结果——空结果会被读成『查过了，没有问题』，那是对页面完全不同的说法。",
+  "notShipped": [
+    {
+      "paths": [],
+      "affects": ["任何按产品名、模板名或品牌令牌做的判定"],
+      "reason": "product-knowledge-belongs-to-packs",
+      "detail": "本能力不携带任何产品资料：某个产品的 composition 配方、patterns 清单、品牌色板与组件名都留在各自 Pack。因此它给出的 FAIL/WARN 只说明『这页字节与公开门槛的关系』，不说明『这页是否符合某产品的规范』——后者必须由所选 Pack 回答。",
+      "recordedIn": "各 Pack 自己的适配层与配方表（本能力不读取、不点名任何 Pack）"
+    }
+  ],
+  "shipped": {
+    "engine": ["scripts/visuals.py"],
+    "engineNote": "只用 Python 标准库（argparse/json/re/html.parser/pathlib），不装 pip 包、不联网、不启动浏览器。",
+    "data": ["data/contrast-baseline.json（WCAG 2.2 公布数值＋对应的结构检查规则）", "data/data-boundary.json"],
+    "answers": ["一对声明颜色的对比度与所达等级", "一个页面／交付目录的标题层级、图片替代文字、控件标签、链接可及名称", "已声明前景／背景颜色对逐条判定", "一份调色板的成对对比度"],
+    "refuses": ["输入文件不存在（INPUT_NOT_FOUND）", "目录里没有可解析页面（INPUT_UNUSABLE）", "随包基线表丢失（DATA_UNAVAILABLE）", "颜色值无法静态解析（不猜：按未判定报告）"]
+  },
+  "notCovered": [
+    "不渲染：布局、换行、层叠后的实际前景/背景合成、图片内容、动效都测不到；页面里以 CSS 变量或继承而来的颜色按未判定列出，不冒充结论",
+    "不做像素 parity：外部真源 YONDESIGN_BASELINE 未交接，本能力也不读它",
+    "不判定视觉美观度或品牌符合性：那需要产品规则，属于 Pack"
+  ],
+  "prerequisites": [
+    { "name": "python3", "kind": "program", "detail": "只用标准库；缺 python3 时该能力不可用，安装与清单仍应可核对。" },
+    { "name": "network", "kind": "network", "detail": "不需要：判定只用随包表与被检查的页面字节。" },
+    { "name": "service-credentials", "kind": "service", "detail": "不调用任何外部服务，因此不声明也不读取任何凭据。" },
+    { "name": "browser", "kind": "program", "detail": "不需要也不使用：本能力是静态校验，不能替代 runtime 层门禁，也不得被写成浏览器结论。" }
+  ]
+}

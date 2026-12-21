@@ -1,0 +1,93 @@
+{
+  "source": "https://c1.yonyoucloud.com/mdf-node/meta/voucherlist/pu_applyorderlist_pullx_mobile_new?domainKey=upu&serviceCode=ybmst_purchaseorder",
+  "capturedAt": "2026-11-17",
+  "state": "新增采购订单，完整展开、采购明细为零，付款计划与付款执行明细折叠",
+  "viewport": {
+    "width": 371,
+    "height": 660,
+    "rootFontSize": 50
+  },
+  "metrics": {
+    "fieldFontSize": 15,
+    "fieldHeight": 44,
+    "labelWidth": 102,
+    "labelGap": 12,
+    "hyperlinkHeight": 65,
+    "footerButtonHeight": 40,
+    "referenceHeightRatio": 0.8,
+    "quantityPrecision": 4,
+    "totalPrecision": 8
+  },
+  "components": [
+    "mt-navbar",
+    "mt-form",
+    "mt-input",
+    "mt-radio-control",
+    "mt-selector",
+    "mt-switch",
+    "mt-button",
+    "attachments",
+    "mt-stepper",
+    "MobileUI.reference",
+    "MobileUI.materialPicker"
+  ],
+  "icons": [
+    "canzhao",
+    "xuanzeshangpin1",
+    "pigai",
+    "xialashaixuanjiantou",
+    "shanchu1",
+    "gaojishaixuan_yixuan",
+    "shezhi",
+    "fuxuankuang",
+    "weixuanzhong-quan",
+    "gengduo1",
+    "tupianqueshengtu",
+    "jian",
+    "jiahao",
+    "zhongleiheji",
+    "jiantou-xia"
+  ],
+  "implementation": "公共 detail-edit.css 与字段 partial，采购字段仅属于 template-lab 示例；不向其他业务实例注入示例字段。仅日期显示使用斜杠，保存继续使用 YYYY-MM-DD。保留项目 rem 自适应，不单独增加断点或强制根字号。",
+  "boundary": "供应商参照、物料选择与回填明细已采集；临时添加的源页明细已删除，主单未保存。高级设置、分类、批改与取价不连接采购服务。",
+  "capturedStates": [
+    "主表单完整展开",
+    "供应商参照（全部列表）",
+    "物料编码选择（首批20条及选中数量）",
+    "添加一条采购明细后等待回填",
+    "删除临时明细后恢复为0",
+    "采购明细更多：存量查询、最新价查询、价表查询、删除；无取消项"
+  ],
+  "images": [
+    {
+      "path": "src/img/detail-edit/line-placeholder.svg",
+      "basis": "原页内联SVG原件",
+      "sha256": "1a463d0af4e4a64c1844a4f622891805bd9f6023ab1b104dd50193d9c3458318"
+    },
+    {
+      "path": "src/img/detail-edit/material-latte.jpg",
+      "basis": "原页已加载的56x56可见图片截取；媒体下载工具返回的文件不存在，改用原图可见像素。",
+      "origin": "https://obs-dc-core1.yonyoucloud.com/iuap-apcom-file-public/iuap-apdoc-material/perm/z1kqq5he/20260723/12/46d65f2b-aae6-4428-ab8b-630325cfe5e8.jpg",
+      "sha256": "dfcdce5959468371dbe861deb7788f00083e993f15f310d97e5a39ff402aaaaa"
+    }
+  ],
+  "moreMenu": {
+    "sourceScreenshot": "/private/tmp/bip-purchase-more-source.png",
+    "viewport": {
+      "width": 371,
+      "height": 660
+    },
+    "items": [
+      "存量查询",
+      "最新价查询",
+      "价表查询",
+      "删除"
+    ],
+    "itemHeight": 50.5,
+    "fontSize": 15,
+    "lineHeight": 23,
+    "topRadius": 8,
+    "mask": "rgba(17,17,17,0.5)",
+    "scope": "用户要求仅复刻更多点击展开效果，不实现菜单项业务功能"
+  }
+}

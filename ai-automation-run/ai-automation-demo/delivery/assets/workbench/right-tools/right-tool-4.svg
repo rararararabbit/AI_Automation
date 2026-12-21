@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="24px" viewBox="0 0 24 24" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>协作</title>
+    <defs>
+        <linearGradient x1="50%" y1="-16.0415649%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FEB5AB" offset="0%"></stop>
+            <stop stop-color="#FF3A1D" offset="100%"></stop>
+        </linearGradient>
+        <path d="M4.50035708,0 L13.5009614,0 C16.5012434,0 18.0013185,1.49998718 18.0013185,4.50002747 L18.0013185,13.4999725 C18.0013185,16.5000348 16.5012434,18 13.5009614,18 L4.50035708,18 C1.50009705,18 0,16.5000348 0,13.4999725 L0,4.50002747 C0,1.49998718 1.50009705,0 4.50035708,0 Z" id="path-2"></path>
+        <filter x="-19.4%" y="-13.9%" width="138.9%" height="138.9%" filterUnits="objectBoundingBox" id="filter-3">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 1   0 0 0 0 0.473182117   0 0 0 0 0.397489892  0 0 0 0.327438141 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <filter x="-66.7%" y="-70.8%" width="233.3%" height="241.7%" filterUnits="objectBoundingBox" id="filter-4">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0.774753073   0 0 0 0 0.262088769   0 0 0 0 0.226580823  0 0 0 0.5 0" type="matrix" in="shadowBlurOuter1" result="shadowMatrixOuter1"></feColorMatrix>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+        </filter>
+    </defs>
+    <g id="数智区应用栏样式调整" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="场景/列表/常规" transform="translate(-1412.000000, -122.000000)">
+            <g id="编组-48" transform="translate(1408.000000, 73.000000)">
+                <g id="编组-4" transform="translate(6.998682, 52.000000)">
+                    <g id="Fill-1">
+                        <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                        <use fill="url(#linearGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
+                    </g>
+                    <g id="协作-(1)" filter="url(#filter-4)" transform="translate(3.001318, 3.000000)" fill="#FFFFFF" fill-rule="nonzero">
+                        <path d="M4.23529412,1.76470588 C4.23529412,2.73932603 5.02537985,3.52941176 6,3.52941176 C6.97462015,3.52941176 7.76470588,2.73932603 7.76470588,1.76470588 C7.76470588,0.790085736 6.97462015,0 6,0 C5.02537985,0 4.23529412,0.790085736 4.23529412,1.76470588 Z" id="路径"></path>
+                        <path d="M0,8.11764706 C0,9.09226721 0.790085736,9.88235294 1.76470588,9.88235294 C2.73932603,9.88235294 3.52941176,9.09226721 3.52941176,8.11764706 C3.52941176,7.14302691 2.73932603,6.35294118 1.76470588,6.35294118 C0.790085736,6.35294118 0,7.14302691 0,8.11764706 Z" id="路径"></path>
+                        <path d="M8.47058824,8.11764706 C8.47058824,9.09226721 9.26067397,9.88235294 10.2352941,9.88235294 C11.2099143,9.88235294 12,9.09226721 12,8.11764706 C12,7.14302691 11.2099143,6.35294118 10.2352941,6.35294118 C9.26067397,6.35294118 8.47058824,7.14302691 8.47058824,8.11764706 Z" id="路径"></path>
+                        <path d="M1.72081557,3.88235291 C0.838159379,5.41115825 0.838159379,7.29472411 1.72081557,8.82352944 C2.60347175,10.3523348 4.23468765,11.2941176 6,11.2941176 C8.72893638,11.2941176 10.9411764,9.08187756 10.9411764,6.35294118 C10.9411764,3.62400479 8.72893638,1.41176471 6,1.41176471 C4.23468765,1.41176471 2.60347175,2.35354758 1.72081557,3.88235291 Z M6,2.82352941 C7.94924029,2.82352941 9.52941176,4.40370088 9.52941176,6.35294118 C9.52941176,8.30218147 7.94924029,9.88235294 6,9.88235294 C4.05075971,9.88235294 2.47058824,8.30218147 2.47058824,6.35294118 C2.47058824,4.40370088 4.05075971,2.82352941 6,2.82352941 Z" id="形状"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

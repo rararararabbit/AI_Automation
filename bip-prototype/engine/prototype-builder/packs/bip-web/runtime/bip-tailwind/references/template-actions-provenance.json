@@ -1,0 +1,6 @@
+{
+  "source": "workspace-template/preview-app/src/generated/shared/templateActionRuntime.jsx",
+  "sha256": "fd373e5cf11f6c98afe9d2a5919904fbbf2e61c393244008e9af2cca191212b2",
+  "candidate": "src/js/core/template-actions.js",
+  "scope": "Original standard list/browse/edit action semantics. URLs use declared static routes; iframe transport is separate. Not a full-page or pixel parity claim."
+}

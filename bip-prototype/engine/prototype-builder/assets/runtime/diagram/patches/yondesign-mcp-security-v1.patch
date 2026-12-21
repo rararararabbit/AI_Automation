@@ -1,0 +1,120 @@
+diff --git a/packages/mcp-server/src/http-server.ts b/packages/mcp-server/src/http-server.ts
+index b167ef6..dc76774 100644
+--- a/packages/mcp-server/src/http-server.ts
++++ b/packages/mcp-server/src/http-server.ts
+@@ -78,12 +78,10 @@ function getMostRecentSessionId(): string | null {
+     return mostRecent?.id || null
+ }
+ 
+-function ensureSessionStateInitialized(sessionId: string): void {
+-    if (!sessionId) return
+-    if (!isLikelyMcpSessionId(sessionId)) return
+-    if (stateStore.has(sessionId)) return
+-
++export function registerSession(sessionId: string): boolean {
++    if (!isLikelyMcpSessionId(sessionId) || stateStore.has(sessionId)) return false
+     setState(sessionId, DEFAULT_DIAGRAM_XML)
++    return true
+ }
+ 
+ interface SessionState {
+@@ -299,7 +297,11 @@ function handleRequest(
+             }
+         }
+ 
+-        ensureSessionStateInitialized(sessionId)
++        if (sessionId && !stateStore.has(sessionId)) {
++            res.writeHead(404, { "Content-Type": "text/plain" })
++            res.end("Unknown session")
++            return
++        }
+ 
+         res.writeHead(200, { "Content-Type": "text/html" })
+         res.end(getHtmlPage(sessionId))
+@@ -329,8 +331,12 @@ function handleStateApi(
+             res.end(JSON.stringify({ error: "sessionId required" }))
+             return
+         }
+-        ensureSessionStateInitialized(sessionId)
+         const state = stateStore.get(sessionId)
++        if (!state) {
++            res.writeHead(404, { "Content-Type": "application/json" })
++            res.end(JSON.stringify({ error: "unknown session" }))
++            return
++        }
+         res.writeHead(200, { "Content-Type": "application/json" })
+         res.end(
+             JSON.stringify({
+@@ -352,6 +358,11 @@ function handleStateApi(
+                     res.end(JSON.stringify({ error: "sessionId required" }))
+                     return
+                 }
++                if (!stateStore.has(sessionId)) {
++                    res.writeHead(404, { "Content-Type": "application/json" })
++                    res.end(JSON.stringify({ error: "unknown session" }))
++                    return
++                }
+ 
+                 // Browser is returning export data (png/svg)
+                 if (data.exportData !== undefined) {
+@@ -757,7 +768,7 @@ function getHtmlPage(sessionId: string): string {
+         let activeBarrierId = null;
+ 
+         window.addEventListener('message', (e) => {
+-            if (e.origin !== '${DRAWIO_ORIGIN}') return;
++            if (e.origin !== '${DRAWIO_ORIGIN}' || e.source !== iframe.contentWindow) return;
+             try {
+                 const msg = JSON.parse(e.data);
+                 if (msg.event === 'init') {
+diff --git a/packages/mcp-server/src/index.ts b/packages/mcp-server/src/index.ts
+index 9c694a3..e91bfbc 100644
+--- a/packages/mcp-server/src/index.ts
++++ b/packages/mcp-server/src/index.ts
+@@ -37,6 +37,7 @@ class XMLSerializerPolyfill {
+ ;(globalThis as any).XMLSerializer = XMLSerializerPolyfill
+ 
+ import { createRequire } from "node:module"
++import { randomUUID } from "node:crypto"
+ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
+ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
+ import open from "open"
+@@ -57,6 +58,7 @@ import {
+     setState,
+     shutdown,
+     startHttpServer,
++    registerSession,
+     waitForSync,
+ } from "./http-server.js"
+ import { parseDrawioFileContent } from "./load-diagram.js"
+@@ -264,7 +266,8 @@ server.registerTool(
+             const port = await startHttpServer(config.port)
+ 
+             // Create session
+-            const sessionId = `mcp-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 8)}`
++            const sessionId = `mcp-${randomUUID()}`
++            if (!registerSession(sessionId)) throw new Error("Could not register diagram session")
+             currentSession = {
+                 id: sessionId,
+                 xml: "",
+diff --git a/packages/mcp-server/tests/yondesign-barrier.test.ts b/packages/mcp-server/tests/yondesign-barrier.test.ts
+index bbbc349..4947624 100644
+--- a/packages/mcp-server/tests/yondesign-barrier.test.ts
++++ b/packages/mcp-server/tests/yondesign-barrier.test.ts
+@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest"
+ import {
+     getState,
+     releaseInputBarrier,
++    registerSession,
+     requestInputBarrier,
+     shutdown,
+     startHttpServer,
+@@ -15,7 +16,8 @@ describe("YonDesign input barrier", () => {
+         const port = await startHttpServer(6019)
+         const base = `http://127.0.0.1:${port}`
+         const sessionId = "mcp-barrier-test"
+-        await fetch(`${base}/api/state?sessionId=${sessionId}`)
++        expect(registerSession(sessionId)).toBe(true)
++        expect((await fetch(`${base}/api/state?sessionId=mcp-unknown`)).status).toBe(404)
+         expect(requestInputBarrier(sessionId, "request-1")).toBe(true)
+ 
+         const locked = await fetch(`${base}/api/state`, {

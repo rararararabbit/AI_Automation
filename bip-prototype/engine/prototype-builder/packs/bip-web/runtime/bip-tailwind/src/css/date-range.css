@@ -1,0 +1,70 @@
+@layer components {
+.bip-date-range { position:relative; }
+.bip-date-range:focus-within, .bip-date-range.bip-date-open { border-color:var(--yd-control-focus); }
+.bip-date-clear { display:none; position:absolute; right:0; top:0; width:26px; height:26px; border:0; background:var(--yd-surface); color:#999; }
+.bip-date-clear .bip-glyph { font-size:16px; line-height:26px; }
+.bip-date-has-value:hover .bip-date-clear { display:block; }
+.bip-date-range[data-header-input="0"] input:first-child, .bip-date-range[data-header-input="1"] input:last-child { background:var(--yd-selected); }
+.bip-date-popover { padding:5px 0 0; font:14px/1.5715 system-ui; }
+.bip-date-popover > .bip-popover-arrow { top:2px; left:14px !important; width:8px; height:8px; }
+.bip-date-popover > .bip-popover-inner { padding:0; border-radius:0; }
+.bip-calendar { position:relative; width:561px; color:#111; font:14px/1.5715 system-ui; }
+.bip-calendar-panels { display:flex; }
+.bip-calendar-month { flex:0 0 280px; width:280px; }
+.bip-calendar-month:first-child { flex-basis:281px; width:281px; border-right:1px solid #d9d9d9; }
+.bip-calendar-header { display:flex; align-items:center; width:280px; height:40px; padding:0 5px; border-bottom:1px solid #d9d9d9; background:white; }
+.bip-calendar-nav { flex:0 0 24px; width:24px; height:24px; margin:7.5px 0; padding:0 5px; border:0; background:white; color:black; font:12px/24px system-ui; }
+.bip-calendar-header .bip-glyph { display:inline; font:12px/24px bip-icons; }
+.bip-calendar-caption { display:flex; flex:1; min-width:0; height:39px; align-items:center; justify-content:center; padding:0; background:white; border:0; color:#111; }
+.bip-calendar-year-month { display:flex; align-items:center; white-space:nowrap; }
+.bip-calendar-year-month > span { display:inline-block; padding:0 5px; font:14px/14px system-ui; }
+.bip-calendar-caption-caret { display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; flex:0 0 24px; padding:0 5px; color:#999; }
+.bip-calendar-today { flex:0 0 24px; width:24px; height:24px; margin:7.5px 4px; padding:0 5px; border:1px solid #dfdfdf; border-radius:3px; background:white; color:#666; font:12px/18px system-ui; }
+.bip-calendar-today .bip-glyph { font:12px/18px bip-icons; }
+.bip-calendar-body { width:280px; height:229px; padding:9px 10px 10px; }
+.bip-calendar-grid { width:260px; height:210px; border-collapse:collapse; table-layout:fixed; font:14px/1.5715 system-ui; }
+.bip-calendar-grid th { height:30px; padding:0; text-align:center; font-weight:400; }
+.bip-calendar-grid td { height:30px; padding:0; text-align:center; position:relative; cursor:pointer; }
+.bip-calendar-grid td > div { position:relative; z-index:1; width:24px; height:24px; margin:3px auto; border-radius:4px; font:14px/24px system-ui; }
+.bip-date-outside { color:#999; }
+.bip-date-today > div::before { content:''; position:absolute; inset:0; border:1px solid var(--yd-primary); border-radius:4px; }
+.bip-date-today > div { color:var(--yd-primary); }
+.bip-calendar-grid td:hover > div { background:#f3f5f9; }
+.bip-calendar-grid td.bip-date-start > div, .bip-calendar-grid td.bip-date-end > div { background:var(--yd-primary); color:white; }
+.bip-calendar-grid td.bip-date-between::before { content:''; position:absolute; top:3px; bottom:3px; left:0; right:0; background:var(--yd-selected); }
+.bip-calendar-grid td:focus-visible { outline:none; }
+.bip-calendar-grid td:focus-visible > div { outline:1px solid var(--yd-control-focus); }
+.bip-calendar-presets { display:block; margin:0; padding:0 10px; border-top:1px solid #d9d9d9; list-style:none; font:14px/40px system-ui; }
+.bip-calendar-presets > li { display:inline-block; height:40px; margin-right:8px; padding:0; }
+.bip-calendar-presets button { display:inline-block; height:24px; padding:0 8px; border:1px solid #d9d9d9; border-radius:12px; background:white; color:#111; font:14px/22px system-ui; vertical-align:middle; white-space:nowrap; }
+.bip-calendar-presets button:hover { border-color:var(--yd-primary); color:var(--yd-primary); }
+.bip-calendar-dim { position:absolute; top:0; left:0; right:0; height:269px; background:rgba(255,255,255,.55); z-index:2; }
+.bip-calendar-caption[aria-expanded="true"] { position:relative; z-index:3; }
+.bip-calendar-caption[aria-expanded="true"] .bip-calendar-caption-caret { transform:rotate(180deg); }
+.bip-calendar-month-menu { position:absolute; top:34px; width:180px; height:200px; display:flex; z-index:4; border:1px solid #eee; background:white; box-shadow:0 1px 5px #ddd; font:14px/40px system-ui; }
+.bip-calendar-month-menu > div { flex:1; overflow:auto; scrollbar-width:none; }
+.bip-calendar-month-menu > div:first-child { border-right:1px solid #eee; }
+.bip-calendar-month-menu ul { margin:0; padding:0; list-style:none; }
+.bip-calendar-month-menu button { display:block; width:100%; height:40px; border:0; padding:0; background:white; color:#111; font:14px/40px system-ui; }
+.bip-calendar-month-menu button[aria-selected="true"] { background:var(--yd-selected); }
+.bip-calendar-month-menu button:hover { background:#f3f5f9; }
+}
+@layer components {
+.bip-date-range { background:var(--yd-surface); }
+.bip-date-range:focus-within, .bip-date-range.bip-date-open { box-shadow:inset 0 0 0 1px rgba(0,145,255,.24); }
+}
+@layer components {
+.bip-calendar-grid th { font:14px/18px system-ui; padding:6px 0; }
+.bip-calendar-today > div { color:var(--yd-primary); }
+.bip-date-today > div::before { display:none; }
+.bip-date-today > div { border:1px solid var(--yd-primary); color:var(--yd-primary); line-height:22px; }
+.bip-calendar-year-month { transform:translateY(.5px); }
+.bip-calendar-presets > li { display:inline-flex; align-items:center; vertical-align:top; }
+.bip-calendar-presets button { padding:1px 8px; font:14px/20px system-ui; }
+}
+@layer components {
+.bip-date-popover > .bip-popover-inner { border-radius:4px; box-shadow:0 2px 4px 0 rgba(0,0,0,.16); }
+.bip-calendar-header { border-bottom-color:rgba(80,87,102,.2); }
+.bip-calendar-month:first-child { border-right-color:rgba(80,87,102,.2); }
+}
+@layer components { .bip-date-today > div { line-height:20px; } }

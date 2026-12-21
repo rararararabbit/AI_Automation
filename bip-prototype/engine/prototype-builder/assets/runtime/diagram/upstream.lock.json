@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/DayuanJiang/next-ai-draw-io.git",
+  "commit": "027cd88c9088ad5b2d6deff4641dc47ded06afd2",
+  "applicationVersion": "0.4.16",
+  "mcpPackage": "@next-ai-drawio/mcp-server",
+  "mcpVersion": "0.2.3",
+  "node": ">=22",
+  "license": "Apache-2.0",
+  "publicRegistry": {
+    "tarball": "https://registry.npmjs.org/@next-ai-drawio/mcp-server/-/mcp-server-0.2.3.tgz",
+    "integrity": "sha512-cocHvx0iUlk+T3g0wRw7to5R3OleHXjLyF4zjOU27yfM8QUFb9vZ56cIODmtMaxtwWjPhU6Ug4kzhBgGLcjyLQ=="
+  },
+  "patches": [
+    "patches/yondesign-mcp-v1.patch",
+    "patches/yondesign-mcp-security-v1.patch",
+    "patches/yondesign-mcp-export-v1.patch",
+    "patches/yondesign-mcp-no-auto-open-v1.patch",
+    "patches/yondesign-mcp-brand-v1.patch"
+  ],
+  "note": "The public package is not assumed equivalent to the pinned source until contract tests pass. Never replace this lock with latest.",
+  "sourceArchive": {
+    "url": "https://codeload.github.com/DayuanJiang/next-ai-draw-io/tar.gz/027cd88c9088ad5b2d6deff4641dc47ded06afd2",
+    "sha256": "6f2a575b7141755a5f03424ead6e90374f01b9516eafce112a29d3d19c16623e"
+  }
+}

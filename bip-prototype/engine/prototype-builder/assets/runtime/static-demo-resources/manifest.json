@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": "prototype-builder.static-demo-resources/v1",
+  "outputDirectories": [
+    "assets/runtime/examples/template-demos/document-dashboard-current",
+    "assets/runtime/examples/template-demos/document-fields-current"
+  ],
+  "recipes": [
+    {
+      "path": "assets/runtime/static-demo-resources/recipes/document-fields.json",
+      "sha256": "3290465f7db0e7c800fa6057364c0318a1c8d1a503561c32301bbe53d06676d9",
+      "bytes": 59316,
+      "output": {
+        "path": "assets/runtime/examples/template-demos/document-fields-current/prototype.html",
+        "sha256": "a6ba6c42e84f001bba6e01bdadccf0cc1b79d5dc1915cbb2434d642fee6b12b1",
+        "bytes": 4499657
+      }
+    },
+    {
+      "path": "assets/runtime/static-demo-resources/recipes/paired-dashboard.json",
+      "sha256": "fffe4814e4211b6d28d528ee2ea18b0ecc927d68c46626959cedd6413c81a35e",
+      "bytes": 70865,
+      "output": {
+        "path": "assets/runtime/examples/template-demos/document-dashboard-current/dashboard.html",
+        "sha256": "037f82d7c44b51889c3e7507924c57aac6d50fc6abc9a818762571eb4a06ed27",
+        "bytes": 11696661
+      }
+    },
+    {
+      "path": "assets/runtime/static-demo-resources/recipes/paired-document.json",
+      "sha256": "5a41768a3cbfa062e865faefe80a1c19d0d2ee7b6ac4bcb9460185c11390ea92",
+      "bytes": 59551,
+      "output": {
+        "path": "assets/runtime/examples/template-demos/document-dashboard-current/document.html",
+        "sha256": "57526faa8071955d18b814d0fe7c5a940ab40433b808e5cd18ad605d17533454",
+        "bytes": 4580397
+      }
+    }
+  ],
+  "resources": [
+    {
+      "id": "01ce8960cbd5bdc93f36057f8ac29250cddfc6d656e381f11f66949e230759a7",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/kanban.png",
+      "bytes": 792,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "01e0b3dacab3ad45b426f5458f483d45365d461f78e99b6e22eb27577efe3893",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/source-dashboard.js",
+      "bytes": 9850,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "0392f5cc7a26f3b27a8ffd2b470fd06ed2ce6551bb992cfc0a16d3eb3157570f",
+      "path": "assets/runtime/static-demo-resources/resources/0392f5cc7a26f3b27a8ffd2b470fd06ed2ce6551bb992cfc0a16d3eb3157570f.html",
+      "bytes": 458606,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "05e646bf9cd2088eb2b2b44c9f940191666eb878b2c44f6041e9dedabc5ca5ef",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/filter.svg",
+      "bytes": 835,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "07ad9b263e6c4389a52c6190b6347db3abf2001f2eef42d0c15a7865fd15a970",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b1.svg",
+      "bytes": 696,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "07f9e3fe09bcb1af6f7bdb6cc47d926e3d9a1ec1f0d92f4fdd255b83aef37851",
+      "path": "assets/runtime/static-demo-resources/resources/07f9e3fe09bcb1af6f7bdb6cc47d926e3d9a1ec1f0d92f4fdd255b83aef37851.js",
+      "bytes": 14291,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "0ad2a52d1acff6beb3ba9e5b04d932f2e997d0f98a71dabad9882e5c0640742a",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/document-temporal.js",
+      "bytes": 33325,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "0bae966bd93e420a0bf2ed346308a613ca5740b9bbbe9f42e97ade7177c4ef33",
+      "path": "assets/runtime/static-demo-resources/resources/0bae966bd93e420a0bf2ed346308a613ca5740b9bbbe9f42e97ade7177c4ef33.md",
+      "bytes": 1356,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "0d8a53a29fe524ada6db6742f5787a6921d541f36d5acd4becd7147205725a67",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/scheme-editor-custom.svg",
+      "bytes": 1751,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "0eb33f22f54f2405409e4a97782569d6843397f1344877d48098766eb1f3474f",
+      "path": "assets/runtime/static-demo-resources/resources/0eb33f22f54f2405409e4a97782569d6843397f1344877d48098766eb1f3474f.js",
+      "bytes": 17376,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "0ebdca6977c6f98969da826033a52b23bfc9603fa729d24980b18838e8690473",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/my-preferences.svg",
+      "bytes": 3844,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "0f8a812f67c87baedf673c23d399c4be15a22ceb58d90c5fbd85421c05073240",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/noCollect.e7fec289.png",
+      "bytes": 3256,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "0ff752e4e74c4db115d69b3e9e78b62329f4c0d30caef72a6674277ad57bd1e3",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/add.svg",
+      "bytes": 285,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "1454d8819847e3e7b5111bbc07c0816373ef03d9d8944b75c81031caa6353b3f",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/reset.44d75077.svg",
+      "bytes": 1979,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "153b2864583581f4e9387e431cd6346d11ddd27a3310d75e7ba3d107ce1ae852",
+      "path": "assets/runtime/static-demo-resources/resources/153b2864583581f4e9387e431cd6346d11ddd27a3310d75e7ba3d107ce1ae852.md",
+      "bytes": 1386,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "15ad4c073f933facaa578c14ef8d253698df757b8c8554f595f2d1c42d0d05b6",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d2.svg",
+      "bytes": 5106,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "18dde1fe3711d08e39bbd36a1dc86bbe2121b8ea2524e950e5457e3055c87318",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/noVisualizeData.210a79fd.png",
+      "bytes": 3040,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "1bbe2921c7af55632f288170144ab71ddbe26a5ad8257c51bdea580f0a30f708",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/flip-vertical.1b78af72.svg",
+      "bytes": 1597,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "1bf78c41489f4751204f55c4d7f3bf2616ec20a4035346075310970b7184ac34",
+      "path": "assets/runtime/static-demo-resources/resources/1bf78c41489f4751204f55c4d7f3bf2616ec20a4035346075310970b7184ac34.js",
+      "bytes": 46956,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "1c3b9d2056c22a026be3e90161823cc987b6bed6990e5b319effe8ab5d081244",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/start-recording.svg",
+      "bytes": 3531,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "1ec8489a7bd55a101e53ca7aec2e03e655ec2a2e10f86054f0ea08f3d890de20",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/topbar/logo-menu-mark.svg",
+      "bytes": 8533,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "1fd0787f84ff3b310f2e7af97c55afc003d9cfe85810f491fa15bdfaa3966111",
+      "path": "assets/runtime/static-demo-resources/resources/1fd0787f84ff3b310f2e7af97c55afc003d9cfe85810f491fa15bdfaa3966111.html",
+      "bytes": 446346,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "20d85d9eebdfacedbcd136c1ec2ad1552884a09908eac70ff3a9416303124eb3",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/core/list-state.js",
+      "bytes": 3702,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "215ecba3a9c72625c018ee35e58986e3d7949b59e5ec64e33224d73b67d53b57",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/常用@4x.png",
+      "bytes": 3999,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "27307633e4f0d22a6f1b39b2c296993da9e4be181426e634e02ad7d55a2a42d9",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/switch.js",
+      "bytes": 245,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "277788da3e41ea7d2930aaee873003fc1800d596d134473e6c0925604d5c826e",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/card-empty.png",
+      "bytes": 3540,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "283d239b16cb302ff4ed9732e5e18307bb1e87b2de57c04d15461bd970070bdf",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/table-popovers.js",
+      "bytes": 20701,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "2d05fd9dafc174977be9b26ca5b4c1c4f32f1b1911535970d2b59f1f5fd3a17b",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/企业自定义default@4x.png",
+      "bytes": 4868,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "2dc0404d7c111098334ac2ddc2b216ef6fc5312008911e9b3cac88a908050a3f",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/noNetwork.dbce3279.png",
+      "bytes": 4237,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "2e06a7653b28c24c5a277ecddddaf00bf579485db9e90f3cac44a52dd24f08a1",
+      "path": "assets/runtime/static-demo-resources/resources/2e06a7653b28c24c5a277ecddddaf00bf579485db9e90f3cac44a52dd24f08a1.html",
+      "bytes": 438725,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "2e7b8dea68be3a0c208425759421b5b93e6efeae8b0e1770ae9bf292a1c509ab",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/user-community.svg",
+      "bytes": 3572,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "2f1e5eaba42453cf7ee05678a6f1f6e75ecce943289009ed7171d75c3020992b",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/default-business-unit.svg",
+      "bytes": 3031,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "2fde75c2f88de35eda75797fb0c8cb8e7dc32618fab28957ebad2b75d43db788",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/资产云ACC@4x.png",
+      "bytes": 4531,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "312a369e50f2f54b8ea641a6f3efda4b2a5e278ec332b2df9533468d5c5ba6f1",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/项目云PMCC@4x.png",
+      "bytes": 3418,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "31842abf0034f3afe0e836681f3a491d3d0f1a324b89f6a39d8ad0f4155164fc",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/69736aa55fcd5b800bfd4e8f8d7911a2.woff2",
+      "bytes": 48864,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3319931df4b7d943ce2f4e5dcf44d139c046bb9fb640b24070212a7b75a38c0d",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/layout.js",
+      "bytes": 3049,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "342eb605a0da0c218a784fbf48a95eca33f26921d01d44c3226681b1679136ca",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/core/column-settings.js",
+      "bytes": 4242,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3453fb8aa271fcac60fef4029914fa3de84a781355f639e28a29835607aaa5fd",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c1.svg",
+      "bytes": 2140,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3473bc1264c0bf5fa22bbf3dee60526c692d9e7f0b96625ecb78d0f102b200f8",
+      "path": "assets/runtime/static-demo-resources/resources/3473bc1264c0bf5fa22bbf3dee60526c692d9e7f0b96625ecb78d0f102b200f8.js",
+      "bytes": 34578,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "35656cd3d75db67278399ed8fdffb5c222185bb6ae94492005112f2708d5e71a",
+      "path": "assets/runtime/static-demo-resources/resources/35656cd3d75db67278399ed8fdffb5c222185bb6ae94492005112f2708d5e71a.md",
+      "bytes": 5521,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/react-dom.production.min.js",
+      "bytes": 131835,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "362c161835a0be047bf8926391dbc20678f988081feb2984df44332147f4bb0b",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/rail-service-icon.png",
+      "bytes": 1204,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "38484f6be485e53b644c60580dbef32b2bfde590d5b0d2c5d6bc68dd1bf6f97a",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/core/find-state.js",
+      "bytes": 2711,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3913bbeb8ffcd634712d5472abbfaa657dc97bc14776a0c29ef1d43e4f16ea1f",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c3.svg",
+      "bytes": 2177,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "39e7ce900c987723b382dea3776575603a731e009700bea48f292e721165eb00",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/source-flow.js",
+      "bytes": 2200,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3ac53431c2a33a87d506e0450b3b8538d31645f41e549aa12ca5bd317bec452c",
+      "path": "assets/runtime/static-demo-resources/resources/3ac53431c2a33a87d506e0450b3b8538d31645f41e549aa12ca5bd317bec452c.js",
+      "bytes": 89963,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/reference-avatar.jpg",
+      "bytes": 1857,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3bce2b7fb53f252a5c69038aca3a7611e8b42f0d0cd8d55a69fd823ca6d94159",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/tab-actions/collapse.svg",
+      "bytes": 805,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3de357786f650f44436c821303cfbaf5b38219a4c4b9ef17e0f3e1ceb7eafb22",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/notFound.5318b9ff.png",
+      "bytes": 4220,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "3fffd442828f32fbfb4d40e45c4b9f036444070695f96c055d5de0ebc25d570e",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/source-group.js",
+      "bytes": 5933,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "4080961287b6bb8629280acf8d3e98d7a1bb4b260c1ce620838e55f37a7edb24",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/tinper-next.css",
+      "bytes": 958922,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "412d12584b7bcf1a35f29db351cc2bb8722c86c464cec72befacb3c189af688c",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/source-switch.js",
+      "bytes": 2052,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "43f6f8cb03835e72226d6bbf76bbe458b5dd0d7675e90a0e1530f451771c7e15",
+      "path": "assets/runtime/static-demo-resources/resources/43f6f8cb03835e72226d6bbf76bbe458b5dd0d7675e90a0e1530f451771c7e15.js",
+      "bytes": 31467,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "44382fcb137fb49cd1a88f2f486510b12473824af1f00ca2fc4c5239b2efce7a",
+      "path": "assets/runtime/static-demo-resources/resources/44382fcb137fb49cd1a88f2f486510b12473824af1f00ca2fc4c5239b2efce7a.js",
+      "bytes": 16047,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "44724315b4789b0ec3e2680d1ccf2163b8b8b4bc226bdebfaf1cd2037f9e5254",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/information.svg",
+      "bytes": 12209,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "4710ee7a395a6171f278a7ae4492f9479f5669deb4e9fa3bcfb92628de0decdf",
+      "path": "assets/runtime/static-demo-resources/resources/4710ee7a395a6171f278a7ae4492f9479f5669deb4e9fa3bcfb92628de0decdf.json",
+      "bytes": 1446,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "4952f49d1963a676fe891eafb5cf9517cc3868f377f2cf29097f77716c73e2b4",
+      "path": "assets/runtime/static-demo-resources/resources/4952f49d1963a676fe891eafb5cf9517cc3868f377f2cf29097f77716c73e2b4.js",
+      "bytes": 18756,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "4a836213cc7c34f6e400a136524474e824ac13b5036591f97fd582f869e27e05",
+      "path": "assets/runtime/static-demo-resources/resources/4a836213cc7c34f6e400a136524474e824ac13b5036591f97fd582f869e27e05.md",
+      "bytes": 1153,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "4c378e1a4b45eee4890ce5916c557763b76b750f986ada3827530bac1eca2545",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/popover.js",
+      "bytes": 2090,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "4c808e705938706a05ce3319718b3031bbbcb66b05ad60c94634b803dd882ec7",
+      "path": "packs/bip-web/runtime/bip-tailwind/assets/css/tokens.css",
+      "bytes": 149999,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "4d23bab42e111a8546e64a87774f5f777f1b3d48886e3374fc8b579a61cbb067",
+      "path": "assets/runtime/static-demo-resources/resources/4d23bab42e111a8546e64a87774f5f777f1b3d48886e3374fc8b579a61cbb067.css",
+      "bytes": 24650,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "51a47ea388429d958939b565e7e504f4005c48dc161107447aac4a93f5847a5d",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/pagination.js",
+      "bytes": 662,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/LICENSE-REACT",
+      "bytes": 1086,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "526d0f5b02c9b822bf62974ab77a5a88b2cbcebfa7d796761ed379b37dbadda1",
+      "path": "assets/runtime/static-demo-resources/resources/526d0f5b02c9b822bf62974ab77a5a88b2cbcebfa7d796761ed379b37dbadda1.js",
+      "bytes": 101336,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "53dadb376f8bfd4959c359f1bac8e471e73669e7dd5fb2409de9c90b21f9cc25",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d1.svg",
+      "bytes": 5106,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "5628392120bb8248791b552f5ecd5969a9fb91be9bea5568ce43dba978fe0458",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-2.svg",
+      "bytes": 4281,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "573f05f7ca73d83c19c923570230b013ba62efa509891dad28f15ed22725110f",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/code.png",
+      "bytes": 778,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "58292cdd56f94604fc361218cc6274dba37f522d5e8237282c5ebcc6135b3190",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/card-bg.png",
+      "bytes": 21213,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "58f67de9e27d5af140e186a434cc601ccfafd48a620ba9465bac7563a28c0fbf",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/tinper-search-form.min.js.LICENSE.txt",
+      "bytes": 376,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "59b459c799eafae9befae8a0f7662c73160ef33a5b7d0ff002b361f2052dd7cc",
+      "path": "assets/runtime/static-demo-resources/resources/59b459c799eafae9befae8a0f7662c73160ef33a5b7d0ff002b361f2052dd7cc.html",
+      "bytes": 800,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "5cf43187cf565d914f773779fe75ef1b365a6e56af8f632b3ce924fbd5d5b3d9",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/workbench-menu-data.js",
+      "bytes": 77707,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "5d7f05f37ca1f3fbfc8be34070e24762ab81c267c52c090b417e5b3d41ab11b0",
+      "path": "assets/runtime/static-demo-resources/resources/5d7f05f37ca1f3fbfc8be34070e24762ab81c267c52c090b417e5b3d41ab11b0.js",
+      "bytes": 25194,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "5ebeb2429174c9806fef8ac3347e989e8ac3b375392fdc408084d20081a9bcf4",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/dashboard-query.js",
+      "bytes": 4823,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "5f97a5c8f2cda96fe71eaddeec873b617fea1dbe0d9e86bba2ddeebc6e7df043",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/展开.svg",
+      "bytes": 1307,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "5fc0e861dc8fa11b6970983b275ffa0b30d70b1b250c6e32b411a76c8bae7da1",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/制造云MFC@4x.png",
+      "bytes": 3935,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "602dce8e462a0206af85602df34debb97aee564608e77161a5cb2b7f91bab304",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/source-detail.js",
+      "bytes": 12469,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "60ecbda0b16de6b291b667eb270e74c1ae944c587e118e1b8fa4e4e5ac7830f5",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/interface-personalization.svg",
+      "bytes": 3136,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "61d02a509f6b2faa56cc83586666dfabc6dc17127aebe8f73a2ce231f2188cba",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/flip-horizontal.b86da6e0.svg",
+      "bytes": 1632,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "634293835b43a6dd2094fa39182a3d9a6b9ca43b7fdb9ac354e8037af2a3093a",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/echarts/LICENSE",
+      "bytes": 11990,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "652273ad77178b8aa630c9f8497119344850abc9dd49bfb667557e2d39ab492a",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/next-ltr.9dcb7256.svg",
+      "bytes": 623,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6656ad7371754b516bcb03a16a6c131b2f334ff64e9fe320c32c09c732e77f63",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/source-records.js",
+      "bytes": 11860,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6867f966dd82edb245569198b7a0482fba97c772d5546dee5da566a48e72317f",
+      "path": "packages/bip-support/resources/workbench-media/service-assets-bg.png",
+      "bytes": 147101,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6907cf9ff93e5907fbb275847b6e75b7281f51f09673fd161ad338a551e68fad",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/css/theme-compat.css",
+      "bytes": 6964,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "695865c49001f0082d9d29204146f94b492fb5cd3dcfbef1c5a057b1989667b8",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-4.svg",
+      "bytes": 4461,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "69ad644b0ab4b3c39486a909655430e53a3436ef05b207b127e74da669d97325",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/moment-with-locales.min.js",
+      "bytes": 375055,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6a2f4d53480afea61cbbfee25d2f2550080a5f4face808d5c68dc7f00c89d245",
+      "path": "assets/runtime/static-demo-resources/resources/6a2f4d53480afea61cbbfee25d2f2550080a5f4face808d5c68dc7f00c89d245.html",
+      "bytes": 47981,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "6afccb95d19549a791b0f033e70f8fcd0b9c121abe9999c9c7d20d9cd501a384",
+      "path": "assets/runtime/static-demo-resources/resources/6afccb95d19549a791b0f033e70f8fcd0b9c121abe9999c9c7d20d9cd501a384.css",
+      "bytes": 298844,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "6c413b7ff8adee03065546d9cc0405545afca9fccee25c34ba411dd9d31b724f",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a1.svg",
+      "bytes": 2228,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6d249bc5440bb6cd1493c113f6815a083e4d256424c88b09716fcd4a8da53280",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/dropdown.js",
+      "bytes": 3563,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6da73583078e483140355c881616ad73a3ffa5cdb6e5ba678824d5d14a32800f",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d3.svg",
+      "bytes": 5106,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6ef7e0f1d1348b676b0d0901d0a533f33fc01992204f583fbdcc08f7ec594e08",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/analysis.png",
+      "bytes": 867,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6f50e6fca6c224d92fe9e130f45ee37b641d4662e777fe2a1a9daddbd05e9721",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/main-bg.png",
+      "bytes": 154002,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6f94c009e41416e13d7b3a81e3c8c17612bc93ce3915c1194f4d9f1ad3f91c55",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/feature-guide.svg",
+      "bytes": 3268,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "6fae880b529e7278d7cae08775200e7747ca8b14b931f173fbbeba97244dc3f4",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c4.svg",
+      "bytes": 2177,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "72c9b2ab52f5bc58d1041276efde37de09580de5702adf59b622ca56eeb525aa",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/enter-detail.svg",
+      "bytes": 336,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "7345b7726fa4f1140e6305616a446aa70597a6f68782356f0b6fb2d47f4c17c7",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/core/theme.js",
+      "bytes": 1391,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "75745f36bac02a5f0a7f8283aeb2911e897ac305ac72f024f0e03d027e6c2b3e",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/tab-actions/query-expand.svg",
+      "bytes": 773,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "75a4949875b62d2a3fbfb61a82292886baa7e53d7d7165fdbbfcc793ad16a2c9",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/query-controls.svg",
+      "bytes": 3632,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "76d530325946c5c6d3ef2eb7b5eca2ce3e08d8668ab59d9e716c7ed42a718289",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/zoom-out.0757bb69.svg",
+      "bytes": 1311,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "787060a098942daab6e9e4bcaffb1bf5c01cf6edf26a4eb2d20dec46ef92dc42",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a3.svg",
+      "bytes": 2228,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "7977c42c73c00a7c1d41916658dc94269a42c1639c1e3e030d2f5109f388b60c",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/搜索@4x.png",
+      "bytes": 3821,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "7a1e8fe804969b46ff8c976cb7eea83478a0430e4a94623ca48eace6ad5e755d",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/tree.js",
+      "bytes": 1772,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "7d9dfc101673ccf6c4e19ebd2fbeb90ca754cbda2115676d819e90db84b13595",
+      "path": "assets/runtime/static-demo-resources/resources/7d9dfc101673ccf6c4e19ebd2fbeb90ca754cbda2115676d819e90db84b13595.js",
+      "bytes": 2042718,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "7f1c15c2673c0fd24a76c349bc9d944c51d8054f41fd34343bec681805e68a12",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/noDataEasy.66abec2a.png",
+      "bytes": 1457,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "82887e23fb3767576427e3fc8580d76d23f90d4c5f8f4f0fcb0bb889054b205a",
+      "path": "assets/runtime/static-demo-resources/resources/82887e23fb3767576427e3fc8580d76d23f90d4c5f8f4f0fcb0bb889054b205a.js",
+      "bytes": 53491,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "83f3b7ff3685f3644888afa0d7eaa23d53bdcb52a453bf4582c101829bccc83a",
+      "path": "assets/runtime/static-demo-resources/resources/83f3b7ff3685f3644888afa0d7eaa23d53bdcb52a453bf4582c101829bccc83a.html",
+      "bytes": 39484,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "84693d5133fdeba8a7d009e6286b6e13e4f8e3fed41234029a10c0b8f3a3eccb",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/tinper-search-form.css",
+      "bytes": 3389,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "84759fd20e3e270cdbb107bfd0e7973d884bc4f24b71c84aaf786ea9b128c306",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a2.svg",
+      "bytes": 2228,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "851ff6f749fe5315aa1f4b45bf257103171fb74790564baeefa03016749c72b0",
+      "path": "assets/runtime/static-demo-resources/resources/851ff6f749fe5315aa1f4b45bf257103171fb74790564baeefa03016749c72b0.js",
+      "bytes": 18174,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "852bbf66806d4099bd9a66bbb1c631960c459bab9c84a929e96124a8494c6bb6",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/tab-actions/fullscreen.svg",
+      "bytes": 1530,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "868bf0220990fd9f2bffd535988ed3a4c23efa8fa29e21bfeb96a54bdd73a9bf",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/db4725ae7ab757b519f887e829050d2f.ttf",
+      "bytes": 99600,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "8829e8528ee9e16e8f5dc06d6ce198360bc203a0ad3669f61552fb8ea332e6a5",
+      "path": "assets/runtime/static-demo-resources/resources/8829e8528ee9e16e8f5dc06d6ce198360bc203a0ad3669f61552fb8ea332e6a5.js",
+      "bytes": 21336,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "88ef5d278a7253c59d1cc19e7355b7eceeae9cf2bda50fafb1b0d045a692d324",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/css/dashboard.css",
+      "bytes": 4650,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "89b1f4f2b3c9cf719846e730010e07ad60e4c0641d9eaa0f689a134b68ad5f46",
+      "path": "assets/runtime/static-demo-resources/resources/89b1f4f2b3c9cf719846e730010e07ad60e4c0641d9eaa0f689a134b68ad5f46.js",
+      "bytes": 8583,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "8b614568c3d6853b22e5b21819a528cef8a0e55112c6d31f95144bed62911dca",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/研发云RDC@4x.png",
+      "bytes": 2974,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "8beacf3682c82ddbcebdf2ab9e86d9f1e068d258455f35c83109fe67a794de75",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/营销云MCC@4x.png",
+      "bytes": 3989,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "8e704bbf55b1406b050f40f48fc654262fd708efc9ed5d10b815936d28ac0143",
+      "path": "assets/runtime/static-demo-resources/resources/8e704bbf55b1406b050f40f48fc654262fd708efc9ed5d10b815936d28ac0143.js",
+      "bytes": 6401,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "8f38f320bbf5eb84c08e08676f7ee1d2204ebe5797f6a090d077329cf212fca3",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/LICENSE-MOMENT",
+      "bytes": 1075,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "906476fa962019b3d11c2578a049ac0819fcbb36a0a6fa9ee938a724185e1f5d",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/my-language.svg",
+      "bytes": 2687,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "90eea591956bc51bb2402081b4f1bdd80a27131aa6bf641c17df5c1ad27cc100",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d4.svg",
+      "bytes": 5106,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "9330be377defb51f60526f32bd6d7c54115d7606b6a77f1764410749eb2c7eb5",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/document.png",
+      "bytes": 643,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "9431d61bc5db9b378ae944246de80004368770e4b343c16289368ff06267a989",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-3.svg",
+      "bytes": 3985,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "95241a151339743d1027860c8497db0203a31a8a7ba99a4bf7c5db66d0ba8c15",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/paas.png",
+      "bytes": 911,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "963f3086956b7978b5e87f0acfa836200e42adab50b97b540d8eaa9b47cd052f",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/787.min.js",
+      "bytes": 10695,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "96e41c79cf506318249896281095abe3fca8e909801c1d2ce7cb55f47dd6b127",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/menu.js",
+      "bytes": 313,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "97e78e7cd970525fef02331a15fc05d3c531b21853832cefe6d1afcf3a60dc82",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/tabs.js",
+      "bytes": 5660,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "99fd276056b680ef210cdccfb2e0af62c1c4e43289324ed8abbed14caed9ad3b",
+      "path": "assets/runtime/static-demo-resources/resources/99fd276056b680ef210cdccfb2e0af62c1c4e43289324ed8abbed14caed9ad3b.ts",
+      "bytes": 4681,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "9d0c809630b7c5132f8f67b49a6a8a4491c8dbe9812e2148a661c3e8e5dea653",
+      "path": "assets/runtime/static-demo-resources/resources/9d0c809630b7c5132f8f67b49a6a8a4491c8dbe9812e2148a661c3e8e5dea653.js",
+      "bytes": 12841,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "9f5060a122378cf8ba9934745c689118178c4c4d53ded3f5d6b369b1f5b9f314",
+      "path": "assets/runtime/static-demo-resources/resources/9f5060a122378cf8ba9934745c689118178c4c4d53ded3f5d6b369b1f5b9f314.html",
+      "bytes": 40188,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "a17f30b770c2d0cd34b15c71e1bee37dda3bb79341eae41ac9217975c9133db4",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/tinper-search-form.min.js",
+      "bytes": 442715,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "a4c972e58897ee4cff727cbc361eeba06fc95eeb55b0206e2c37ec437ab0d62f",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/待办任务-圆角.svg",
+      "bytes": 814,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "a5bef1df20eea5014bf46c093ee818589c78ecfee50dafb6b43c6b9e34f03af1",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/收起.svg",
+      "bytes": 1307,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "a605f82114962ec36cba2c0f7f1cd30327a4eab8761f969f9f1847b68b4c7638",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/top-tools/support.svg",
+      "bytes": 1954,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "a62dcc5521985cdc705950b35b8931a6d7968b7104c67718138628e7a69ee047",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/workbench-head-bg.jpg",
+      "bytes": 12550,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "a6e1dd777cc517eec6271ab2aed94cc6071706f44758c8fa2cabf90b73dc606e",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/topbar/bip-logo.png",
+      "bytes": 2984,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "a74f6bf9d7fd0c286523a97355b9cc5f7abc8b8dc81acc6c89f6e173d5ccae30",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/工作通知-圆角.svg",
+      "bytes": 1114,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "a8692c179d46d590c5f23b39fdf643267f1881c16e63ce78ce51e18391c4c411",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/standard-edit.js",
+      "bytes": 7704,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "aab5d52754d485a00ae99c11413bc273ad1418edcc01c0670c4e439c5fc6dbe9",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/top-tools/help.svg",
+      "bytes": 1480,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "aae899b43339ac5ac8856799fdc6c8d4e988c2f87812e0a983aec9ce0eeb12eb",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/play.4753bfb0.svg",
+      "bytes": 539,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "ae644cc71174bc0508a7a2cb1dfe928f781a33f67bfee3591c1fa79263db37fe",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/rail/light-background.png",
+      "bytes": 38072,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "aee8b3fe2a448be0a7a50c1c41fefb923dea4fb68cb2b078994f3d531b2a4cad",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/zoom-in.a9cf788f.svg",
+      "bytes": 1759,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "af8ab211a765ffc20bf972f57d008ae3ab96834b1e92b953564bfddbe7f36ab7",
+      "path": "assets/runtime/static-demo-resources/resources/af8ab211a765ffc20bf972f57d008ae3ab96834b1e92b953564bfddbe7f36ab7.js",
+      "bytes": 12923,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "afb5e0eb21b31cfd00fb4524da055b0cf0e92a30b443d7f61989e5545491abca",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/provenance.md",
+      "bytes": 615,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "afd51c966533a9f65f1a060e5203f1188564393ec5f50d9c325c39609217065c",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/workbench.js",
+      "bytes": 2662,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "b028d231fb77474bbb49a7905ca31ad616e09304c63fcddbf70dfd37ab037ac3",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/供应链云SCC@4x.png",
+      "bytes": 4173,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "b22b3416b0dc9b32714254a778079129b21f7a01eab0f9fa9e08b0c450fe70a0",
+      "path": "assets/runtime/static-demo-resources/resources/b22b3416b0dc9b32714254a778079129b21f7a01eab0f9fa9e08b0c450fe70a0.html",
+      "bytes": 612,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "b235c186816d1ee9a8a1aa200f0bef4930eff777790c5fe222b3c9d698673ae6",
+      "path": "assets/runtime/static-demo-resources/resources/b235c186816d1ee9a8a1aa200f0bef4930eff777790c5fe222b3c9d698673ae6.js",
+      "bytes": 10867,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "b5deeb2ae9eda02401352ae72d095a9813515d6835e76cbe5b44c107d2d76fcb",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/人力云HCC@4x.png",
+      "bytes": 2945,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "b6518f525835b48b3b142950de3d80a1116d8c5de46a5dd966a553a18678dc12",
+      "path": "assets/runtime/static-demo-resources/resources/b6518f525835b48b3b142950de3d80a1116d8c5de46a5dd966a553a18678dc12.md",
+      "bytes": 5534,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "b8a12701f0ad666f33f482798ece4ed183b0da094bac978f99950f82c074851c",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/TINPER-NEXT-LICENSE",
+      "bytes": 1078,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "be1de080738a19a80464c05b6c24c872ab692f94f47011ad6b644058d6f31925",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/noSearch.62f5ebc0.png",
+      "bytes": 3683,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "bea55fca2f0a4377fcc641a68814b1431c9e5080d03953fd8e095368a56270b2",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/core/dashboard-charts.js",
+      "bytes": 15365,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "bfaae54c6462c88c6d31c4f4c006f2e9fa1c5db43bd9121813bcf33b96cb9c4c",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/core/offline-image.js",
+      "bytes": 7735,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "c0240eca11d0143636dd70401686952cb37ba468cd3de04eeb29f1623a12f52a",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/echarts/echarts.min.js",
+      "bytes": 1121887,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "c07e7c036057da277d98c27194d5dc0d255e6ad816403129033c68a8746e1da1",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-5.png",
+      "bytes": 3366,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "c42230c82673fc1158c6bcf81a6206a2b689c684b6e733d476eec02aba699fbb",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/css/scheme-save-dialog.css",
+      "bytes": 2985,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "c6935b69282bec100a8319730039f2cc49fe9ccd92b15524312b9a4afb78e137",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a4.svg",
+      "bytes": 2228,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "c8f02059694a18d57768b1f513abc66e1f0e8457aa6f2ae2a37b6af2e886671c",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/top-tools/date.svg",
+      "bytes": 1495,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "c964db3167069ae4c9c92be667cb1e6dd3938e3560ef0aab5c4f1af99b4ef395",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/approval/assets/demo-avatar-a.svg",
+      "bytes": 591,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "c96ea9eae62f17c8128bde0c49941c487810ac4c62e9c5058bd88b023f7242f2",
+      "path": "assets/runtime/static-demo-resources/resources/c96ea9eae62f17c8128bde0c49941c487810ac4c62e9c5058bd88b023f7242f2.html",
+      "bytes": 48685,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "cc299681dbcf4f4fbd4e25e974fc4e2debde6d9574de65a7e9213e8e576f050a",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/预警通知-圆角.svg",
+      "bytes": 1028,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "cd9b1bdade64e1d549dff5f38febc016b3f49cc88f041ae659388af6d633f2ae",
+      "path": "assets/runtime/static-demo-resources/resources/cd9b1bdade64e1d549dff5f38febc016b3f49cc88f041ae659388af6d633f2ae.js",
+      "bytes": 25223,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "ceb4db19b880110bdf5ea3db08a46314a6bca09b408676c001beaae2aabc66c0",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/云平台CPC@4x.png",
+      "bytes": 2694,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "ceeba6a606b70309eebedf1386b41b832d54a72803fb32ddfb6a938d9d7811b9",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/应用平台APP@4x.png",
+      "bytes": 2963,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d0e7baefadb3957828443a9918f9785a005db33a900c58abaa25c9d536413216",
+      "path": "assets/runtime/static-demo-resources/resources/d0e7baefadb3957828443a9918f9785a005db33a900c58abaa25c9d536413216.js",
+      "bytes": 9746,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "d2752faa573a37f501c898ae36198c52d79505d9444a63545e8a03d19cc29852",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/source-api.js",
+      "bytes": 3767,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d32dccfec7d1dea5486c728bca68c63d73ccf785f012167420d0ab49a4c9ee59",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/fullscreen.9500e2ac.svg",
+      "bytes": 519,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d44141b7c73c530f20a87562c5d76b7c0992a009eeef339d92d038616ea60b90",
+      "path": "packages/bip-support/resources/workbench-media/service-collab-bg.png",
+      "bytes": 139636,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d472807572217891b2717deacd6d1c55a922fb0d6fd75cd2c2cc86aeecfb9c14",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/rotate-left.2413bd22.svg",
+      "bytes": 925,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d491d358344f842685c1b1585970999db65fe30ecf7ef3867af8814f4016c016",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/echarts/NOTICE",
+      "bytes": 168,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d4a98b3f7e226ab49499ecb4abb45c722ba823ebd9112af8e40bc3b6e3123d0a",
+      "path": "assets/runtime/static-demo-resources/resources/d4a98b3f7e226ab49499ecb4abb45c722ba823ebd9112af8e40bc3b6e3123d0a.js",
+      "bytes": 14194,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "d5dd4eb7216ca8e09a45e283c632eba03e9059e4446a7da1d4a53d728bcbc72c",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/collapse.js",
+      "bytes": 258,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d92f47d541093b950b37b9b06bbc2ff2f20583171ff88a45330681d576e0021b",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/ai-mark.svg",
+      "bytes": 1340,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d93569505d9d996e525d7aa75935f594f1ecc68874333d8ed4920073e3eb1270",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c2.svg",
+      "bytes": 2177,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/react.production.min.js",
+      "bytes": 10751,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "d9dc286fc1d2fa4e7c497bcab4379111e5d4b4761a115166e2a758034f028d43",
+      "path": "assets/runtime/static-demo-resources/resources/d9dc286fc1d2fa4e7c497bcab4379111e5d4b4761a115166e2a758034f028d43.html",
+      "bytes": 1003,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "db0be921481c97c1315665c9e09c029c9ce76d29f20885b1ebe8466be148eef1",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/loading.45d3ff76.svg",
+      "bytes": 3124,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "dc43eed1382ec0de40df191c1edb3f13dbb76a44f66386629f695c5843e55cff",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/rotate-right.2b3c2d14.svg",
+      "bytes": 1087,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "dd246248cf511c3c948b667f6b472e9db221bbd23a7a93a333c698adcdc003bc",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/document-support.js",
+      "bytes": 4635,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "dd75085f1674cdbca193ed1007bf4f054fac914f5610493cae323ab5a8f36aac",
+      "path": "assets/runtime/static-demo-resources/resources/dd75085f1674cdbca193ed1007bf4f054fac914f5610493cae323ab5a8f36aac.js",
+      "bytes": 22732,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "dda58fe976fcbc869157a6a0ff16c082a02fb5678c13176468e19adadfd79c8f",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/images/next-rtl.97c80788.svg",
+      "bytes": 631,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "dda7a98edcf599b9ce231631610df86edb02452f71b0ef8466e82cb3bb596ed9",
+      "path": "assets/runtime/static-demo-resources/resources/dda7a98edcf599b9ce231631610df86edb02452f71b0ef8466e82cb3bb596ed9.js",
+      "bytes": 6843,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "de81f52567cee3ef30a2c4bc8b20cde9f6aedf449f11b394c1205598b38c691d",
+      "path": "packs/bip-web/runtime/bip-tailwind/vendor/tinper-query/325886893e81e8a0ada3b26872aecf92.woff",
+      "bytes": 58312,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "df46c2ea27e8c31aceb77dfd9573ea7f1b1afeb81b7a18a409c72fafc0e63149",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/help-card-bg.webp",
+      "bytes": 77870,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "dfbe447786a54cac60116e487e0645be417b1590f69e646ad072c60390ca68b9",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/refresh.svg",
+      "bytes": 724,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e0fc714096e734f52618871db49b6c45f04d87a8ac53c839afc9dfca707516b0",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/dashboard-tabs.js",
+      "bytes": 2039,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e2e9f19176b9303f703533a7ecc75a04644e344e96fb3aae2142f207a9167cc4",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b2.svg",
+      "bytes": 696,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e37f32c8447653d5eadb3eeca191514d2c6f13ea40654606de2d0f8dbaf9dfc4",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/privacy-policy.svg",
+      "bytes": 4543,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e3c83324916c12f92a2675e3351fafa2b60560b4f0bb5c455b4f8bc8d2634523",
+      "path": "packages/bip-support/resources/workbench-media/service-finance-bg.webp",
+      "bytes": 133436,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e480c694c2eb6dfaed87af7f923b3ce4eb897b54db60ad252e5bc505b128158e",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/account-management.svg",
+      "bytes": 3628,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e4cf7943892a07de35bd3f401b2417a86e1cf1c0423aa46d77c2609fc856bd2a",
+      "path": "assets/runtime/static-demo-resources/resources/e4cf7943892a07de35bd3f401b2417a86e1cf1c0423aa46d77c2609fc856bd2a.html",
+      "bytes": 46078,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "e5352161d6506c33afd7a3a1d00f85e957da64d670b45d66a8438dcda833b95b",
+      "path": "assets/runtime/static-demo-resources/resources/e5352161d6506c33afd7a3a1d00f85e957da64d670b45d66a8438dcda833b95b.css",
+      "bytes": 56624,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "e6d5c220c5e89dbde2c95476a0acce1103eeb61d205b31f315f59916eaa065be",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b4.svg",
+      "bytes": 696,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e6ddc605237233bef91ee3dc3623ef97228e0bf129f63a93d1bf00bc680f15d9",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/core/column-filter.js",
+      "bytes": 4091,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e7d115af3a00b470c7d7f2c0edb8b7782e8e3983acce39b2ecd442781d4f6a22",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/change-business-date.svg",
+      "bytes": 4894,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e8729114ad6fb804a5eef51ff5a12e4c26e6e7810b9b8ac3acf124e90b6f98e8",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/column-resize.js",
+      "bytes": 5614,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "e8927865ab6f975a1fd6fefb91a00aca94bdcb581e78eb69fc0528d1b9867ca3",
+      "path": "assets/runtime/static-demo-resources/resources/e8927865ab6f975a1fd6fefb91a00aca94bdcb581e78eb69fc0528d1b9867ca3.json",
+      "bytes": 1728,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "eb680a1dc4278d359b38df45bdcf4f2e5d0d547075cc0825e6e494f3d6d6457b",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/frame/document-frame-background.jpg",
+      "bytes": 345302,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "ec2489f2639175fb6f6cd1ccdc38e44624ec5289df98e7862c2b3f71e4b4b445",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/maximize.svg",
+      "bytes": 1234,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "ef99495a01f0f6819a45e887ac98e8ce0404a5d2ce06b018896876f2924c0bd3",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/财务云FCC@4x.png",
+      "bytes": 1102,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "efc6f75a399a1996ee9e28d1122bdab839e221091c8117f5fdac2e4f279abb20",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/theme-color-settings.svg",
+      "bytes": 4025,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "f00bdbb17e56e8be8fe3c62c3be5d4304c807df60abfbef45c0aee00e0e15054",
+      "path": "assets/runtime/static-demo-resources/resources/f00bdbb17e56e8be8fe3c62c3be5d4304c807df60abfbef45c0aee00e0e15054.js",
+      "bytes": 10302,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "f0befea960f26d57b1b5c48adcb123660ab99683f3738f4fc8a0c5b1af96bf29",
+      "path": "assets/runtime/static-demo-resources/resources/f0befea960f26d57b1b5c48adcb123660ab99683f3738f4fc8a0c5b1af96bf29.html",
+      "bytes": 51612,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "f14b64448e37b9e76dbd666dc4e61340e3c796d43d5606e3463c34c279b72784",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/my-common.svg",
+      "bytes": 1485,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "f1df383ada02e1873eefa636e4c8291f51eca64bc167fb9486805a1b38ddab6f",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/友工程YE@4x.png",
+      "bytes": 4067,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "f21a6b7d990b7fab2e6dbb24ca261ee7747fe1a433c2b4e533cdd48813b0da61",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/采购云PCC@4x.png",
+      "bytes": 3466,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "f3117e46c5ccbeb8e4cc28047a6e40f2174f34e39859767d86e3eca1919c9ce4",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b3.svg",
+      "bytes": 696,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "f6bd661e78f65cc103088ab7f8f654c74eb7bab6f5f9ac260441c014f6c2423c",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-1.svg",
+      "bytes": 5119,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "f8d76b01457eb1a3cd762567d71c7ca1c01682c961559c9b2586dbd4d9fad4ff",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/scheme-editor-shell.js",
+      "bytes": 4891,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "f982186095dc19563a70346416749cf397525b3f0f81f8967b74901f20609e66",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/协同云SCCC@4x.png",
+      "bytes": 3240,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "fa179cc91f57baf7200e075cd7e540f241052e89c3b04ea18143a15f7fec59ee",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/integration.png",
+      "bytes": 834,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "fbb5c53be50d4d7b4abaa2f0b9f8a746d6592e5785e7eb9bff5875365a47a922",
+      "path": "packages/bip-support/resources/workbench-media/service-human-bg.webp",
+      "bytes": 139606,
+      "source": "existing-default-member"
+    },
+    {
+      "id": "fcfb73191eb5b7f74b65a4f4eec9af1db7d17ea47853bccd0adae42a6622c60a",
+      "path": "assets/runtime/static-demo-resources/resources/fcfb73191eb5b7f74b65a4f4eec9af1db7d17ea47853bccd0adae42a6622c60a.json",
+      "bytes": 1288,
+      "source": "unique-plain-resource"
+    },
+    {
+      "id": "fde1889fcf4b210c2613c7f4ddc634cf9d06f57de492d70c91fd36b425feb7b2",
+      "path": "packs/bip-web/runtime/bip-tailwind/src/js/components/message.js",
+      "bytes": 3506,
+      "source": "existing-default-member"
+    }
+  ]
+}

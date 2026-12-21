@@ -1,0 +1,81 @@
+{
+  "capturedAt": "2026-11-17",
+  "url": "https://c1.yonyoucloud.com/mdf-node/meta/voucherlist/sa_invoicinglist?domainKey=udinghuo&vouchertype=scmsaleinvoice&serviceCode=ybm_saleinvoice",
+  "viewport": {
+    "width": 375,
+    "height": 667
+  },
+  "assets": [
+    {
+      "file": "src/img/detail-browse/robot.webp",
+      "source": "https://obs-dc-core1.yonyoucloud.com/iuap-apcom-file-public/coredoc/90d567ce-8128-455b-a5bd-397ad8d625eb.png",
+      "bytes": 29824,
+      "sha256": "9803c88f9a756286ea9e3f04a8e8206d734d341761f6b0d829eac1e94f1b83b6",
+      "transformation": {
+        "kind": {
+          "format": "WEBP",
+          "lossless": true,
+          "quality": 100,
+          "method": 6,
+          "exact": true
+        },
+        "originalLocalPath": "src/img/detail-browse/robot.png",
+        "originalLocalSha256": "2a78fb2611607f85d7befbe172336bfcac6bd3c13a24931882e47715f0a02257",
+        "originalLocalBytes": 73744,
+        "decodedRGBASha256": "dccf4b5a34b9e51a973178884d90e2d0c605b65c2e325471f623bbbe4584916c",
+        "decodedRGBAIdentical": true,
+        "browserVisualStatus": "BROWSER_SCREENSHOT_IDENTICAL_AT_1X_AND_HALF",
+        "metadata": {},
+        "sourceColorMetadata": {
+          "srgb": 0,
+          "gamma": 0.45455,
+          "dpi": [
+            119.9896,
+            119.9896
+          ]
+        }
+      },
+      "originalSourceRecords": [
+        {
+          "file": "src/img/detail-browse/robot-vacuum.png",
+          "source": "https://obs-dc-core1.yonyoucloud.com/iuap-apcom-file-public/coredoc/e915c6ef-c75c-405e-ad40-420181bc1680.png",
+          "bytes": 73744,
+          "sha256": "2a78fb2611607f85d7befbe172336bfcac6bd3c13a24931882e47715f0a02257"
+        },
+        {
+          "file": "src/img/detail-browse/robot.png",
+          "source": "https://obs-dc-core1.yonyoucloud.com/iuap-apcom-file-public/coredoc/90d567ce-8128-455b-a5bd-397ad8d625eb.png",
+          "bytes": 73744,
+          "sha256": "2a78fb2611607f85d7befbe172336bfcac6bd3c13a24931882e47715f0a02257"
+        }
+      ]
+    },
+    {
+      "file": "src/img/detail-browse/watermark.svg",
+      "source": "原页内联 #shuiyintoubu SVG",
+      "bytes": 267408,
+      "sha256": "c85f8829bbfcb454dd64e6401f83c960f9581063c9ae84fdcc46d0c7575a09e7"
+    }
+  ],
+  "components": [
+    "mt-navbar",
+    "mt-card",
+    "mt-list",
+    "mt-tag-signature",
+    "mt-notice",
+    "mt-toolbar",
+    "mt-button",
+    "MobileUI.popup",
+    "MobileUI.dialog"
+  ],
+  "tokens": [
+    "mui-color-*",
+    "mui-font-size-*",
+    "mui-space-gap-*",
+    "mui-radius-*"
+  ],
+  "notes": [
+    "模板展示示例数据，正式生成只呈现声明字段与记录",
+    "打印使用浏览器本地打印；联查、弃审仅示例提示，不连接后台"
+  ]
+}

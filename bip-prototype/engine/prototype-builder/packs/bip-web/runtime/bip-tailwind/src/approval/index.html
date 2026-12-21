@@ -1,0 +1,2615 @@
+<!DOCTYPE html>
+<!-- Source-level port of components/approval/assets/approval-component.html. Authored HTML/CSS and native interactions retained; React/Tinper mounting replaced with vanilla controls. -->
+<html lang="zh-CN" class="approval-scroll-container">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>审批组件 - Web端</title>
+    <link rel="stylesheet" href="../css/tokens.css" /><link rel="stylesheet" href="./controls.css" /><link rel="stylesheet" href="./flowchart-modal.css?canvas=1" /><link rel="stylesheet" href="../css/theme-compat.css" />
+    <script defer src="../js/core/theme.js"></script>
+    <script>
+      if (new URLSearchParams(location.search).get('embedded') === 'approval-tab') {
+        document.documentElement.classList.add('approval-tab-embedded');
+      }
+
+      const updateApprovalStickyMode = () => {
+        let hostViewportHeight = window.innerHeight;
+        try {
+          hostViewportHeight = window.top?.innerHeight || hostViewportHeight;
+        } catch (error) {
+          // Cross-origin hosts fall back to the iframe viewport height.
+        }
+
+        const screenHeight = Number(window.screen?.availHeight || window.screen?.height || 0);
+        const compactHeight = hostViewportHeight < 660 || (screenHeight > 0 && screenHeight < 660);
+        document.documentElement.classList.toggle('approval-height-compact', compactHeight);
+      };
+
+      updateApprovalStickyMode();
+      window.addEventListener('resize', updateApprovalStickyMode);
+      try {
+        if (window.top && window.top !== window) {
+          window.top.addEventListener('resize', updateApprovalStickyMode);
+        }
+      } catch (error) {
+        // Keep the iframe resize listener when the host cannot be observed.
+      }
+
+      const updateApprovalScrollShadow = () => {
+        const documentScrollTop = document.documentElement?.scrollTop || 0;
+        const bodyScrollTop = document.body?.scrollTop || 0;
+        const scrollTop = Math.max(window.scrollY || 0, documentScrollTop, bodyScrollTop);
+        document.documentElement.classList.toggle('approval-is-scrolled', scrollTop > 0);
+      };
+
+      updateApprovalScrollShadow();
+      window.addEventListener('scroll', updateApprovalScrollShadow, { passive: true });
+      document.addEventListener('scroll', updateApprovalScrollShadow, { passive: true, capture: true });
+      try {
+        if (window.top && window.top !== window) {
+          window.top.addEventListener('scroll', updateApprovalScrollShadow, { passive: true });
+        }
+      } catch (error) {
+        // Keep the iframe scroll listener when the host cannot be observed.
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --soft-bg: #f5f7fb;
+        --soft-row: #fafbfd;
+        --line: #e8edf5;
+        --line-strong: #d9e1ec;
+        --text: #111111;
+        --text-2: #333333;
+        --text-3: #666666;
+        --text-4: #999999;
+        --blue: #5c8ce9;
+        --blue-soft: rgba(92, 140, 233, 0.1);
+        --green: #17c287;
+        --orange: #ff9d00;
+        --link: #0033cc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: auto;
+        background: var(--bg);
+        color: var(--text);
+        font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+          "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+
+      .page {
+        width: 360px;
+        min-width: 300px;
+        max-width: 100vw;
+        margin: 0 auto;
+        position: relative;
+        background: #fff;
+        padding-bottom: 24px;
+      }
+
+      html.approval-tab-embedded .page {
+        width: 100%;
+        min-width: 300px;
+        max-width: 100%;
+      }
+
+      html.approval-tab-embedded,
+      html.approval-tab-embedded body {
+        scrollbar-width: none;
+      }
+
+      html.approval-tab-embedded::-webkit-scrollbar,
+      html.approval-tab-embedded body::-webkit-scrollbar {
+        display: none;
+      }
+
+      .header {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+      }
+
+      html.approval-tab-embedded .header {
+        display: none;
+      }
+
+      .header-title {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--text-2);
+      }
+
+      .close {
+        width: 18px;
+        height: 18px;
+        position: relative;
+        flex: 0 0 auto;
+      }
+
+      .close::before,
+      .close::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 1px;
+        width: 1px;
+        height: 16px;
+        background: #8c94a3;
+      }
+
+      .close::before {
+        transform: rotate(45deg);
+      }
+
+      .close::after {
+        transform: rotate(-45deg);
+      }
+
+      .section {
+        position: sticky;
+        top: 0;
+        z-index: 6;
+        padding: 0 20px 12px;
+        background: #fff;
+        box-shadow: none;
+      }
+
+      html.approval-is-scrolled .section {
+        box-shadow: 0 1px 4px rgba(31, 48, 78, 0.08);
+      }
+
+      html.approval-height-compact .section {
+        position: static;
+        box-shadow: none;
+      }
+
+      .stage-switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 8px 0 6px;
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .stage-switch-icon {
+        width: 10px;
+        height: 6px;
+        margin-top: 2px;
+        flex: 0 0 auto;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding-top: 2px;
+      }
+
+      .action-btn {
+        min-width: 38px;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 4px;
+        border: 1px solid #cbd2d9;
+        background: #eef4fc;
+        color: var(--text-2);
+        font-size: 14px;
+        line-height: 26px;
+        text-align: center;
+      }
+
+      .action-btn.active {
+        border-color: var(--blue);
+        background: var(--blue-soft);
+        box-shadow: 0 0 5px rgba(92, 140, 233, 0.15);
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .editor {
+        margin-top: 8px;
+      }
+
+      .editor-box {
+        width: 100%;
+        border: 1px solid rgba(80, 87, 102, 0.5);
+        border-radius: 4px;
+        background: #fff;
+        padding: 4px;
+      }
+
+      .editor-top {
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+        padding-left: 4px;
+      }
+
+      .editor-text {
+        flex: 1 1 auto;
+        min-height: 18px;
+        font-size: 12px;
+        line-height: 18px;
+        color: var(--text);
+      }
+
+      .expand-icon {
+        position: relative;
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+      }
+
+      .expand-icon::before,
+      .expand-icon::after {
+        content: "";
+        position: absolute;
+        border-color: #8b95a6;
+        border-style: solid;
+      }
+
+      .expand-icon::before {
+        top: 2px;
+        right: 2px;
+        width: 6px;
+        height: 6px;
+        border-width: 1px 1px 0 0;
+      }
+
+      .expand-icon::after {
+        right: 2px;
+        top: 2px;
+        width: 7px;
+        height: 1px;
+        background: #8b95a6;
+        transform: rotate(-45deg);
+        transform-origin: right center;
+        border: 0;
+      }
+
+      .editor-bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-top: 4px;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .tool {
+        width: 24px;
+        height: 24px;
+        position: relative;
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: default;
+      }
+
+      .tool[hidden] {
+        display: none;
+      }
+
+      .tool-icon {
+        width: 16px;
+        height: 16px;
+        display: block;
+        opacity: 0.62;
+      }
+
+      .tool-icon.common-phrase-icon,
+      .tool-icon.smart-audit-tool-icon,
+      .tool-icon.cloud-signature-icon {
+        width: 16px !important;
+        height: 16px !important;
+        min-width: 16px;
+        min-height: 16px;
+        max-width: 16px;
+        max-height: 16px;
+        flex: 0 0 16px;
+        font-size: 16px;
+        line-height: 16px;
+        object-fit: fill;
+      }
+
+      .tool.attach::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 5px;
+        width: 8px;
+        height: 12px;
+        border: 1.4px solid #7e8798;
+        border-top: 0;
+        border-radius: 0 0 4px 4px;
+      }
+
+      .signature-box {
+        width: 64px;
+        height: 44px;
+        border: 1px solid #f4f4f4;
+        border-radius: 4px;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2d2d2d;
+        font-family: "Snell Roundhand", "Brush Script MT", cursive;
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      .editor-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 6px;
+      }
+
+      .editor-action-buttons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .editor-action-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .approval-button-host {
+        display: inline-flex;
+        flex: 0 0 auto;
+      }
+
+      .approval-button-host .approval-button {
+        min-width: 0;
+        height: 28px;
+        padding: 0 8px;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 26px;
+      }
+
+      .approval-button-host.draft {
+        width: 74px;
+      }
+
+      .approval-button-host.confirm {
+        width: 60px;
+      }
+
+      .approval-button-host.confirm .approval-button {
+        width: 100%;
+      }
+
+      .approval-button-host.copy {
+        width: 40px;
+      }
+
+      .approval-button-host.copy .approval-button {
+        height: 20px;
+        padding: 0;
+        border-color: transparent !important;
+        background: transparent !important;
+        color: var(--link) !important;
+        font-size: 12px;
+        line-height: 20px;
+      }
+
+      .approval-button-host.copy .approval-button:hover,
+      .approval-button-host.copy .approval-button:focus {
+        border-color: transparent !important;
+        background: transparent !important;
+        color: #002399 !important;
+      }
+
+      .link-btn {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--link);
+        font-size: 12px;
+        line-height: 20px;
+        cursor: pointer;
+      }
+
+      .link-btn:hover,
+      .link-btn:focus-visible {
+        color: #002399;
+        outline: 0;
+      }
+
+      .action-feedback {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        z-index: 30;
+        padding: 5px 10px;
+        border: 1px solid #d9e5fb;
+        border-radius: 3px;
+        background: #f5f8ff;
+        color: #31589d;
+        font-size: 12px;
+        line-height: 18px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, -6px);
+        transition: opacity 160ms ease, transform 160ms ease;
+      }
+
+      .action-feedback.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      .smart-audit-modal {
+        max-width: calc(100vw - 32px);
+      }
+
+      .smart-audit-modal .wui-modal-content {
+        overflow: hidden;
+        border-radius: 4px;
+        background: #fff;
+      }
+
+      .smart-audit-modal .wui-modal-header,
+      .smart-audit-modal .wui-modal-footer {
+        display: none;
+      }
+
+      .smart-audit-modal .wui-modal-body {
+        padding: 0;
+      }
+
+      .smart-audit-image-shell {
+        position: relative;
+        width: 397px;
+        max-width: calc(100vw - 32px);
+        line-height: 0;
+      }
+
+      .smart-audit-image {
+        display: block;
+        width: 397px;
+        max-width: 100%;
+        height: auto;
+      }
+
+      .smart-audit-close {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 1;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: transparent;
+        cursor: pointer;
+      }
+
+      .smart-audit-close:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: -2px;
+      }
+
+      .confirm-btn {
+        width: 40px;
+        height: 28px;
+        border-radius: 4px;
+        background: #ff2b2b;
+        color: #fff;
+        font-size: 14px;
+        line-height: 28px;
+        text-align: center;
+      }
+
+      .attach-row {
+        padding: 6px 20px 0;
+      }
+
+      .attach-label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--text-2);
+        font-size: 13px;
+        line-height: 20px;
+      }
+
+      .fold-arrow {
+        width: 14px;
+        height: 14px;
+        margin-top: 0;
+        flex: 0 0 auto;
+        cursor: pointer;
+      }
+
+      .fold-arrow-icon {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .message-card {
+        margin: 8px 20px 0;
+        padding: 10px 12px 9px;
+        border-radius: 4px;
+        background: #f1f5fb;
+      }
+
+      .message-card strong {
+        display: block;
+        margin-bottom: 2px;
+        color: var(--text-2);
+        font-size: 13px;
+        line-height: 20px;
+      }
+
+      .message-card p {
+        margin: 0;
+        color: #4c5665;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .message-time {
+        margin-top: 4px;
+        color: var(--text-4);
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .history-title {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 12px 20px 8px;
+        color: var(--text-2);
+        font-size: 13px;
+        line-height: 20px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .history-wrap {
+        position: relative;
+        padding: 0 0 24px;
+      }
+
+      .history-wrap::before {
+        content: "";
+        position: absolute;
+        left: 98px;
+        top: 0;
+        bottom: 24px;
+        border-left: 1px dotted #d7dce5;
+      }
+
+      .history-summary {
+        margin-left: 108px;
+        margin-right: 20px;
+        margin-bottom: 0;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 14px;
+        border-radius: 12px;
+        background: #f5f5f5;
+        color: var(--text-2);
+        font-size: 12px;
+        line-height: 24px;
+      }
+
+      .history-summary.is-collapsed {
+        margin-bottom: 8px;
+      }
+
+      .summary-user {
+        width: 10px;
+        height: 10px;
+        color: var(--text-3);
+        flex: 0 0 auto;
+        cursor: pointer;
+      }
+
+      .summary-user .icon-svg {
+        transition: transform 160ms ease;
+      }
+
+      .summary-user.is-collapsed .icon-svg {
+        transform: rotate(-90deg);
+      }
+
+      .group-head {
+        display: grid;
+        grid-template-columns: 90px 18px 1fr 18px;
+        align-items: center;
+        gap: 0;
+        min-height: 32px;
+        padding-right: 12px;
+        background: var(--soft-row);
+        border-top: 1px solid #f7f8fb;
+      }
+
+      .group-head.spaced {
+        margin-top: 8px;
+      }
+
+      .left-label {
+        padding-left: 20px;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px;
+      }
+
+      .left-label span {
+        display: block;
+        color: #757575;
+        font-weight: 400;
+      }
+
+      .head-dot {
+        position: relative;
+        width: 18px;
+        height: 18px;
+      }
+
+      .group-title {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        color: var(--text-2);
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .group-title .caret {
+        width: 8px;
+        height: 8px;
+        flex: 0 0 auto;
+        cursor: pointer;
+      }
+
+      .group-title .caret .icon-svg {
+        transition: transform 160ms ease;
+      }
+
+      .group-head.collapsed .group-title .caret .icon-svg {
+        transform: rotate(-90deg);
+      }
+
+      .group-title .group-icon {
+        position: relative;
+        width: 12px;
+        height: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        flex: 0 0 auto;
+        color: #fff;
+        font-size: 9px;
+        line-height: 12px;
+      }
+
+      .group-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        line-height: 20px;
+      }
+
+      .expandable-text {
+        min-width: 0;
+        max-height: 40px;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        text-overflow: ellipsis;
+      }
+
+      .expandable-text.is-expanded {
+        display: block;
+        max-height: none;
+        overflow: visible;
+        -webkit-line-clamp: unset;
+      }
+
+      .text-expand-toggle {
+        display: none;
+        flex: 0 0 auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--link);
+        font-size: 12px;
+        line-height: 18px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .text-expand-toggle.is-visible {
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .group-title .text-expand-toggle,
+      .person .text-expand-toggle,
+      .expected-person .text-expand-toggle {
+        align-self: flex-end;
+      }
+
+      .group-icon-bg {
+        position: absolute;
+        inset: 0;
+      }
+
+      .group-icon-label {
+        position: relative;
+        z-index: 1;
+      }
+
+      .group-icon-start {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .group-icon-stage {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .head-tail {
+        width: 14px;
+        height: 14px;
+        position: relative;
+        color: #999;
+        flex: 0 0 auto;
+      }
+
+      .history-card {
+        position: relative;
+        display: grid;
+        grid-template-columns: 90px 18px 1fr;
+        padding: 0 12px 0 0;
+        min-height: 0;
+        transition: background-color 120ms ease;
+      }
+
+      .history-card.current-stage {
+        background: linear-gradient(90deg, #eef4ff 0%, #f6f9ff 52%, #fbfcfe 100%);
+      }
+
+      .history-card:hover {
+        background: #e8eef8;
+      }
+
+      .history-card.tall {
+        min-height: 0;
+      }
+
+      .history-card.current-stage::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 3px;
+        background: var(--blue);
+        pointer-events: none;
+      }
+
+      .history-card.attach {
+        min-height: 314px;
+      }
+
+      .state-col {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 16px;
+        padding-left: 16px;
+      }
+
+      .state-label {
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 16px;
+      }
+
+      .state-label.muted {
+        color: var(--text-2);
+      }
+
+      .state-label.break {
+        line-height: 18px;
+      }
+
+      .status-label-hidden {
+        visibility: hidden;
+      }
+
+      .dot-col {
+        position: relative;
+      }
+
+      .dot-col::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 0;
+        bottom: 0;
+        width: 1px;
+        background: transparent;
+      }
+
+      .node-dot {
+        position: absolute;
+        left: 2px;
+        top: 18px;
+        width: 12px;
+        height: 12px;
+        display: block;
+      }
+
+      .history-card.start-approval-card .dot-col::after {
+        display: none;
+      }
+
+      .history-card.start-approval-card::after {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: 97px;
+        top: 30px;
+        bottom: 0;
+        width: 3px;
+        background: #fff;
+        pointer-events: none;
+      }
+
+      .panel-box .node-dot {
+        left: -7px;
+      }
+
+      .content-col {
+        min-width: 0;
+        padding: 8px 0 8px 12px;
+      }
+
+      .history-card.smart-audit-approver-card .content-col {
+        padding-top: 8px;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 24px;
+      }
+
+      .person {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1 1 auto;
+        min-width: 0;
+        transition: background-color 120ms ease;
+      }
+
+      .history-card.smart-audit-approver-card .card-head,
+      .history-card.smart-audit-approver-card .person {
+        align-items: flex-start;
+      }
+
+      .person:hover,
+      .expected-person:hover {
+        background: #e8eef8;
+      }
+
+      .expected-people {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px 14px;
+        min-width: 0;
+      }
+
+      .expected-person {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 0 1 auto;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      .expected-person .avatar {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+
+      .expected-person-name {
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: calc(100% - 30px);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 18px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .expected-count {
+        margin-top: 6px;
+        color: #999;
+      }
+
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        overflow: hidden;
+        background: #d5dbe7 center / cover no-repeat;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .person-name {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 100%;
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 20px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+
+      .head-actions {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+        color: #9aa1ad;
+        flex: 0 0 auto;
+      }
+
+      .action-icon,
+      .swap-icon,
+      .more-icon {
+        width: 16px;
+        height: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #9aa1ad;
+        flex: 0 0 auto;
+      }
+
+      .smart-audit-icon {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .smart-audit-icon img {
+        width: 16px;
+        height: 16px;
+        display: block;
+      }
+
+      .smart-audit-icon:hover,
+      .smart-audit-icon:focus-visible {
+        background: #eef4fc;
+        outline: 0;
+      }
+
+      .more-icon {
+        cursor: pointer;
+        border-radius: 2px;
+      }
+
+      .more-icon.is-open {
+        color: var(--blue);
+        background: #eef4fc;
+      }
+
+      .action-menu {
+        position: absolute;
+        top: calc(100% + 6px);
+        right: 0;
+        z-index: 20;
+        width: 92px;
+        padding: 4px 0;
+        border: 1px solid #e5e8ef;
+        border-radius: 4px;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(32, 42, 58, 0.16);
+      }
+
+      .action-menu-item {
+        width: 100%;
+        min-height: 28px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px;
+        border: 0;
+        background: transparent;
+        color: var(--text-2);
+        font: inherit;
+        font-size: 12px;
+        line-height: 20px;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .action-menu-item:hover,
+      .action-menu-item:focus-visible {
+        background: #f4f7fb;
+        color: var(--text);
+        outline: 0;
+      }
+
+      .action-menu-item .icon-svg {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+      }
+
+      .action-tooltip-host {
+        width: 16px;
+        height: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+      }
+
+      .action-tooltip-host[data-tooltip-title="智能审核结果"] {
+        width: 16px;
+        height: 16px;
+      }
+
+      .head-actions .action-tooltip-host[data-tooltip-title="智能审核结果"] {
+        width: 24px;
+        height: 24px;
+      }
+
+      .head-actions .action-tooltip-host[data-tooltip-title="智能审核结果"] > span {
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tool-tooltip-host {
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 24px;
+      }
+
+      .card-title {
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 20px;
+        margin-top: 2px;
+      }
+
+      .card-desc {
+        color: var(--text-3);
+        font-size: 12px;
+        line-height: 18px;
+        margin-top: 2px;
+      }
+
+      .card-desc .blue {
+        color: var(--link);
+      }
+
+      .card-time {
+        color: var(--text-4);
+        font-size: 12px;
+        line-height: 18px;
+        margin-top: 8px;
+      }
+
+      .em-time {
+        color: var(--orange);
+        font-size: 12px;
+        line-height: 20px;
+        margin-top: 2px;
+      }
+
+      .card-note {
+        display: inline-block;
+        margin-top: 4px;
+        padding: 0 6px;
+        background: #dfe8ff;
+        border-radius: 2px;
+        color: #4b5f8d;
+        font-size: 12px;
+        line-height: 20px;
+      }
+
+      .panel-box {
+        margin: 8px 20px 0 8px;
+        border: 1px solid #eceff4;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #fff;
+      }
+
+      .thumb-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 56px);
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .thumb {
+        width: 56px;
+        height: 56px;
+        border: 0.75px solid #dbdbdb;
+        border-radius: 4.8px;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .t1 {
+        background: linear-gradient(135deg, #f4f2ef 0%, #fff 50%, #e7ece7 100%);
+      }
+
+      .t2 {
+        background: linear-gradient(135deg, #fff2dc 0%, #f8ffff 58%, #f4f0ff 100%);
+      }
+
+      .t3 {
+        background: linear-gradient(135deg, #f3f4fa 0%, #ffffff 55%, #eee7db 100%);
+      }
+
+      .t4 {
+        background: linear-gradient(135deg, #ececec 0%, #fff 52%, #eef0f1 100%);
+      }
+
+      .t5 {
+        background: linear-gradient(135deg, #f8e9f0 0%, #ffffff 42%, #e7f3ff 100%);
+      }
+
+      .t6 {
+        background: linear-gradient(135deg, #edf3fa 0%, #fff 50%, #f0f6ef 100%);
+      }
+
+      .t7 {
+        background: linear-gradient(135deg, #f3ede8 0%, #fff 52%, #eef1f5 100%);
+      }
+
+      .t8 {
+        background: linear-gradient(135deg, #e4efdf 0%, #fff 54%, #f6f3d8 100%);
+      }
+
+      .t9 {
+        background: linear-gradient(135deg, #f5f2d7 0%, #fff 46%, #e8effd 100%);
+      }
+
+      .files {
+        display: grid;
+        gap: 4px;
+        margin-top: 6px;
+      }
+
+      .file {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #555;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .file-icon {
+        width: 16px;
+        height: 16px;
+        border-radius: 2px;
+        color: #fff;
+        font-size: 11px;
+        line-height: 16px;
+        text-align: center;
+        flex: 0 0 auto;
+      }
+
+      .file-icon.doc {
+        background: #6d8fe9;
+      }
+
+      .file-icon.xls {
+        background: #35b567;
+      }
+
+      .file-icon.pdf {
+        background: #ff8b70;
+      }
+
+      .attach-count {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 4px;
+        color: #555;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .attach-count::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        border: 1px solid #666;
+        border-radius: 5px;
+        border-top-color: transparent;
+        transform: rotate(-45deg);
+      }
+
+      .sign {
+        margin-top: 4px;
+        color: #222;
+        font-family: "Snell Roundhand", "Brush Script MT", cursive;
+        font-size: 24px;
+        line-height: 28px;
+      }
+
+      .footer {
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        z-index: 10;
+        width: 360px;
+        min-width: 300px;
+        max-width: 100vw;
+        height: 24px;
+        border: 0;
+        border-top: 1px solid #f0f0f0;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        color: var(--link);
+        font-size: 13px;
+        line-height: 20px;
+        transform: translateX(-50%);
+      }
+
+      .footer::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        background: url('./icon-view-flowchart.svg') center / contain no-repeat;
+        box-sizing: border-box;
+        position: relative;
+      }
+
+      .icon-svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .icon-svg path,
+      .icon-svg circle {
+        fill: currentColor;
+      }
+
+      .head-dot .icon-svg,
+      .node-dot .icon-svg,
+      .head-tail .icon-svg,
+      .fold-arrow .icon-svg,
+      .summary-user .icon-svg,
+      .stage-switch-icon .icon-svg,
+      .group-title .caret .icon-svg {
+        color: inherit;
+      }
+
+      .head-dot .icon-svg {
+        display: none;
+      }
+      .history-card .avatar[data-avatar-image="./demo-avatar-a.svg"] { background-image: url('./demo-avatar-a.svg'); }
+      .history-card .avatar[data-avatar-image="./demo-avatar-b.svg"] { background-image: url('./demo-avatar-b.svg'); }
+      .history-card .avatar[data-avatar-image="./demo-avatar-c.svg"] { background-image: url('./demo-avatar-c.svg'); }
+      .history-card .avatar[data-avatar-image="./demo-avatar-d.svg"] { background-image: url('./demo-avatar-d.svg'); }
+    </style>
+  </head>
+  <body>
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+      <symbol id="icon-pass" viewBox="0 0 1024 1024">
+        <path d="M512 0C794.77 0 1024 229.23 1024 512C1024 794.77 794.77 1024 512 1024C229.23 1024 0 794.77 0 512C0 229.23 229.23 0 512 0ZM770.67 316.747C744.873 295.949 707.1 300.001 686.302 325.798L473.331 589.954L341.468 463.812C317.523 440.906 279.542 441.749 256.636 465.694C233.73 489.64 234.572 527.62 258.518 550.526L437.575 721.813C462.967 746.104 503.705 743.471 525.76 716.115L779.722 401.115C800.52 375.318 796.467 337.545 770.67 316.747Z" />
+      </symbol>
+      <symbol id="icon-pending" viewBox="0 0 1024 1024">
+        <path d="M512 0C794.77 0 1024 229.23 1024 512C1024 794.77 794.77 1024 512 1024C229.23 1024 0 794.77 0 512C0 229.23 229.23 0 512 0ZM498.775 264.238C465.638 264.238 438.776 291.101 438.775 324.238V563.573C438.775 596.71 465.638 623.573 498.775 623.573H758.124C791.261 623.573 818.124 596.71 818.124 563.573C818.124 530.436 791.261 503.573 758.124 503.573L558.775 503.572V324.238C558.775 291.101 531.912 264.238 498.775 264.238Z" />
+      </symbol>
+      <symbol id="icon-urge" viewBox="0 0 11.3262 14.2461">
+        <path d="M7.1416 12.7832C7.45161 12.6625 7.80126 12.8166 7.92188 13.127C8.04228 13.4372 7.88885 13.7864 7.5791 13.9072C7.0139 14.1274 6.35283 14.2461 5.66504 14.2461C4.97725 14.2461 4.31617 14.1274 3.75098 13.9072C3.44124 13.7864 3.28781 13.4372 3.4082 13.127C3.52882 12.8166 3.87847 12.6625 4.18848 12.7832C4.61101 12.9477 5.12351 13.04 5.66504 13.04C6.20656 13.04 6.71907 12.9477 7.1416 12.7832ZM5.6543 0C6.00519 0 6.29004 0.284846 6.29004 0.635742V1.53809C8.8025 1.84147 10.755 3.97566 10.7969 6.57715V9.62891C10.7969 9.95641 10.5316 10.2217 10.2041 10.2217C9.87999 10.2215 9.61656 9.96157 9.61133 9.63867V6.66211C9.61109 4.46506 7.84709 2.68652 5.67383 2.68652C3.52226 2.68662 1.77214 4.42991 1.7373 6.59668L1.73633 6.66211V10.9844H10.7324C11.0599 10.9844 11.3261 11.2497 11.3262 11.5771C11.3262 11.9047 11.0599 12.1699 10.7324 12.1699H0.592773C0.265373 12.1698 0 11.9046 0 11.5771C0.000115539 11.264 0.243134 11.01 0.550781 10.9883V6.66211C0.550998 4.03562 2.49839 1.86688 5.01953 1.54297V0.635742C5.01953 0.284964 5.30356 0.000190817 5.6543 0Z" />
+      </symbol>
+      <symbol id="icon-caret" viewBox="0 0 10 6">
+        <path d="M5 3.89736L1.28222 0.217736C0.988892 -0.0725786 0.513319 -0.0725786 0.219994 0.217736C-0.0733312 0.50805 -0.0733312 0.978742 0.219994 1.26906L5 6L9.78001 1.26906C10.0733 0.978742 10.0733 0.50805 9.78001 0.217736C9.48668 -0.0725786 9.01111 -0.0725786 8.71778 0.217736L5 3.89736Z" />
+      </symbol>
+      <symbol id="icon-stage-blue" viewBox="0 0 14 14">
+        <circle cx="7" cy="7" r="7" />
+      </symbol>
+      <symbol id="icon-stage-gray" viewBox="0 0 14 14">
+        <circle cx="7" cy="7" r="7" />
+      </symbol>
+      <symbol id="icon-stage-ring" viewBox="0 0 12 12">
+        <path d="M6 0C9.31371 0 12 2.68629 12 6C12 9.31371 9.31371 12 6 12C2.68629 12 0 9.31371 0 6C0 2.68629 2.68629 0 6 0ZM6 1.40625C3.46294 1.40625 1.40625 3.46294 1.40625 6C1.40625 8.53706 3.46294 10.5938 6 10.5938C8.53706 10.5938 10.5938 8.53706 10.5938 6C10.5938 3.46294 8.53706 1.40625 6 1.40625Z" />
+      </symbol>
+      <symbol id="icon-share" viewBox="0 0 16 16">
+        <path d="M9.95118 2.40513C10.8974 2.40518 11.6664 3.16484 11.6817 4.10728V5.86021H12.2686C13.2148 5.86021 13.9838 6.61989 13.999 7.56236L14 7.59068V11.869C14 12.815 13.2403 13.584 12.2979 13.5995H7.76173C6.81568 13.5994 6.04673 12.8406 6.03126 11.8983V11.6835C6.03126 11.3895 6.26952 11.1504 6.56349 11.1503C6.85463 11.1503 7.09101 11.3847 7.09572 11.6747L7.09669 11.6835V11.869C7.09669 12.2329 7.38846 12.5291 7.75099 12.535H12.2686C12.6324 12.535 12.9285 12.243 12.9346 11.8807V7.59068C12.9345 7.22699 12.6426 6.93168 12.2803 6.92564H7.76173C7.39785 6.9257 7.10257 7.21748 7.09669 7.57994V8.72935C7.09669 8.75289 7.09184 8.77596 7.08888 8.79869L7.99025 8.79771C8.28399 8.79736 8.52265 9.03524 8.52345 9.32896C8.52404 9.62 8.2909 9.85773 8.00099 9.86314H7.99122L3.61036 9.87095L4.28517 10.5379L4.29103 10.5438C4.48674 10.7435 4.48628 11.0638 4.28907 11.2635C4.08984 11.4652 3.76524 11.4675 3.56349 11.2684L2.27247 9.99302L2.26466 9.98521C1.91034 9.62661 1.91383 9.04847 2.27247 8.6942L3.56349 7.41978L3.56935 7.41392C3.77143 7.22067 4.09175 7.22416 4.28907 7.42369L4.29493 7.42955C4.48826 7.63166 4.48489 7.95296 4.28517 8.15025L3.61915 8.8065L6.0381 8.80162C6.03528 8.78082 6.03161 8.75963 6.03126 8.73814V7.59068C6.03137 6.64466 6.7909 5.87647 7.73341 5.86119L7.76173 5.86021H10.6162V4.1356C10.6162 3.77171 10.3245 3.47644 9.96193 3.47056L9.95118 3.46959H4.87306C4.5093 3.46979 4.2139 3.7625 4.20802 4.12486V5.40806C4.20802 5.70197 3.96967 5.94005 3.67579 5.94029C3.38465 5.94029 3.14729 5.70684 3.14259 5.41685V4.1356C3.14259 3.18952 3.9022 2.42046 4.84474 2.40513H9.95118Z" />
+      </symbol>
+      <symbol id="icon-comment" viewBox="0 0 16 16">
+        <path d="M2.2 2.8C2.2 2.13726 2.73726 1.6 3.4 1.6H12.6C13.2627 1.6 13.8 2.13726 13.8 2.8V9.4C13.8 10.0627 13.2627 10.6 12.6 10.6H7.8L4.45 13.05C4.05503 13.3388 3.5 13.0567 3.5 12.5674V10.6H3.4C2.73726 10.6 2.2 10.0627 2.2 9.4V2.8ZM4.4 4.9C4.4 5.17614 4.62386 5.4 4.9 5.4H11.1C11.3761 5.4 11.6 5.17614 11.6 4.9C11.6 4.62386 11.3761 4.4 11.1 4.4H4.9C4.62386 4.4 4.4 4.62386 4.4 4.9ZM4.9 7H9.8C10.0761 7 10.3 7.22386 10.3 7.5C10.3 7.77614 10.0761 8 9.8 8H4.9C4.62386 8 4.4 7.77614 4.4 7.5C4.4 7.22386 4.62386 7 4.9 7Z" />
+      </symbol>
+      <symbol id="icon-attach" viewBox="0 0 16 16">
+        <path d="M10.7497 4.25029C11.7259 5.2266 11.7259 6.8095 10.7497 7.78582L6.1536 12.3819C5.37255 13.163 4.10622 13.163 3.32517 12.3819C2.54412 11.6009 2.54412 10.3345 3.32517 9.55348L7.56782 5.31083C8.1536 4.72505 9.10335 4.72505 9.68914 5.31083C10.2749 5.89662 10.2749 6.84636 9.68914 7.43215L5.79943 11.3218C5.60416 11.5171 5.28757 11.5171 5.09232 11.3218C4.89706 11.1266 4.89706 10.81 5.09232 10.6147L8.62848 7.07859C8.82374 6.88333 8.82374 6.56674 8.62848 6.37148C8.43322 6.17622 8.11664 6.17622 7.92138 6.37148L4.38521 9.90764C3.79943 10.4934 3.79943 11.4431 4.38521 12.0289C4.97099 12.6147 5.92074 12.6147 6.50652 12.0289L10.3952 8.1402C10.9809 7.55442 10.9809 6.60467 10.3952 6.01889C9.80936 5.43311 8.85961 5.43311 8.27383 6.01889L4.73962 9.5531C4.54436 9.74835 4.22777 9.74835 4.03251 9.5531C3.83726 9.35784 3.83726 9.04125 4.03251 8.84599L7.56673 5.31177C8.54293 4.33555 10.1259 4.33555 11.1021 5.31177C12.0783 6.28798 12.0783 7.87091 11.1021 8.84713L7.21243 12.7368C6.23622 13.713 4.65329 13.713 3.67708 12.7368C2.70086 11.7606 2.70086 10.1777 3.67708 9.20148L7.92073 4.95784C8.89695 3.98162 10.4799 3.98162 11.4561 4.95784L10.7497 4.25029Z" />
+      </symbol>
+      <symbol id="icon-more-dots" viewBox="0 0 14 14">
+        <circle cx="7" cy="2.5" r="1.15" />
+        <circle cx="7" cy="7" r="1.15" />
+        <circle cx="7" cy="11.5" r="1.15" />
+      </symbol>
+    </svg>
+    <main class="page">
+      <header class="header">
+        <h1 class="header-title">审批</h1>
+        <div class="close" aria-hidden="true"></div>
+      </header>
+
+      <section class="section">
+        <div class="stage-switch">经理审批环节
+          <span class="stage-switch-icon" aria-hidden="true">
+            <svg class="icon-svg" viewBox="0 0 10 6"><use href="#icon-caret"></use></svg>
+          </span>
+        </div>
+        <div class="actions">
+          <div class="action-btn active">同意</div>
+          <div class="action-btn">退回</div>
+          <div class="action-btn">转发</div>
+          <div class="action-btn">抄送</div>
+        </div>
+
+        <div class="editor">
+          <div class="editor-box">
+            <div class="editor-top">
+              <div class="editor-text">请各位核实价格并审批，谢谢。</div>
+              <div class="expand-icon" aria-hidden="true"></div>
+            </div>
+            <div class="editor-bottom">
+              <div class="toolbar">
+                <div class="tool ai approval-opinion-tool" data-approval-tooltip="AI生成审批意见" role="img" aria-label="AI生成审批意见" tabindex="0">
+                  <img class="tool-icon smart-audit-tool-icon" src="./AI标识.svg" alt="">
+                </div>
+                <div class="tool t approval-opinion-tool" data-approval-tooltip="常用语">
+                  <img class="tool-icon common-phrase-icon" src="./icon-common-phrase.svg" alt="">
+                </div>
+                <div class="tool edit approval-opinion-tool" data-approval-tooltip="云签名">
+                  <img class="tool-icon cloud-signature-icon" src="./icon-cloud-signature.svg" alt="">
+                </div>
+                <div class="tool attach" hidden></div>
+              </div>
+              <div class="signature-box">Mdy</div>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <div class="editor-action-links">
+              <button id="attachment-action" class="link-btn" type="button">附件</button>
+              <div id="copy-opinion-button" class="approval-button-host copy"></div>
+            </div>
+            <div class="editor-action-buttons">
+              <div id="draft-opinion-button" class="approval-button-host draft"></div>
+              <div id="confirm-opinion-button" class="approval-button-host confirm"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="attach-row">
+        <div class="attach-label" role="button" tabindex="0" aria-expanded="true" aria-label="收起或展开附言">
+          <div class="fold-arrow fold-arrow-secondary" aria-hidden="true">
+            <img class="fold-arrow-icon" src="./icon-fold-arrow-expanded.svg" data-expanded-src="./icon-fold-arrow-expanded.svg" data-collapsed-src="./icon-fold-arrow-collapsed.svg" alt="">
+          </div>
+          <span>附言</span>
+        </div>
+      </div>
+
+      <div class="message-card">
+        <strong>王晓伟(发起人):</strong>
+        <p>领导，deadline快到了，麻烦帮忙代审批一下吧！下次会提前规划，避免这种紧急的情况。</p>
+        <div class="message-time">2026-07-10 13:45</div>
+      </div>
+
+      <div class="history-title" role="button" tabindex="0" aria-expanded="true" aria-label="收起或展开审批历史">
+        <div class="fold-arrow fold-arrow-primary" aria-hidden="true">
+          <img class="fold-arrow-icon" src="./icon-fold-arrow-expanded.svg" data-expanded-src="./icon-fold-arrow-expanded.svg" data-collapsed-src="./icon-fold-arrow-collapsed.svg" alt="">
+        </div>
+        <span>审批历史</span>
+      </div>
+
+      <section class="history-wrap">
+        <div class="history-summary">
+          <span class="summary-user is-collapsed" role="button" tabindex="0" aria-expanded="false" aria-label="收起或展开预计审批环节">
+            <svg class="icon-svg" viewBox="0 0 10 6"><use href="#icon-caret"></use></svg>
+          </span>
+          <span class="summary-label">查看未来审批流</span>
+        </div>
+
+        <div class="group-head spaced">
+          <div class="left-label status-label-hidden">待启动<span>串行审批</span></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon">串</span><span class="group-name">预计审批环节2</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label status-label-hidden">待启动</div></div>
+          <div class="dot-col"><div class="node-dot gray"></div></div>
+          <div class="content-col">
+            <div class="expected-people">
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="安乐"></div>
+                <div class="person-name expected-person-name">安乐</div>
+              </div>
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="liuw-1"></div>
+                <div class="person-name expected-person-name">欧阳娜娜</div>
+              </div>
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="liuw-2"></div>
+                <div class="person-name expected-person-name">Maximilian</div>
+              </div>
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="演示审批乙"></div>
+                <div class="person-name expected-person-name">演示审批乙</div>
+              </div>
+            </div>
+            <div class="card-desc expected-count">共4人</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label status-label-hidden">待启动<span>并行审批</span></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon">并</span><span class="group-name">预计审批环节1</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label status-label-hidden">待启动</div></div>
+          <div class="dot-col"><div class="node-dot gray"></div></div>
+          <div class="content-col">
+            <div class="expected-people">
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="安乐"></div>
+                <div class="person-name expected-person-name">王晓伟</div>
+              </div>
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="liuw-1"></div>
+                <div class="person-name expected-person-name">Li</div>
+              </div>
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="liuw-2"></div>
+                <div class="person-name expected-person-name">Alexandra Johnson</div>
+              </div>
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="绍华"></div>
+                <div class="person-name expected-person-name">绍华</div>
+              </div>
+              <div class="expected-person">
+                <div class="avatar" data-avatar-key="演示审批乙"></div>
+                <div class="person-name expected-person-name">演示审批乙</div>
+              </div>
+            </div>
+            <div class="card-desc expected-count">共4人</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">经</span><span class="group-name">经理审批环节</span></div>
+          <div class="head-tail bell"></div>
+        </div>
+        <div class="history-card current-stage">
+          <div class="state-col"><div class="state-label">待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">我</div>
+              </div>
+              <div class="head-actions">
+                <div class="swap-icon"></div>
+                <div class="more-icon"></div>
+              </div>
+            </div>
+            <div class="em-time">在手时长：4小时25分</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节1</span></div>
+          <div class="head-tail bell"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">李佳</div>
+              </div>
+              <div class="head-actions">
+                <div class="swap-icon"></div>
+                <div class="more-icon"></div>
+              </div>
+            </div>
+            <div class="card-title">请金丹妮补充企业生产资质附件</div>
+            <div class="card-desc">串行加签、加签用户依次为张峰、… <span class="blue">全部 &gt;</span></div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节1</span></div>
+          <div class="head-tail bell"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">李佳</div>
+              </div>
+              <div class="head-actions">
+                <div class="swap-icon"></div>
+                <div class="more-icon"></div>
+              </div>
+            </div>
+            <div class="card-title">请金丹妮补充企业生产资质附件</div>
+            <div class="card-desc">转发给1人：韩建、李好、李好…</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">二级财务串行…后加签1–后加签2</span></div>
+          <div class="head-tail bell"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar" data-avatar-key="李扬"></div>
+                <div class="person-name">Li Yang Alexander Montgomery</div>
+              </div>
+            </div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">二级采购串行审批–后加签1</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card tall">
+          <div class="state-col"><div class="state-label">同意</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar girl" data-avatar-key="韩建"></div>
+                <div class="person-name">韩建（代理人：演示协同）</div>
+              </div>
+            </div>
+            <div class="card-title">审批意见是待办同意</div>
+            <div class="card-desc">加签给(10人)：韩建、李好、张明、蒋永扬、张米高、李佳、演示审批甲、王若盛、王雅盛、演示审批乙</div>
+            <div class="card-desc">【蒋永扬】邀请您处理</div>
+            <div class="card-desc">抄送给(22人)：张明、李好、韩建、蒋永扬、张米高、李佳、演示审批甲、王若盛、王雅盛、演示审批乙、安乐、李扬、张米高、韩建、李好、蒋永扬、李佳、演示审批甲、王若盛、王雅盛、安乐、演示审批乙</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">二级财务串行审批</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card tall">
+          <div class="state-col"><div class="state-label">同意</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">蒋永扬</div>
+              </div>
+            </div>
+            <div class="card-title">审批意见是原先的待办同意并后加签给下一个人</div>
+            <div class="card-desc">加签给（1人）：韩建</div>
+            <div class="card-desc">抄送给（2人）：张明、李好</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">加签同意</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">张米高</div>
+              </div>
+            </div>
+            <div class="card-title">审批意见是加签审批同意</div>
+            <div class="card-desc">【蒋永扬】邀请您处理</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">加签</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">蒋永扬</div>
+              </div>
+            </div>
+            <div class="card-title">审批意见是加签给您看看</div>
+            <div class="card-desc">加签给（1人）：张米高</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">二级财务串行审批</span></div>
+          <div class="head-tail bell"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">加签待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">张米高</div>
+              </div>
+            </div>
+            <div class="card-desc">【蒋永扬】邀请您处理</div>
+            <div class="card-time">2026-10-27 16:59</div>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">蒋永扬</div>
+              </div>
+            </div>
+            <div class="card-desc">抄送给(2人)：张明、李好</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">加签</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">蒋永扬</div>
+              </div>
+            </div>
+            <div class="card-title">审批意见是加签给您看看</div>
+            <div class="card-desc">加签给(1人)：张米高</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">二级财务串行审批</span></div>
+          <div class="head-tail bell"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">蒋永扬</div>
+              </div>
+            </div>
+            <div class="card-desc">抄送给(2人)：张明、李好</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">前加签待办</div></div>
+          <div class="dot-col"><div class="node-dot blue"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">张米高</div>
+              </div>
+            </div>
+            <div class="card-desc">【蒋永扬】邀请您处理</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">前加签</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">蒋永扬</div>
+              </div>
+            </div>
+            <div class="card-title">前加签给您看看</div>
+            <div class="card-desc">加签给(1人)：张米高</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">共</span><span class="group-name">共享审核环节</span></div>
+          <div class="head-tail bell"></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="group-head" style="padding-left:0;">
+            <div class="left-label" style="padding-left:12px;">流程名称一</div>
+            <div class="head-dot"></div>
+            <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节2</span></div>
+            <div class="head-tail bell"></div>
+          </div>
+
+          <div class="history-card">
+            <div class="state-col"><div class="state-label">待办</div></div>
+            <div class="dot-col"><div class="node-dot blue"></div></div>
+            <div class="content-col">
+              <div class="card-head">
+                <div class="person">
+                  <div class="avatar girl"></div>
+                  <div class="person-name">李佳</div>
+                </div>
+                <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+              </div>
+              <div class="card-time">2026-10-27 16:49</div>
+            </div>
+          </div>
+
+          <div class="history-card">
+            <div class="state-col"><div class="state-label">待办</div></div>
+            <div class="dot-col"><div class="node-dot blue"></div></div>
+            <div class="content-col">
+              <div class="card-head">
+                <div class="person">
+                  <div class="avatar girl"></div>
+                  <div class="person-name">李佳</div>
+                </div>
+                <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+              </div>
+              <div class="card-title">请金丹妮补充企业生产资质附件</div>
+              <div class="card-time">2026-10-27 16:49</div>
+            </div>
+          </div>
+
+          <div class="group-head">
+            <div class="left-label"></div>
+            <div class="head-dot"></div>
+            <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节1</span></div>
+            <div class="head-tail"></div>
+          </div>
+
+          <div class="history-card">
+            <div class="state-col"><div class="state-label">同意</div></div>
+            <div class="dot-col"><div class="node-dot green"></div></div>
+            <div class="content-col">
+              <div class="card-head">
+                <div class="person">
+                  <div class="avatar girl"></div>
+                  <div class="person-name">演示审批甲</div>
+                </div>
+                <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+              </div>
+              <div class="card-title">请金丹妮补充企业生产资质附件</div>
+              <div class="card-time">2026-10-27 16:49</div>
+            </div>
+          </div>
+
+          <div class="history-card">
+            <div class="state-col"><div class="state-label break">任务已被<br />他人处理</div></div>
+            <div class="dot-col"><div class="node-dot gray"></div></div>
+            <div class="content-col">
+              <div class="card-head">
+                <div class="person">
+                  <div class="avatar girl"></div>
+                  <div class="person-name">王若盛</div>
+                </div>
+                <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+              </div>
+              <div class="card-title">同意</div>
+              <div class="card-time">2026-10-27 16:49</div>
+            </div>
+          </div>
+
+          <div class="history-card">
+            <div class="state-col"><div class="state-label">同意</div></div>
+            <div class="dot-col"><div class="node-dot green"></div></div>
+            <div class="content-col">
+              <div class="card-head">
+                <div class="person">
+                  <div class="avatar girl"></div>
+                  <div class="person-name">王雅盛</div>
+                </div>
+                <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+              </div>
+              <div class="card-title">请金丹妮补充企业生产资质附件</div>
+              <div class="card-time">2026-10-27 16:49</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-head spaced">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节1</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">同意</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">我</div>
+              </div>
+              <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+            </div>
+            <div class="card-title">同意</div>
+            <div class="card-note">同一审批人自动审批</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节1</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card">
+          <div class="state-col"><div class="state-label">同意</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">我</div>
+              </div>
+              <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+            </div>
+            <div class="card-title">同意</div>
+            <div class="card-desc">来自移动端</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节1</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card attach">
+          <div class="state-col"><div class="state-label">同意</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">我</div>
+              </div>
+              <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+            </div>
+            <div class="card-title">请金丹妮补充企业生产资质附件</div>
+            <div class="thumb-grid">
+              <div class="thumb t1"></div>
+              <div class="thumb t2"></div>
+              <div class="thumb t3"></div>
+              <div class="thumb t4"></div>
+              <div class="thumb t5"></div>
+              <div class="thumb t6"></div>
+              <div class="thumb t7"></div>
+              <div class="thumb t8"></div>
+              <div class="thumb t9"></div>
+            </div>
+            <div class="files">
+              <div class="file"><span class="file-icon doc">H</span><span>飞鹤乳业法务合同.doc</span></div>
+              <div class="file"><span class="file-icon xls">X</span><span>产品报价.exl</span></div>
+              <div class="file"><span class="file-icon pdf">P</span><span>飞鹤乳业企业简介.pdf</span></div>
+            </div>
+            <div class="attach-count">共3个附件</div>
+            <div class="sign">Mdy</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">串</span><span class="group-name">审批环节1</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card attach">
+          <div class="state-col"><div class="state-label">同意</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">我</div>
+              </div>
+              <div class="head-actions"><div class="swap-icon"></div><div class="more-icon"></div></div>
+            </div>
+            <div class="card-title">请金丹妮补充企业生产资质附件</div>
+            <div class="thumb-grid">
+              <div class="thumb t1"></div>
+              <div class="thumb t2"></div>
+              <div class="thumb t3"></div>
+              <div class="thumb t4"></div>
+              <div class="thumb t5"></div>
+              <div class="thumb t6"></div>
+              <div class="thumb t7"></div>
+              <div class="thumb t8"></div>
+              <div class="thumb t9"></div>
+            </div>
+            <div class="files">
+              <div class="file"><span class="file-icon doc">H</span><span>飞鹤乳业法务合同.doc</span></div>
+              <div class="file"><span class="file-icon xls">X</span><span>产品报价.exl</span></div>
+              <div class="file"><span class="file-icon pdf">P</span><span>飞鹤乳业企业简介.pdf</span></div>
+            </div>
+            <div class="attach-count">共3个附件</div>
+            <div class="sign">Mdy</div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+
+        <div class="group-head">
+          <div class="left-label"></div>
+          <div class="head-dot"></div>
+          <div class="group-title"><span class="caret"></span><span class="group-icon blue">发</span><span class="group-name">发起审批</span></div>
+          <div class="head-tail"></div>
+        </div>
+        <div class="history-card start-approval-card">
+          <div class="state-col"><div class="state-label">发起审批</div></div>
+          <div class="dot-col"><div class="node-dot green"></div></div>
+          <div class="content-col">
+            <div class="card-head">
+              <div class="person">
+                <div class="avatar"></div>
+                <div class="person-name">我</div>
+              </div>
+              <div class="head-actions"><div class="swap-icon"></div></div>
+            </div>
+            <div class="card-time">2026-10-27 16:49</div>
+          </div>
+        </div>
+      </section>
+
+      <button class="footer" type="button" id="view-flowchart">查看流程图</button>
+      <div id="approval-action-feedback" class="action-feedback" role="status" aria-live="polite"></div>
+      <div id="smart-audit-modal-root"></div>
+    </main>
+    <script>
+      const feedbackNode = document.getElementById('approval-action-feedback');
+      let feedbackTimer;
+      const approvalQuery = new URLSearchParams(location.search);
+      const autoNextDocument = approvalQuery.get('autoNextDocument') === 'true';
+      const nextDocumentCode = approvalQuery.get('nextDocumentCode') || 'DDYY000187';
+
+      document.getElementById('view-flowchart').addEventListener('click', () => {
+        if (document.documentElement.classList.contains('approval-tab-embedded') && window.parent !== window) {
+          window.parent.postMessage({ type: 'approval-flowchart:open' }, '*');
+          return;
+        }
+        const doc = document;
+        if (doc.querySelector('.approval-flowchart-dialog')) return;
+        const dialog = doc.createElement('dialog');
+        dialog.className = 'approval-flowchart-dialog';
+        dialog.setAttribute('aria-label', '查看流程流程图');
+        dialog.innerHTML = '<header class="approval-flowchart-dialog-header"><div class="approval-flowchart-title"><strong>查看流程流程图</strong><span>流程名称：msc低代码审批</span><span>流程版本：</span><button class="approval-flowchart-version" type="button" aria-label="当前流程版本 4，点击切换到下一个版本">4</button></div><button class="approval-flowchart-close" type="button" aria-label="关闭流程图">×</button></header><iframe title="标准模式流程图" src="./flowchart.html?view=16"></iframe>';
+        dialog.querySelector('.approval-flowchart-close').addEventListener('click', () => dialog.close());
+        dialog.querySelector('.approval-flowchart-version').addEventListener('click', (event) => {
+          const button = event.currentTarget;
+          button.textContent = Number(button.textContent) >= 6 ? '4' : String(Number(button.textContent) + 1);
+          button.setAttribute('aria-label', `当前流程版本 ${button.textContent}，点击切换到下一个版本`);
+        });
+        dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+        dialog.addEventListener('close', () => dialog.remove(), { once: true });
+        doc.body.append(dialog);
+        dialog.showModal();
+      });
+
+      const showActionFeedback = (content) => {
+        if (!feedbackNode) return;
+        window.clearTimeout(feedbackTimer);
+        feedbackNode.textContent = content;
+        feedbackNode.classList.add('is-visible');
+        feedbackTimer = window.setTimeout(() => {
+          feedbackNode.classList.remove('is-visible');
+        }, 1400);
+      };
+
+      const mountApprovalButton = (mountId, props, label) => {
+        const mountNode=document.getElementById(mountId);if(!mountNode)return;
+        const button=document.createElement('button');button.type='button';button.className='approval-button'+(props.colors==='primary'?' approval-primary':'');const span=document.createElement('span');span.textContent=label;button.append(span);if(props.onClick)button.addEventListener('click',props.onClick);mountNode.append(button);
+      };
+
+      const confirmApproval = () => {
+        if (autoNextDocument && window.parent !== window) {
+          window.parent.postMessage(
+            { type: 'approval-confirmed-next-document', documentCode: nextDocumentCode },
+            '*'
+          );
+          return;
+        }
+
+        showActionFeedback('操作成功');
+      };
+
+      let smartAuditModalVisible=false;
+      let smartAuditDialog;
+      const closeSmartAuditModal=()=>{smartAuditDialog?.close();};
+      const renderSmartAuditModal=()=>{
+        if(!smartAuditModalVisible)return;
+        smartAuditDialog=document.createElement('dialog');smartAuditDialog.className='smart-audit-modal';smartAuditDialog.setAttribute('aria-label','智能审核结果');smartAuditDialog.innerHTML='<div class="smart-audit-image-shell"><button class="smart-audit-close" type="button" aria-label="关闭智能审核结果"><span class="approval-close-glyph">&#xe76b;</span></button><img class="smart-audit-image" src="./智能审核结果.png" alt="智能审核结果"></div>';
+        smartAuditDialog.querySelector('button').addEventListener('click',closeSmartAuditModal);smartAuditDialog.addEventListener('close',()=>{smartAuditDialog.remove();smartAuditModalVisible=false;});document.body.append(smartAuditDialog);smartAuditDialog.showModal();
+      };
+
+      const openSmartAuditModal = (event) => {
+        event?.stopPropagation();
+        closeActionMenus();
+
+        if (
+          document.documentElement.classList.contains('approval-tab-embedded') &&
+          window.parent !== window
+        ) {
+          window.parent.postMessage({ type: 'approval-smart-audit-open' }, '*');
+          return;
+        }
+
+        smartAuditModalVisible = true;
+        renderSmartAuditModal();
+      };
+
+      mountApprovalButton(
+        'draft-opinion-button',
+        { bordered: true, htmlType: 'button', size: 'md' },
+        '暂存意见'
+      );
+      mountApprovalButton(
+        'confirm-opinion-button',
+        { bordered: false, colors: 'primary', htmlType: 'button', size: 'md', onClick: confirmApproval },
+        '确定'
+      );
+      mountApprovalButton(
+        'copy-opinion-button',
+        {
+          bordered: false,
+          colors: 'primary',
+          htmlType: 'button',
+          size: 'sm',
+          onClick: () => showActionFeedback('已打开抄送选择'),
+        },
+        '抄送'
+      );
+
+      document.getElementById('attachment-action')?.addEventListener('click', () => {
+        showActionFeedback('已打开附件选择');
+      });
+
+      const iconMarkup = {
+        caret:
+          '<svg class="icon-svg" viewBox="0 0 10 6"><use href="#icon-caret"></use></svg>',
+        pending:
+          '<img class="icon-svg status-icon-image" src="./icon-pending-new.svg" alt="">',
+        pass:
+          '<img class="icon-svg status-icon-image" src="./icon-pass-new.svg" alt="">',
+        ringGray:
+          '<svg class="icon-svg" viewBox="0 0 12 12" style="color:#b7bcc6;"><use href="#icon-stage-ring"></use></svg>',
+        ringBlue:
+          '<svg class="icon-svg" viewBox="0 0 12 12" style="color:#588ce9;"><use href="#icon-stage-ring"></use></svg>',
+        urge:
+          '<svg class="icon-svg" viewBox="0 0 11.3262 14.2461" style="color:#999;"><use href="#icon-urge"></use></svg>',
+        share:
+          '<svg class="icon-svg" viewBox="0 0 16 16"><use href="#icon-share"></use></svg>',
+        more:
+          '<svg class="icon-svg" viewBox="0 0 14 14"><use href="#icon-more-dots"></use></svg>',
+        attach:
+          '<img class="icon-svg" src="./icon-approval-attachment.svg" alt="">',
+        chat:
+          '<img class="icon-svg" src="./icon-approval-chat.svg" alt="">',
+        bubble:
+          '<svg class="icon-svg" viewBox="0 0 16 16"><use href="#icon-comment"></use></svg>',
+        commentAsset:
+          '<img class="icon-svg" src="./icon-approval-comment.svg" alt="">',
+        passGray:
+          '<svg class="icon-svg" viewBox="0 0 1024 1024" style="color:#979797;"><use href="#icon-pass"></use></svg>'
+      };
+
+      document.querySelectorAll('.summary-user, .stage-switch-icon, .group-title .caret').forEach((node) => {
+        node.innerHTML = iconMarkup.caret;
+      });
+
+      const collapseRanges = [
+        { trigger: document.querySelector('.attach-label'), start: document.querySelector('.attach-row'), stop: document.querySelector('.history-title') },
+        { trigger: document.querySelector('.history-title'), start: document.querySelector('.history-title'), stop: document.querySelector('.footer') },
+        {
+          trigger: document.querySelector('.summary-user'),
+          start: document.querySelector('.history-summary'),
+          stop: [...document.querySelectorAll('.group-head')].find((node) => node.textContent.includes('经理审批环节'))
+        }
+      ];
+
+      collapseRanges.forEach(({ trigger, start, stop }) => {
+        if (!trigger) return;
+        const arrow = trigger.querySelector('.fold-arrow');
+        const setRangeState = (collapsed) => {
+          trigger.classList.toggle('is-collapsed', collapsed);
+          let sibling = start?.nextElementSibling;
+          while (sibling && sibling !== stop) {
+            sibling.hidden = collapsed;
+            sibling.style.display = collapsed ? 'none' : '';
+            sibling = sibling.nextElementSibling;
+          }
+          trigger.setAttribute('aria-expanded', String(!collapsed));
+          trigger.closest('.history-summary')?.classList.toggle('is-collapsed', collapsed);
+          arrow?.classList.toggle('is-collapsed', collapsed);
+          const arrowIcon = arrow?.querySelector('.fold-arrow-icon');
+          if (arrowIcon) {
+            arrowIcon.src = collapsed
+              ? arrowIcon.dataset.collapsedSrc
+              : arrowIcon.dataset.expandedSrc;
+          }
+          const summaryLabel = trigger.closest('.history-summary')?.querySelector('.summary-label');
+          if (summaryLabel) {
+            summaryLabel.textContent = collapsed ? '查看未来审批流' : '预计2个环节(共8人)';
+          }
+        };
+
+        const toggleRange = () => setRangeState(!trigger.classList.contains('is-collapsed'));
+
+        if (trigger.classList.contains('is-collapsed')) {
+          setRangeState(true);
+        }
+
+        trigger.addEventListener('click', toggleRange);
+        trigger.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleRange();
+          }
+        });
+      });
+
+      document.querySelectorAll('.group-head .group-title').forEach((groupTitle) => {
+        const caret = groupTitle.querySelector('.caret');
+        if (!caret) return;
+        groupTitle.setAttribute('role', 'button');
+        groupTitle.setAttribute('tabindex', '0');
+        groupTitle.setAttribute('aria-label', '收起或展开环节');
+        groupTitle.setAttribute('aria-expanded', 'true');
+
+        const toggleGroup = () => {
+          const groupHead = caret.closest('.group-head');
+          if (!groupHead) return;
+          const collapsed = groupHead.classList.toggle('collapsed');
+          let sibling = groupHead.nextElementSibling;
+          while (sibling && !sibling.classList.contains('group-head')) {
+            sibling.hidden = collapsed;
+            sibling.style.display = collapsed ? 'none' : '';
+            sibling = sibling.nextElementSibling;
+          }
+          groupTitle.setAttribute('aria-expanded', String(!collapsed));
+        };
+
+        groupTitle.addEventListener('click', toggleGroup);
+        groupTitle.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleGroup();
+          }
+        });
+      });
+
+      const expandableEntries = [];
+      const refreshExpandableText = () => {
+        expandableEntries.forEach(({ node, toggle }) => {
+          if (node.classList.contains('is-expanded')) {
+            toggle.classList.add('is-visible');
+            return;
+          }
+
+          const shouldShowToggle = node.scrollHeight > node.clientHeight + 1;
+          toggle.classList.toggle('is-visible', shouldShowToggle);
+          if (!shouldShowToggle) {
+            toggle.textContent = '展开';
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      };
+
+      document.querySelectorAll('.group-name, .card-title, .card-desc').forEach((node) => {
+        if (node.dataset.expandableReady === 'true') return;
+
+        node.classList.add('expandable-text');
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'text-expand-toggle';
+        toggle.textContent = '展开';
+        toggle.setAttribute('aria-label', '展开全部内容');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          const expanded = node.classList.toggle('is-expanded');
+          toggle.textContent = expanded ? '收起' : '展开';
+          toggle.setAttribute('aria-label', expanded ? '收起全部内容' : '展开全部内容');
+          toggle.setAttribute('aria-expanded', String(expanded));
+          requestAnimationFrame(refreshExpandableText);
+        });
+        node.insertAdjacentElement('afterend', toggle);
+        node.dataset.expandableReady = 'true';
+        expandableEntries.push({ node, toggle });
+      });
+
+      refreshExpandableText();
+      if (typeof ResizeObserver !== 'undefined') {
+        const expandableResizeObserver = new ResizeObserver(refreshExpandableText);
+        expandableEntries.forEach(({ node }) => expandableResizeObserver.observe(node));
+        const pageNode = document.querySelector('.page');
+        if (pageNode) expandableResizeObserver.observe(pageNode);
+      }
+      window.addEventListener('resize', refreshExpandableText);
+
+      const groupIcons = document.querySelectorAll('.group-icon');
+      groupIcons.forEach((node) => {
+        const color = node.classList.contains('blue') ? '#588ce9' : '#979797';
+        const label = node.textContent.trim();
+        if (label === '发') {
+          node.innerHTML = '<img class="group-icon-start" src="./工作流开始环节.svg?v=green-1" alt="" aria-hidden="true">';
+          return;
+        }
+        node.innerHTML = '<img class="group-icon-stage" src="./icon-approval-stage-new.svg" alt="" aria-hidden="true">';
+      });
+
+      document.querySelectorAll('.head-dot').forEach((node, index) => {
+        const nextGroup = node.parentElement?.querySelector('.group-icon.blue');
+        node.innerHTML = nextGroup ? iconMarkup.ringBlue : iconMarkup.ringGray;
+      });
+
+      document.querySelectorAll('.node-dot.blue').forEach((node) => {
+        node.innerHTML = iconMarkup.pending;
+      });
+      document.querySelectorAll('.node-dot.green').forEach((node) => {
+        node.innerHTML = iconMarkup.pass;
+      });
+      document.querySelectorAll('.node-dot.gray').forEach((node) => {
+        node.innerHTML = iconMarkup.ringGray;
+      });
+
+      document.querySelectorAll('.history-card').forEach((card) => {
+        const personName = card.querySelector('.person-name')?.textContent.trim() || '';
+        if (personName === '王若盛') {
+          const node = card.querySelector('.node-dot');
+          if (node) node.innerHTML = iconMarkup.passGray;
+        }
+      });
+
+      document.querySelectorAll('.head-tail.bell').forEach((node) => {
+        node.innerHTML = iconMarkup.urge;
+      });
+
+      document.querySelectorAll('.swap-icon').forEach((node) => {
+        node.classList.add('action-icon');
+        node.innerHTML = iconMarkup.share;
+      });
+      document.querySelectorAll('.more-icon').forEach((node) => {
+        node.classList.add('action-icon');
+        node.innerHTML = iconMarkup.more;
+      });
+
+      const avatarImages = {
+        '安乐': './demo-avatar-a.svg',
+        'liuw-1': './demo-avatar-b.svg',
+        'liuw-2': './demo-avatar-c.svg',
+        '演示审批乙': './demo-avatar-d.svg',
+        '李佳': './demo-avatar-b.svg',
+        '韩建': './demo-avatar-c.svg',
+        '蒋永扬': './demo-avatar-a.svg',
+        '张米高': './demo-avatar-d.svg',
+        '李扬': './demo-avatar-a.svg',
+        '演示审批甲': './demo-avatar-b.svg',
+        '王若盛': './demo-avatar-c.svg',
+        '王雅盛': './demo-avatar-d.svg'
+      };
+
+      const summaryAvatars = document.querySelectorAll('.history-card .person .avatar, .history-card .expected-person .avatar');
+      const summaryFallbackNames = [
+        '安乐', 'L', 'L', '演示审批乙',
+        '安乐', 'L', 'L', '绍', '刘',
+        '我', '李佳', '李佳', '李扬', '韩建', '蒋永扬', '张米高', '蒋永扬', '张米高', '蒋永扬', '蒋永扬', '张米高', '蒋永扬',
+        '李佳', '李佳', '演示审批甲', '王若盛', '王雅盛', '我', '我', '我', '我', '我'
+      ];
+
+      let fallbackIndex = 0;
+      summaryAvatars.forEach((node) => {
+        if (node.textContent.trim() === '经4') return;
+        const nameText = node.parentElement?.querySelector('.person-name')?.textContent?.trim() || summaryFallbackNames[fallbackIndex] || '';
+        const key = node.dataset.avatarKey || nameText || summaryFallbackNames[fallbackIndex] || '';
+        fallbackIndex += 1;
+        const img = avatarImages[key];
+        if (img) {
+          node.dataset.avatarImage = img;
+          node.textContent = '';
+        } else {
+          const fallback = (key || '审').slice(0, 1);
+          delete node.dataset.avatarImage;
+          node.style.backgroundImage = '';
+          node.style.background = '#7f94b8';
+          node.textContent = fallback;
+        }
+      });
+
+      document.querySelectorAll('.history-card').forEach((card) => {
+        const state = card.querySelector('.state-label')?.textContent.replace(/\s+/g, '') || '';
+        const personName = card.querySelector('.person-name')?.textContent.trim() || '';
+        const cardHead = card.querySelector('.card-head');
+        let actions = card.querySelector('.head-actions');
+
+        if (
+          state === '待办' ||
+          state === '同意' ||
+          personName === '张米高' ||
+          personName === '蒋永扬'
+        ) {
+          if (!actions && cardHead) {
+            cardHead.insertAdjacentHTML('beforeend', '<div class="head-actions"></div>');
+            actions = cardHead.querySelector('.head-actions');
+          }
+
+          if (actions) {
+            actions.innerHTML = `<div class="swap-icon action-icon">${iconMarkup.share}</div>
+              <span class="action-icon comment-action-icon">${iconMarkup.commentAsset}</span>
+              <div class="more-icon action-icon">${iconMarkup.more}</div>`;
+          }
+          return;
+        }
+
+        if (!actions) return;
+        const title = card?.querySelector('.card-title')?.textContent || '';
+        if (title.includes('资质附件')) {
+          actions.insertAdjacentHTML('afterbegin', `<span class="action-icon comment-action-icon">${iconMarkup.commentAsset}</span>`);
+        } else if (title.includes('同意')) {
+          actions.insertAdjacentHTML('afterbegin', `<span class="action-icon comment-action-icon">${iconMarkup.commentAsset}</span>`);
+        }
+
+        const more = actions.querySelector('.more-icon');
+        const hasComment = actions.querySelector('.action-icon:not(.swap-icon):not(.more-icon)');
+        if (more && !hasComment) {
+          actions.insertAdjacentHTML('afterbegin', `<span class="action-icon comment-action-icon">${iconMarkup.commentAsset}</span>`);
+        }
+
+        const swap = actions.querySelector('.swap-icon');
+        const firstOtherAction = actions.querySelector('.action-icon:not(.swap-icon)');
+        if (swap && firstOtherAction) {
+          actions.insertBefore(swap, firstOtherAction);
+        }
+      });
+
+      const createSmartAuditIcon = () => {
+        const smartAuditIcon = document.createElement('span');
+        smartAuditIcon.className = 'smart-audit-icon action-icon';
+        smartAuditIcon.setAttribute('role', 'button');
+        smartAuditIcon.setAttribute('tabindex', '0');
+        smartAuditIcon.setAttribute('aria-label', '智能审核结果');
+        smartAuditIcon.innerHTML = '<img src="./AI标识.svg" alt="" aria-hidden="true">';
+        return smartAuditIcon;
+      };
+
+      const smartAuditApproverNames = new Set([
+        'Li Yang Alexander Montgomery',
+        '韩建（代理人：演示协同）'
+      ]);
+
+      document.querySelectorAll('.history-card').forEach((card) => {
+        const personName = card.querySelector('.person-name')?.textContent.trim() || '';
+        if (!smartAuditApproverNames.has(personName)) return;
+        card.classList.add('smart-audit-approver-card');
+        const actions = card.querySelector('.head-actions');
+        if (!actions) return;
+        const copyAction = actions.querySelector('.swap-icon');
+        if (!copyAction || actions.querySelector('.smart-audit-icon')) return;
+        actions.insertBefore(createSmartAuditIcon(), copyAction);
+      });
+
+      const closeActionMenus = () => {
+        document.querySelectorAll('.action-menu.is-open').forEach((menu) => {
+          menu.remove();
+        });
+        document.querySelectorAll('.more-icon.is-open').forEach((more) => {
+          more.classList.remove('is-open');
+          more.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      document.querySelectorAll('.more-icon').forEach((more) => {
+        const actions = more.closest('.head-actions');
+        if (!actions) return;
+        more.setAttribute('role', 'button');
+        more.setAttribute('tabindex', '0');
+        more.setAttribute('aria-label', '更多');
+        more.setAttribute('aria-haspopup', 'menu');
+        more.setAttribute('aria-expanded', 'false');
+
+        const toggleActionMenu = (event) => {
+          event.stopPropagation();
+          const isOpen = more.classList.contains('is-open');
+          closeActionMenus();
+          if (isOpen) return;
+
+          more.insertAdjacentHTML('afterend', `<div class="action-menu is-open" role="menu">
+            <button class="action-menu-item" type="button" role="menuitem">${iconMarkup.share}<span>抄送</span></button>
+            <button class="action-menu-item" type="button" role="menuitem">${iconMarkup.commentAsset}<span>评论</span></button>
+            <button class="action-menu-item" type="button" role="menuitem">${iconMarkup.attach}<span>附件</span></button>
+            <button class="action-menu-item" type="button" role="menuitem">${iconMarkup.chat}<span>聊天</span></button>
+          </div>`);
+          more.classList.add('is-open');
+          more.setAttribute('aria-expanded', 'true');
+        };
+
+        more.addEventListener('click', toggleActionMenu);
+        more.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            toggleActionMenu(event);
+          }
+        });
+      });
+
+      const mountActionTooltip = (selector,title,hostClassName='action-tooltip-host') => {
+        document.querySelectorAll(selector).forEach(node=>{
+          const tooltipTitle=node.dataset.approvalTooltip||title;const host=document.createElement('span');host.className=hostClassName;host.dataset.tooltipTitle=tooltipTitle;node.replaceWith(host);const target=document.createElement('span');target.className=node.className;target.innerHTML=node.innerHTML;target.setAttribute('aria-label',tooltipTitle);target.setAttribute('role','img');target.tabIndex=0;host.append(target);
+          let timer,tip;const hide=()=>{clearTimeout(timer);tip?.remove();};const show=()=>{hide();timer=setTimeout(()=>{tip=document.createElement('div');tip.className='approval-tooltip';tip.setAttribute('role','tooltip');tip.textContent=tooltipTitle;document.body.append(tip);const r=target.getBoundingClientRect();tip.style.left=Math.max(4,Math.min(r.x+r.width/2-tip.offsetWidth/2,innerWidth-tip.offsetWidth-4))+'px';tip.style.top=Math.max(4,r.top-tip.offsetHeight-5)+'px';},200);};target.addEventListener('mouseenter',show);target.addEventListener('mouseleave',hide);target.addEventListener('focus',show);target.addEventListener('blur',hide);
+        });
+      };
+
+      mountActionTooltip('.swap-icon', '抄送');
+      mountActionTooltip('.comment-action-icon', '评论');
+      mountActionTooltip('.smart-audit-icon', '智能审核结果');
+      mountActionTooltip('[data-approval-tooltip]', '', 'tool-tooltip-host');
+
+      document.querySelectorAll('.action-tooltip-host[data-tooltip-title="智能审核结果"]').forEach((node) => {
+        node.setAttribute('role', 'button');
+        node.setAttribute('tabindex', '0');
+        node.setAttribute('aria-label', '智能审核结果');
+        node.addEventListener('click', openSmartAuditModal);
+        node.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openSmartAuditModal(event);
+          }
+        });
+      });
+
+      document.addEventListener('click', () => closeActionMenus());
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeActionMenus();
+      });
+      document.body.dataset.ready='true';
+    </script>
+  </body>
+</html>

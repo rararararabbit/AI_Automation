@@ -1,0 +1,11 @@
+{
+  "packageType": "skill-core",
+  "skill": "yonbip-ue-design-draft-generator",
+  "skillVersion": "2026.09.03",
+  "runtimePackagePattern": "bip-ui-kit-runtime-*.tar.gz",
+  "runtimeVersion": "2026.09.03",
+  "installMode": "lean",
+  "autoInstallDependencies": true,
+  "installer": "scripts/install-with-runtime.sh",
+  "firstUseBootstrap": "scripts/bootstrap-runtime.sh"
+}

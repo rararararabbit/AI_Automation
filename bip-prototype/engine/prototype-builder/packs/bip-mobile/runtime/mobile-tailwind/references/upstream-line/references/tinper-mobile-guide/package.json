@@ -1,0 +1,12 @@
+{
+  "name": "tinper-mobile-guide",
+  "version": "1.0.1",
+  "description": "TinperM (@tinper/m) + TinperM-Pro (tne-tinpermpro-fe) 完整移动端组件指南。包含基础移动端组件和高级业务组件（Table、Email、Mobile、Phone、Identity）。当用户询问 TinperM、移动端组件、@tinper/m、tne-tinpermpro-fe 等组件用法时触发。",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

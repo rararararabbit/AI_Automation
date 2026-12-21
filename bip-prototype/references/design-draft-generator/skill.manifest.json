@@ -1,0 +1,11 @@
+{
+  "name": "yonbip-ue-design-draft-generator",
+  "skillVersion": "2026.09.03",
+  "runtimeVersion": "2026.09.03",
+  "defaultPackageMode": "lean",
+  "supportedPlatforms": [
+    "codex",
+    "workbuddy",
+    "claude-code"
+  ]
+}

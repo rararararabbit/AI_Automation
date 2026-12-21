@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# creative-brain — 视觉方向检索桥接脚本
+# 用法：creative-brain "<关键词1> <关键词2> ..." [额外参数...]
+# 行为：自动定位 原型构建师运行根（旧名称仅作为兼容回退），调用其 design-intelligence/scripts/search.py
+# 适配说明：本脚本随父 skill 打包分发，默认位于 <package-root>/subskills/creative-brain/；
+#           父 skill 根即脚本所在目录的上级两层的同级结构（../..）。
+
+set -eo pipefail
+
+if [[ -z "${1:-}" ]]; then
+  echo "用法: creative-brain \"<关键词1> <关键词2> ...\" [--design-system] [-p <project>] [--domain <style|color|...>]"
+  echo ""
+  echo "示例:"
+  echo "  creative-brain \"供应商管理 B2B 企业 沉稳\" --design-system -p supplier-lifecycle"
+  echo "  creative-brain \"财务 报表 数字\" --domain color"
+  exit 1
+fi
+
+# 1. 定位 原型构建师运行根
+# 优先级：环境变量 > 随包分发自动定位（本目录上溯两级） > 运行时搜索
+SKILL_ROOT=""
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# New explicit runtime root takes priority; retain older aliases read-only.
+RUNTIME_ROOT="${PROTOTYPE_BUILDER_RUNTIME_ROOT:-${UX_PROTOTYPE_BUILDER_RUNTIME_ROOT:-${UX_BIP_PROTOTYPE_BUILDER_RUNTIME_ROOT:-${BIP_PROTOTYPE_BUILDER_RUNTIME_ROOT:-${YONDESIGN_RUNTIME_ROOT:-${UX_YONDESIGN_TAILWIND_ROOT:-${UX_SMARTBUILDER_TAILWIND_ROOT:-}}}}}}}"
+if [[ -n "$RUNTIME_ROOT" ]] && [[ -d "$RUNTIME_ROOT" ]]; then
+  SKILL_ROOT="$RUNTIME_ROOT"
+elif [[ -f "${SCRIPT_DIR%/}/../..//design-intelligence/scripts/search.py" ]]; then
+  SKILL_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+else
+  echo "❌ 原型构建师运行根目录未找到"
+  echo ""
+  echo "已尝试以下路径:"
+  echo "  - \$PROTOTYPE_BUILDER_RUNTIME_ROOT 环境变量"
+  echo "  - ${SCRIPT_DIR%/}/../.. （随包分发位置）"
+  echo ""
+  echo "请设置环境变量指向已解压的 原型构建师包内运行根（含 design-intelligence/，即 assets/runtime/）:"
+  echo "  export PROTOTYPE_BUILDER_RUNTIME_ROOT=/path/to/prototype-builder/assets/runtime"
+  exit 2
+fi
+
+# 2. 调用 search.py
+SEARCH_PY="$SKILL_ROOT/design-intelligence/scripts/search.py"
+if [[ ! -f "$SEARCH_PY" ]]; then
+  echo "❌ 找不到 search.py: $SEARCH_PY"
+  exit 2
+fi
+
+python3 "$SEARCH_PY" "$@"

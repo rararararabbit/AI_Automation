@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>结构草图模板</title>
+  <style>
+    :root { --line:#cbd5e1; --ink:#1f2937; --muted:#64748b; --soft:#f8fafc; --accent:#2563eb; --warn:#fff7ed; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:#eef2f7; color:var(--ink); font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .page { width:min(1440px, calc(100vw - 40px)); margin:24px auto; }
+    h1 { margin:0 0 6px; font-size:24px; }
+    .intro { margin:0 0 16px; color:var(--muted); }
+    .phase-bar, .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    .phase, button { border:1px solid var(--line); background:#fff; border-radius:6px; padding:8px 12px; cursor:pointer; }
+    .phase { flex:1; min-width:150px; font-size:12px; }
+    .phase strong { display:block; font-size:13px; }
+    .phase.active, button.active { border-color:var(--accent); box-shadow:0 0 0 2px #dbeafe; }
+    .shell { display:grid; grid-template-columns:220px 1fr; min-height:680px; background:#fff; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+    .sidebar { padding:16px; background:var(--soft); border-right:1px solid var(--line); }
+    .sidebar h2 { margin:0 0 14px; font-size:15px; }
+    .lane { padding:10px; margin-bottom:8px; border:1px dashed var(--line); border-radius:6px; background:#fff; }
+    .lane small, .hint, .wire-label { color:var(--muted); font-size:12px; }
+    .content { padding:18px; }
+    .wire-header, .summary, .table, .drawer, .modal, .action-bar { border:1px solid var(--line); border-radius:8px; background:#fff; }
+    .wire-header { display:flex; justify-content:space-between; gap:12px; padding:14px; margin-bottom:12px; }
+    .wire-header h2 { margin:0; font-size:18px; }
+    .summary { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:12px; margin-bottom:12px; }
+    .summary div, .cell { min-height:56px; padding:10px; border:1px dashed var(--line); background:#fbfdff; }
+    .summary strong { display:block; font-size:16px; }
+    .table { padding:12px; }
+    .table-grid { display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr 1fr; gap:6px; margin-top:8px; }
+    .cell.head { min-height:auto; background:var(--soft); font-weight:600; }
+    .state { margin-top:12px; padding:10px 12px; border:1px solid #fed7aa; border-radius:6px; background:var(--warn); }
+    .drawer, .modal { margin-top:12px; padding:14px; }
+    [hidden] { display:none !important; }
+    @media (max-width:900px) { .shell { grid-template-columns:1fr; } .sidebar { border-right:0; border-bottom:1px solid var(--line); } .summary { grid-template-columns:repeat(2,1fr); } }
+  </style>
+</head>
+<body>
+  <main class="page" data-wireframe-root="true" aria-label="低保真结构草图">
+    <h1>页面名称｜结构草图</h1>
+    <p class="intro">低保真结构评审：点击阶段、页面或状态标签，查看布局与承载关系。此页面不代表最终 BIP 视觉或组件实现。</p>
+    <section class="phase-bar" aria-label="业务阶段">
+      <button class="phase active" data-phase-id="PH-001" data-wireframe-target="P-001"><strong>PH-001 定位事项</strong>工作台入口</button>
+      <button class="phase" data-phase-id="PH-002" data-wireframe-target="P-002"><strong>PH-002 确认结果</strong>详情摘要</button>
+      <button class="phase" data-phase-id="PH-003" data-wireframe-target="P-003"><strong>PH-003 依据追溯</strong>对比与证据</button>
+      <button class="phase" data-phase-id="PH-004" data-wireframe-target="P-005"><strong>PH-004 审批决策</strong>动作与反馈</button>
+    </section>
+    <section class="toolbar" aria-label="结构草图页面切换">
+      <button class="active" data-wireframe-target="P-001">P-001 工作台</button>
+      <button data-wireframe-target="P-002">P-002 详情</button>
+      <button data-wireframe-target="P-004">P-004 证据抽屉</button>
+      <button data-wireframe-target="P-005">P-005 审批意见</button>
+    </section>
+    <section class="shell">
+      <aside class="sidebar" aria-label="责任泳道">
+        <h2>责任边界</h2>
+        <div class="lane" id="LANE-001" data-lane-type="role"><strong>LANE-001 业务角色</strong><small>按权限显示动作</small></div>
+        <div class="lane" id="LANE-002" data-lane-type="page"><strong>LANE-002 BIP 页面</strong><small>页面和区域承载</small></div>
+        <div class="lane" id="LANE-003" data-lane-type="data-rule"><strong>LANE-003 数据/规则</strong><small>来源和待确认口径</small></div>
+        <div class="lane" id="LANE-004" data-lane-type="workflow"><strong>LANE-004 流程引擎</strong><small>节点和审批动作</small></div>
+      </aside>
+      <section class="content">
+        <article id="P-001" data-wireframe-panel data-state="default">
+          <div class="wire-header"><div><span class="wire-label">P-001 页面头部</span><h2>定标审批工作台</h2></div><button data-wireframe-action="A-001">查询 / 重置</button></div>
+          <div class="summary"><div><span class="wire-label">查询条件</span><strong>状态 / 路径 / 日期</strong></div><div><span class="wire-label">视图</span><strong>审批列表</strong></div><div><span class="wire-label">待处理</span><strong>12 条</strong></div><div><span class="wire-label">状态</span><strong>S-001 待审批</strong></div></div>
+          <div class="table"><span class="wire-label">列表区域｜点击单号进入详情</span><div class="table-grid"><div class="cell head">审批单号</div><div class="cell head">项目/标段</div><div class="cell head">拟中标供应商</div><div class="cell head">中标金额</div><div class="cell head">当前节点</div><div class="cell"><button data-wireframe-target="P-002">A-002 定标单-001</button></div><div class="cell">办公用品采购</div><div class="cell">供应商 A</div><div class="cell">¥ 128,000</div><div class="cell">审批人确认</div></div></div>
+        </article>
+        <article id="P-002" data-wireframe-panel data-state="default" hidden>
+          <div class="wire-header"><div><span class="wire-label">P-002 页面头部</span><h2>定标审批详情</h2><span class="hint">流程步骤：采购项目 → 发标 → 投标 → 开标 → 评标 → 定标</span></div><div><button data-wireframe-target="P-001">返回工作台</button> <button data-wireframe-target="P-004">A-007 查看依据</button></div></div>
+          <div class="summary"><div><span class="wire-label">项目</span><strong>办公用品采购</strong></div><div><span class="wire-label">拟中标供应商</span><strong>供应商 A</strong></div><div><span class="wire-label">中标金额</span><strong>¥ 128,000</strong></div><div><span class="wire-label">审批状态</span><strong>S-004 审批中</strong></div></div>
+          <div class="table"><span class="wire-label">P-003 供应商与物料对比区域</span><div class="table-grid"><div class="cell head">供应商</div><div class="cell head">报价</div><div class="cell head">最低价差</div><div class="cell head">交期</div><div class="cell head">风险提示</div><div class="cell">供应商 A</div><div class="cell">¥ 128,000</div><div class="cell">+3.2%</div><div class="cell">15 天</div><div class="cell">F-002 原因待确认</div></div></div>
+          <div class="action-bar" style="margin-top:12px;padding:12px"><span class="wire-label">审批操作区</span> <button data-wireframe-target="P-005" data-wireframe-action="A-009">同意 / 驳回 / 退回补充</button></div>
+        </article>
+        <article id="P-004" data-wireframe-panel data-state="drawer" hidden>
+          <div class="drawer"><span class="wire-label">P-004 证据追溯抽屉</span><h2>依据与审批轨迹</h2><div class="table-grid"><div class="cell">供应商画像</div><div class="cell">价格依据</div><div class="cell">评审报告</div><div class="cell">审批轨迹</div><div class="cell">来源/更新时间<br>待确认</div></div><div class="state" id="F-001" data-flow-id="F-001">F-001 依据缺失：显示缺失项、影响范围和下一步。</div><button data-wireframe-target="P-002">返回原判断位置</button></div>
+        </article>
+        <article id="P-005" data-wireframe-panel data-state="modal" hidden>
+          <div class="modal"><span class="wire-label">P-005 审批意见弹窗</span><h2>提交审批意见</h2><div class="cell" id="A-009" data-flow-id="A-009">动作：同意 / 驳回 / 退回补充</div><div class="cell" style="margin-top:8px">意见输入：按动作决定是否必填（规则待确认）</div><div class="state" id="S-007" data-flow-id="S-007">S-007 退回补充：保留原因、补充项和重新提交路径。</div><button data-wireframe-target="P-002">取消</button> <button data-wireframe-target="P-002" data-wireframe-action="A-010">提交并返回</button></div>
+        </article>
+      </section>
+    </section>
+    <p class="intro">图例：实线框表示结构区域；虚线框表示信息块；橙色块表示异常或待确认；示例数据仅用于说明布局。</p>
+  </main>
+  <script>
+    (() => {
+      const panels = [...document.querySelectorAll('[data-wireframe-panel]')];
+      const controls = [...document.querySelectorAll('[data-wireframe-target]')];
+      const show = (id) => {
+        panels.forEach((panel) => { panel.hidden = panel.id !== id; });
+        controls.forEach((control) => control.classList.toggle('active', control.dataset.wireframeTarget === id));
+      };
+      controls.forEach((control) => control.addEventListener('click', () => show(control.dataset.wireframeTarget)));
+    })();
+  </script>
+</body>
+</html>

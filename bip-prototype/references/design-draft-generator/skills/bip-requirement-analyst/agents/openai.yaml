@@ -1,0 +1,7 @@
+interface:
+  display_name: "BIP需求结构化"
+  short_description: "把需求整理为BIP页面模型"
+  default_prompt: "使用 $bip-requirement-analyst 执行阶段 1，先输出可视化正向/逆向/异常交互流程图，再整理 BIP 标准页面需求模型，并等待用户明确确认后再交给结构草图阶段。"
+
+policy:
+  allow_implicit_invocation: true

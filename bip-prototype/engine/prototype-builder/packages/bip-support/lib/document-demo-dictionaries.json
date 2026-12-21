@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "dictionaries": [
+    {
+      "id": "user-demo-energy-utility-types",
+      "provenance": {
+        "kind": "user-conversation-demonstration",
+        "label": "用户提供的本地演示示例",
+        "description": "用户在本次改造中给出自来水 9%、光伏 13% 的交互示例；用于离线演示，不作为企业税务规则。",
+        "enterprisePolicy": false
+      },
+      "match": {
+        "sourceAny": [
+          "光伏",
+          "用能费用",
+          "能源费用"
+        ],
+        "sourceNone": [
+          "不使用演示字典",
+          "不要演示字典",
+          "税率手工录入",
+          "不回填税率",
+          "不自动带出税率"
+        ],
+        "referenceLabels": [
+          "类型",
+          "能源类型",
+          "用能类型"
+        ],
+        "targetLabels": [
+          "税率",
+          "税率%",
+          "税率（%）",
+          "税率(%)"
+        ],
+        "quantityLabels": [
+          "用量",
+          "数量"
+        ]
+      },
+      "mapping": {
+        "property": "taxRate",
+        "storage": "ratio",
+        "unitProperty": "unit",
+        "policy": "preserve-manual"
+      },
+      "entries": [
+        {
+          "value": "WATER",
+          "label": "自来水",
+          "data": {
+            "taxRate": 0.09,
+            "unit": "m³"
+          }
+        },
+        {
+          "value": "PV",
+          "label": "光伏",
+          "data": {
+            "taxRate": 0.13,
+            "unit": "kWh"
+          }
+        }
+      ]
+    }
+  ]
+}

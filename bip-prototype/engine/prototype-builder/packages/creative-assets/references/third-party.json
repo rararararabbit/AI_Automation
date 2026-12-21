@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "note": "creative-assets 能力制品自带内容的来源与许可。本包不携带任何素材、字体、组件源码或第三方代码：它只登记『外部生成路径各自需要什么前置』并对本机实测。因此这里担保的都是本项目自写内容；三条远程路径的产物不存在，也就没有任何许可可被冒充。",
+  "groups": [
+    {
+      "id": "creative-asset-engine",
+      "paths": [
+        "scripts/assets.py"
+      ],
+      "origin": "本项目原创实现：读随包登记表、按本机实测 provider 前置、把槽位清单转成计划、写出标注为占位的 SVG",
+      "licence": "本项目内容，随本 YonDesign 分发件一起按本仓库既有许可提供",
+      "review": "not-required",
+      "usedFor": "计划、就绪审计与占位图写出",
+      "inlinedInto": [
+        "不进入业务交付；占位图不得被当作创意产出交付"
+      ]
+    },
+    {
+      "id": "provider-prerequisites",
+      "paths": [
+        "data/providers.json",
+        "data/data-boundary.json"
+      ],
+      "origin": "本项目整理的外部前置登记（凭据变量名、pip 包名、命令行、图库 URL 的存在性事实），取自开发挂载里那些脚本的实际依赖，未复制其代码或素材",
+      "licence": "事实性登记＋本项目整理；不含第三方代码",
+      "review": "not-required",
+      "usedFor": "就绪审计的判定依据与拒绝口径",
+      "inlinedInto": [
+        "不进入业务交付"
+      ]
+    },
+    {
+      "id": "capability-docs",
+      "paths": [
+        "README.md"
+      ],
+      "origin": "本项目自写说明",
+      "licence": "本项目内容",
+      "review": "not-required",
+      "usedFor": "使用方式与边界说明",
+      "inlinedInto": [
+        "不进入业务交付"
+      ]
+    }
+  ],
+  "distribution": [
+    "data",
+    "references",
+    "scripts"
+  ],
+  "externalDependencies": [
+    {
+      "name": "gemini-cip",
+      "status": "NOT-CARRIED",
+      "detail": "远端文生图服务：需要用户自备的凭据与官方 pip 包。本包不内置凭据、不含 SDK、也不发起调用，因此没有任何生成结果可登记许可。"
+    },
+    {
+      "name": "shadcn-registry",
+      "status": "NOT-CARRIED",
+      "detail": "远程组件注册表：由调用方在自己的工程里用 Node 工具链拉取。本包不含任何组件源码。"
+    },
+    {
+      "name": "pexels-library",
+      "status": "NOT-CARRIED",
+      "detail": "第三方图库：本包不复制其 URL、不下载、不缓存，因此不声称获得任何素材授权；逐条素材的许可评审记录也不在包内。"
+    }
+  ],
+  "coverage": {
+    "ownedPrefixes": [
+      "README.md",
+      "scripts/",
+      "references/",
+      "data/",
+      "yondesign-artefact.json"
+    ],
+    "note": "以下路径是本仓库自己写并持有的文件，不需要第三方许可条目；除此之外的随包文件都必须被上面某个许可组覆盖。"
+  }
+}

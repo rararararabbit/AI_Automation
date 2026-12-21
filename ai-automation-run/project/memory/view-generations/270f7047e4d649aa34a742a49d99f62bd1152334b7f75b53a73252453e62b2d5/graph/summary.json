@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "source": 4,
+    "mode": 4,
+    "page_unit": 6,
+    "component": 9,
+    "issue_pattern": 0,
+    "rule": 0,
+    "evidence": 1,
+    "workflow_run": 1
+  },
+  "validation": {
+    "status": "PASS",
+    "issues": []
+  }
+}

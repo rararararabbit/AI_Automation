@@ -1,0 +1,43 @@
+{
+  "baselineArchiveSha256": "391b7ca6919a8dbb1f7de21234a9f8fe80e1f7d0a248b0d04c20fe14a281efec",
+  "files": {
+    "tne-tinpernextpro-fe/lib/common/CardAndDataTable/DataTableOperations.js": "db5dda00f46cb63d515c5dd55819d9f2e25b632fb119d0e3156be9a506fa4c78",
+    "tne-tinpernextpro-fe/lib/common/CardAndDataTable/DataTableOperations.css": "a8307a3c245db5b6279fd62ca8fc90bcec0c89115d78b7a52c70b81a0edb1306",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/DataTable.js": "2c8d75b7622c71e89b4b9ea596bbdc407deb54c31f89462b95fbe6b0573f7407",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/CardTable.js": "d47225c78165068df222237e67b85ae04783eb8fc99fd76a949de9b722a2df14",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/CardTableItem.js": "7b9c9a3b2aab2e006885328dae55a9898fbf0c7a4d8f12172f84415217b696cd",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/CardTableOperations.js": "3334d2b280f694318d1c8f8d352e3ca3b57e417214a4f830fbd4800bd284959f",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/SwitchButton.js": "736dbd1b0c6ac6c167e0a2146b09cf4416631fb640b839e8d2167f701d38e702",
+    "@tinper/next-ui/es/wui-table/src/stickyTable/StickyTable.js": "bc125c2d4982a2bdf99ffb8e184095ae53814bf5eb0c57ec1bfc9bdf2870d813",
+    "@tinper/next-ui/es/wui-table/src/HoverContent.js": "ae3c4b684a9c5a9bcc0c1e6198434b7868a02939dd60ae249654817846064746",
+    "@tinper/next-ui/lib/wui-button/src/Button.css": "8620f8065bcabb55d8406450a87892caecac7a85d1227cae03e46552a99aeb5d",
+    "@tinper/next-ui/lib/wui-core/index.css": "43e7ae94a1c5e528a7eea717845678b3e92d560c5d2679ba45da4d0daec137bc",
+    "@tinper/next-ui/lib/wui-core/iconfont.css": "07712b0bd906536953ad45321adb869adf3b4f9dd1030b6d491278c23bb83b44",
+    "@tinper/next-ui/es/wui-dropdown/src/placement.js": "899a6224d41ca75cd79ef23c122445782813a7b328b81f142dc6212105262642",
+    "@tinper/next-ui/es/wui-tooltip/src/index.js": "49fc074ef6ca7a3b4157f870d9b7ce432b644821035d7361b396d6a5c73dbf3e",
+    "src/generated/StandardListTinperTemplate/index.jsx": "c824f990c0610abdac10552e2767aaeb40066841b005b2a804b35db844860628",
+    "src/generated/StandardListTinperTemplate/index.module.less": "f34f4eedba26baf5a574147617055604611e30e8e3249ce2aa854d1bc03727b0",
+    "src/generated/StandardListTinperTemplate/templateColumns.jsx": "20b2f1e5df8d573368bfab020685764d11566bed6ab3228377c5f8a45b6347dc"
+  },
+  "scope": "中文 LTR 标准列表的悬浮/常驻行操作、普通 JSON 动作、记录目标和基础模式数据范围；不包含自定义 render/hidden 函数。",
+  "method": "依赖 tgz 先校验锁文件完整性；执行原 DataTable/Operations/CardTable 函数为元素描述，叶组件、集合工具和 hooks 使用适配器。原 handleRowHover 以固定几何输入单独执行。",
+  "verified": [
+    "默认无操作列、两项按钮与剩余菜单",
+    "收起为 72px 右固定列、菜单包含全部动作",
+    "收起/展开回调与全表模式",
+    "激活正确记录与动作参数，避免触发复选",
+    "普通隐藏/禁用/非激活标志",
+    "菜单/提示文字、方向及延时",
+    "悬浮高度与位置的固定输入计算",
+    "滚动/刷新清理旧记录",
+    "卡片使用当前页数据，关闭临时表格弹层",
+    "表头/明细选项引发父级数据刷新"
+  ],
+  "limitations": [
+    "没有完整原页面或实际浏览器渲染",
+    "菜单翻转、悬浮坐标、提示箭头/阴影、过渡和物理滚动未做像素对照",
+    "行激活与所有高阶组件的组合状态未完整执行",
+    "卡片实现情况见 card-provenance.json；本行操作证据不覆盖完整卡片验收",
+    "完整模式切换后的列配置、其它 PC 与移动视口尚待验收"
+  ]
+}

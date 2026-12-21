@@ -1,0 +1,268 @@
+diff --git a/packages/mcp-server/src/http-server.ts b/packages/mcp-server/src/http-server.ts
+index f23a245..b167ef6 100644
+--- a/packages/mcp-server/src/http-server.ts
++++ b/packages/mcp-server/src/http-server.ts
+@@ -95,6 +95,7 @@ interface SessionState {
+     exportFormat?: "png" | "svg" // Set by MCP tool to request browser export
+     exportXml?: string // Single-page projection to load before a page-targeted export
+     exportData?: string // Base64/SVG data returned by browser after export
++    inputBarrier?: { requestId: string; acknowledged: boolean }
+ }
+ 
+ export const stateStore = new Map<string, SessionState>()
+@@ -120,11 +121,36 @@ export function setState(sessionId: string, xml: string, svg?: string): number {
+         exportFormat: existing?.exportFormat, // Preserve pending export request
+         exportXml: existing?.exportXml, // Preserve pending projection
+         exportData: existing?.exportData, // Preserve export result
++        inputBarrier: existing?.inputBarrier,
+     })
+     log.debug(`State updated: session=${sessionId}, version=${newVersion}`)
+     return newVersion
+ }
+ 
++export function requestInputBarrier(sessionId: string, requestId: string): boolean {
++    const state = stateStore.get(sessionId)
++    if (!state || state.inputBarrier) return false
++    state.inputBarrier = { requestId, acknowledged: false }
++    return true
++}
++
++export async function waitForInputBarrier(sessionId: string, requestId: string, timeoutMs = 12000): Promise<SessionState | null> {
++    const start = Date.now()
++    while (Date.now() - start < timeoutMs) {
++        const state = stateStore.get(sessionId)
++        if (state?.inputBarrier?.requestId === requestId && state.inputBarrier.acknowledged) return state
++        await new Promise((resolve) => setTimeout(resolve, 50))
++    }
++    return null
++}
++
++export function releaseInputBarrier(sessionId: string, requestId: string): boolean {
++    const state = stateStore.get(sessionId)
++    if (!state?.inputBarrier || state.inputBarrier.requestId !== requestId) return false
++    state.inputBarrier = undefined
++    return true
++}
++
+ /**
+  * Ask the browser bridge to export the current diagram as png/svg.
+  *
+@@ -313,6 +339,7 @@ function handleStateApi(
+                 syncRequested: !!state?.syncRequested,
+                 exportFormat: state?.exportFormat || null,
+                 exportXml: state?.exportXml || null,
++                inputBarrier: state?.inputBarrier || null,
+             }),
+         )
+     } else if (req.method === "POST") {
+@@ -342,6 +369,27 @@ function handleStateApi(
+                     return
+                 }
+ 
++                const state = stateStore.get(sessionId)
++                if (data.barrierId !== undefined) {
++                    if (!state?.inputBarrier || state.inputBarrier.requestId !== data.barrierId) {
++                        res.writeHead(409, { "Content-Type": "application/json" })
++                        res.end(JSON.stringify({ error: "stale input barrier" }))
++                        return
++                    }
++                    const version = setState(sessionId, data.xml, data.svg)
++                    const next = stateStore.get(sessionId)
++                    if (next?.inputBarrier) next.inputBarrier.acknowledged = true
++                    res.writeHead(200, { "Content-Type": "application/json" })
++                    res.end(JSON.stringify({ success: true, version, barrierId: data.barrierId }))
++                    return
++                }
++
++                if (state?.inputBarrier) {
++                    res.writeHead(409, { "Content-Type": "application/json" })
++                    res.end(JSON.stringify({ error: "editor input is locked for an agent write" }))
++                    return
++                }
++
+                 const version = setState(sessionId, data.xml, data.svg)
+                 res.writeHead(200, { "Content-Type": "application/json" })
+                 res.end(JSON.stringify({ success: true, version }))
+@@ -705,6 +753,8 @@ function getHtmlPage(sessionId: string): string {
+         let pendingMcpExport = null; // 'png' or 'svg' when MCP requested export
+         let projectionExportActive = false; // page-targeted export: showing a transient single-page projection
+         let projectionRestoreXml = null; // the real document to reload once a projection export finishes
++        let pendingBarrierId = null;
++        let activeBarrierId = null;
+ 
+         window.addEventListener('message', (e) => {
+             if (e.origin !== '${DRAWIO_ORIGIN}') return;
+@@ -764,7 +814,8 @@ function getHtmlPage(sessionId: string): string {
+                     // Handle sync export (XML format) - server requested fresh state
+                     if (pendingSyncExport && !msg.data.startsWith('data:') && !msg.data.startsWith('<svg')) {
+                         pendingSyncExport = false;
+-                        pushState(msg.data, '');
++                        pushState(msg.data, '', pendingBarrierId);
++                        pendingBarrierId = null;
+                         return;
+                     }
+                     // Handle SVG export
+@@ -814,13 +865,13 @@ function getHtmlPage(sessionId: string): string {
+             }
+         }
+ 
+-        async function pushState(xml, svg = '') {
++        async function pushState(xml, svg = '', barrierId = null) {
+             if (!sessionId) return;
+             try {
+                 const r = await fetch('/api/state', {
+                     method: 'POST',
+                     headers: { 'Content-Type': 'application/json' },
+-                    body: JSON.stringify({ sessionId, xml, svg })
++                    body: JSON.stringify({ sessionId, xml, svg, ...(barrierId ? { barrierId } : {}) })
+                 });
+                 if (r.ok) { const d = await r.json(); currentVersion = d.version; lastXml = xml; }
+             } catch (e) { console.error('Push failed:', e); }
+@@ -834,6 +885,23 @@ function getHtmlPage(sessionId: string): string {
+                 const r = await fetch('/api/state?sessionId=' + encodeURIComponent(sessionId));
+                 if (!r.ok) return;
+                 const s = await r.json();
++                if (s.inputBarrier && s.inputBarrier.requestId !== activeBarrierId && !pendingSyncExport) {
++                    activeBarrierId = s.inputBarrier.requestId;
++                    document.body.dataset.yondesignInputBarrier = 'true';
++                    iframe.style.pointerEvents = 'none';
++                    iframe.inert = true;
++                    if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
++                    iframe.setAttribute('aria-busy', 'true');
++                    pendingBarrierId = activeBarrierId;
++                    pendingSyncExport = true;
++                    iframe.contentWindow.postMessage(JSON.stringify({ action: 'export', format: 'xml' }), '*');
++                } else if (!s.inputBarrier && activeBarrierId) {
++                    activeBarrierId = null;
++                    document.body.dataset.yondesignInputBarrier = 'false';
++                    iframe.style.pointerEvents = '';
++                    iframe.inert = false;
++                    iframe.removeAttribute('aria-busy');
++                }
+                 // Handle sync request - server needs fresh state
+                 if (s.syncRequested && !pendingSyncExport) {
+                     pendingSyncExport = true;
+diff --git a/packages/mcp-server/src/index.ts b/packages/mcp-server/src/index.ts
+index 5a18095..9c694a3 100644
+--- a/packages/mcp-server/src/index.ts
++++ b/packages/mcp-server/src/index.ts
+@@ -51,6 +51,9 @@ import {
+     getState,
+     requestExport,
+     requestSync,
++    requestInputBarrier,
++    waitForInputBarrier,
++    releaseInputBarrier,
+     setState,
+     shutdown,
+     startHttpServer,
+@@ -131,6 +134,52 @@ const pageSelectorSchema = {
+         ),
+ }
+ 
++server.registerTool(
++    "yondesign_begin_write",
++    {
++        description: "Lock manual editor input, flush the latest browser XML, and return a structured snapshot for a YonDesign agent write.",
++        inputSchema: { request_id: z.string().min(1) },
++    },
++    async ({ request_id }) => {
++        if (!currentSession) return { content: [{ type: "text", text: "Error: No active session" }], isError: true }
++        if (!requestInputBarrier(currentSession.id, request_id)) return { content: [{ type: "text", text: "Error: another write barrier is active" }], isError: true }
++        const state = await waitForInputBarrier(currentSession.id, request_id)
++        if (!state) {
++            releaseInputBarrier(currentSession.id, request_id)
++            return { content: [{ type: "text", text: "Error: editor input barrier timed out" }], isError: true }
++        }
++        currentSession.xml = state.xml
++        currentSession.lastSeenXml = state.xml
++        return { content: [{ type: "text", text: "YonDesign write barrier acquired" }], structuredContent: { sessionId: currentSession.id, requestId: request_id, revision: state.version, synced: true, xml: state.xml } }
++    },
++)
++
++server.registerTool(
++    "yondesign_end_write",
++    {
++        description: "Release a YonDesign editor input barrier.",
++        inputSchema: { request_id: z.string().min(1) },
++    },
++    async ({ request_id }) => {
++        if (!currentSession || !releaseInputBarrier(currentSession.id, request_id)) return { content: [{ type: "text", text: "Error: write barrier not found" }], isError: true }
++        return { content: [{ type: "text", text: "YonDesign write barrier released" }], structuredContent: { sessionId: currentSession.id, requestId: request_id, released: true } }
++    },
++)
++
++server.registerTool(
++    "yondesign_snapshot",
++    {
++        description: "Return the current in-memory XML and revision without requesting a browser sync. Intended for use while a YonDesign write barrier is active.",
++        inputSchema: { request_id: z.string().min(1) },
++    },
++    async ({ request_id }) => {
++        if (!currentSession) return { content: [{ type: "text", text: "Error: No active session" }], isError: true }
++        const state = getState(currentSession.id)
++        if (!state?.inputBarrier || state.inputBarrier.requestId !== request_id || !state.inputBarrier.acknowledged) return { content: [{ type: "text", text: "Error: matching write barrier is not active" }], isError: true }
++        return { content: [{ type: "text", text: "YonDesign snapshot returned" }], structuredContent: { sessionId: currentSession.id, requestId: request_id, revision: state.version, synced: true, xml: state.xml } }
++    },
++)
++
+ /**
+  * Pull a clean PageSelector out of a tool's parsed input.
+  * Returns an empty object when none of the page_* fields are set, so callers
+diff --git a/packages/mcp-server/tests/yondesign-barrier.test.ts b/packages/mcp-server/tests/yondesign-barrier.test.ts
+new file mode 100644
+index 0000000..bbbc349
+--- /dev/null
++++ b/packages/mcp-server/tests/yondesign-barrier.test.ts
+@@ -0,0 +1,51 @@
++import { afterEach, describe, expect, it } from "vitest"
++import {
++    getState,
++    releaseInputBarrier,
++    requestInputBarrier,
++    shutdown,
++    startHttpServer,
++    waitForInputBarrier,
++} from "../src/http-server.js"
++
++afterEach(() => shutdown())
++
++describe("YonDesign input barrier", () => {
++    it("flushes one matching browser state and rejects ordinary autosave while locked", async () => {
++        const port = await startHttpServer(6019)
++        const base = `http://127.0.0.1:${port}`
++        const sessionId = "mcp-barrier-test"
++        await fetch(`${base}/api/state?sessionId=${sessionId}`)
++        expect(requestInputBarrier(sessionId, "request-1")).toBe(true)
++
++        const locked = await fetch(`${base}/api/state`, {
++            method: "POST",
++            headers: { "content-type": "application/json" },
++            body: JSON.stringify({ sessionId, xml: "<mxfile/>" }),
++        })
++        expect(locked.status).toBe(409)
++
++        const acknowledged = await fetch(`${base}/api/state`, {
++            method: "POST",
++            headers: { "content-type": "application/json" },
++            body: JSON.stringify({
++                sessionId,
++                barrierId: "request-1",
++                xml: '<mxfile host="yondesign"/>',
++            }),
++        })
++        expect(acknowledged.status).toBe(200)
++        const state = await waitForInputBarrier(sessionId, "request-1", 200)
++        expect(state?.xml).toContain("yondesign")
++        expect(state?.inputBarrier?.acknowledged).toBe(true)
++
++        expect(releaseInputBarrier(sessionId, "request-1")).toBe(true)
++        const open = await fetch(`${base}/api/state`, {
++            method: "POST",
++            headers: { "content-type": "application/json" },
++            body: JSON.stringify({ sessionId, xml: '<mxfile host="manual"/>' }),
++        })
++        expect(open.status).toBe(200)
++        expect(getState(sessionId)?.xml).toContain("manual")
++    })
++})

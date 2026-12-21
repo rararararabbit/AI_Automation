@@ -1,0 +1,32 @@
+{
+  "name": "bip-ui-kit-runtime",
+  "version": "2026.09.03",
+  "compatibleSkill": "yonbip-ue-design-draft-generator>=0.1.0",
+  "entry": "index.html",
+  "previewHash": "/?preview=design#template-tree-list",
+  "requiredFiles": [
+    "index.html",
+    "package.json",
+    "src/main.tsx",
+    "src/ListTemplatePages.tsx",
+    "src/DetailTemplatePages.tsx",
+    "src/standard-runtime.css",
+    "src/assets/shell-top-nav.svg",
+    "src/assets/shell-left-nav.svg",
+    "src/assets/icon-button-group.svg",
+    "scripts/export-page.mjs",
+    "scripts/export-standalone-html.mjs",
+    "scripts/resolve-user-html-output.mjs",
+    "scripts/find-runtime-html-mirrors.mjs",
+    "scripts/validate-build-output.mjs",
+    "scripts/validate-standalone-html.mjs",
+    "scripts/validate-template-browser.mjs",
+    "scripts/validate-bip-runtime.mjs",
+    "scripts/standard-shell-geometry.mjs"
+  ],
+  "validation": {
+    "runtime": "node scripts/validate-bip-runtime.mjs",
+    "build": "npm run build:verify",
+    "browser": "npm run validate:browser-templates"
+  }
+}

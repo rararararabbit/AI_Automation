@@ -1,0 +1,32 @@
+{
+  "baselineArchiveSha256": "391b7ca6919a8dbb1f7de21234a9f8fe80e1f7d0a248b0d04c20fe14a281efec",
+  "react": "18.3.1（原 PC 入口锁定版本）",
+  "files": {
+    "@tinper/next-ui/es/wui-table/src/hooks/useFilter.js": "181247e717814ac375215080d1136b83d7ea5f90ad127496a8c68976d979f848",
+    "@tinper/next-ui/es/wui-table/src/hooks/usePagination.js": "7d13bd9c09650abd816aca03e5def68610159fb85fba637d3bbfe6c06193cb0c",
+    "@tinper/next-ui/es/wui-table/src/lib/sort.js": "2c832d11f6d6332c09a5b51a202058a5b296af2ad31e5ac91fa014119c075665",
+    "@tinper/next-ui/es/wui-table/src/lib/singleFilterX.js": "d83fec131e75652c2438790d6085209e42de4f89bc43ab83d78ccb83451a0ec6",
+    "@tinper/next-ui/es/wui-table/src/lib/singleFind.js": "53237cdbfad27634e82afb8c5fdef1fcd28f52fcf1eee7e6c0d051094c17ae99",
+    "@tinper/next-ui/es/wui-table/src/IsSticky.js": "9eb7aa61032c1e7416f7f394924cf6f0bf1f6d5665049099ce87d2b37e9d2d08",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/Table.js": "f961d6541b0cfeaf36f6f8a2f89aa2d796e4942aecc812c24aa2f730a9d343bd",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/DataTable.js": "2c8d75b7622c71e89b4b9ea596bbdc407deb54c31f89462b95fbe6b0573f7407",
+    "tne-tinpernextpro-fe/lib/common/MergeTable.js": "4a99f3fe28cbd28b7fb4fc0ce3f34641a54aef9c3110a0fb16afdb1596293e7c",
+    "src/generated/StandardListTinperTemplate/index.jsx": "c824f990c0610abdac10552e2767aaeb40066841b005b2a804b35db844860628",
+    "src/runtime-patches/tinper/next-ui/MiddlewareTablePatched.js": "f7df5af16f349fc7dc4f9f12c83e9fa2c728bf18ae4a33110179a884760a2741"
+  },
+  "scope": "标准扁平列表的原分页计算、排序/定位类、单列筛选 Hook、中间层数据计算及 IsSticky 汇总行逻辑在 React 中串联执行。DataTable 的关闭内部分页与参数传递另作原函数对照。",
+  "testAdapters": [
+    "查询前已确定的记录数组；查询谓词由已有共同业务测试覆盖",
+    "选择列渲染替换为参数记录适配器",
+    "末端表格替换为 props 收集器，不执行原表格布局",
+    "弹层、图标等叶组件不绘制",
+    "有限数值汇总的格式化使用测试适配器"
+  ],
+  "unverified": [
+    "完整 DataTable/高阶组件与原页面 React 组合",
+    "方案菜单等其它父组件重渲染触发的状态联动",
+    "定位输入跨次打开的完整生命周期、自动重定位及真实滚动",
+    "浮动行操作、空态/汇总的真实结构及像素",
+    "浏览器、字体、焦点、拖拽、动画与离线实开"
+  ]
+}

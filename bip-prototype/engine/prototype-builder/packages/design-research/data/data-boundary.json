@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "yondesign.capability-data-boundary/v1",
+  "capability": "design-research",
+  "note": "What this capability deliberately does NOT carry, and why. The retrieval engine reads this file: a query that needs an excluded input is refused by name instead of returning zero rows, because zero rows read as 'searched, nothing found' and that is a different claim. The excluded files stay in the development mount; an installed capability never reaches outside its own directory for them.",
+  "notShipped": [
+    {
+      "paths": ["data/stacks/"],
+      "affects": ["--stack <any stack>"],
+      "reason": "upstream-sample-data",
+      "detail": "22 个栈级示例指南表在内容规则里登记为非分发内容（上游示例数据）；它们服务于代码生成建议，不是本能力声明要提供的方法／风格检索。",
+      "recordedIn": "packages/bip-support/references/content-rules.json"
+    },
+    {
+      "paths": ["data/phosphor-icons-upstream.json"],
+      "affects": ["无检索域依赖它；只有上游目录校验器读它"],
+      "reason": "licence-review-required",
+      "detail": "上游图标元数据快照：文件内未声明许可证（上游项目按 MIT 发布，需以其仓库 LICENSE 为准），许可状态为 review=required，评审完成前不随能力包分发。图标推荐本身仍可用 icons.csv 回答。",
+      "recordedIn": "packages/bip-support/references/third-party.json#phosphor-metadata"
+    }
+  ],
+  "shipped": {
+    "engine": ["scripts/search.py", "scripts/core.py", "scripts/design_system.py", "scripts/reasoning_contract.py"],
+    "engineNote": "仓库期数据校验器 scripts/validate_data.py 留在挂载：它要同时看到本包分发的表与被排除的上游目录，安装里没有那一份上游资料。",
+    "knowledge": ["data/*.csv（12 个检索域全部在册）", "data/data-provenance.json", "data/catalog-summary.json", "data/google-font-licenses.json", "references/pro-rules.md", "references/quick-reference.md"],
+    "domainsAnswerable": ["style", "color", "chart", "landing", "product", "ux", "typography", "google-fonts", "icons", "gsap", "react", "web"],
+    "domainsRefused": ["stack"]
+  },
+  "prerequisites": [
+    { "name": "python3", "kind": "program", "detail": "引擎只用标准库（csv/json/math/re/statistics/difflib/tempfile/urllib），不装任何 pip 包。" },
+    { "name": "network", "kind": "network", "detail": "不需要：检索只读本包内的表。缺网不得改变结论。" },
+    { "name": "service-credentials", "kind": "service", "detail": "不调用任何外部生成服务，因此不声明也不读取任何凭据。" }
+  ]
+}

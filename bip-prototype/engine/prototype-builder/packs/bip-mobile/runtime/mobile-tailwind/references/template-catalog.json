@@ -1,0 +1,84 @@
+{
+  "version": 3,
+  "productLine": "bip",
+  "terminal": "mobile",
+  "sourceRoot": "<开发者下载目录>/ux-smart-builder",
+  "coreTemplates": [
+    {
+      "key": "TinpermStandardListCard",
+      "title": "标准列表模板移动端卡片版",
+      "registryId": "bip.mobile.list-card.v1",
+      "mode": "mobile-list-card",
+      "role": "core-template",
+      "sourceSchema": "preview-app/src/generated/TinpermStandardListCard/schema.json",
+      "sourceSchemaSha256": "bcf9bd47d6120b5df91139348e120284f7be9010a61b5f66c87e2095d5890218",
+      "sourceRuntime": "src/pages/standard-list-card/StandardListCard.tsx"
+    }
+  ],
+  "supportingPages": [
+    {
+      "key": "StandardDetailEdit",
+      "mode": "mobile-detail-edit",
+      "role": "supporting-runtime",
+      "sourceRuntime": "src/pages/standard-detail-edit/StandardDetailEdit.tsx",
+      "requiredBy": [
+        "TinpermStandardListCard"
+      ],
+      "actions": [
+        "browse",
+        "create",
+        "edit",
+        "copy"
+      ]
+    }
+  ],
+  "excludedRuntimePages": [
+    "StandardWorkbench"
+  ],
+  "note": "原实验室核心列表与编辑支撑页保持来源身份；另增标准单据浏览态及流式布局详情浏览态，可独立生成。模板类别与运行页面模式分开统计。",
+  "browseTemplates": [
+    {
+      "key": "StandardDetailBrowse",
+      "title": "移动端详情－浏览态",
+      "registryId": "bip.mobile.detail-browse.v1",
+      "mode": "mobile-detail-browse",
+      "role": "standard-browse-template",
+      "entry": "templates/mobile-detail-browse/index.html",
+      "generation": true,
+      "source": "https://c1.yonyoucloud.com/mdf-node/meta/voucherlist/sa_invoicinglist?domainKey=udinghuo&vouchertype=scmsaleinvoice&serviceCode=ybm_saleinvoice"
+    },
+    {
+      "key": "StandardDetailFlowBrowse",
+      "title": "流式布局详情-浏览态",
+      "registryId": "bip.mobile.detail-flow-browse.v1",
+      "mode": "mobile-detail-flow-browse",
+      "role": "standard-browse-template",
+      "entry": "templates/mobile-detail-flow-browse/index.html",
+      "generation": true,
+      "source": "https://c1.yonyoucloud.com/mdf-node/meta/voucherlist/voucher_orderlist?domainKey=udinghuo&vouchertype=scmorder&serviceCode=ybm_orderfollowing"
+    }
+  ],
+  "workbenchTemplate": {
+    "key": "MobileWorkbench",
+    "title": "移动工作台",
+    "registryId": "bip.mobile.workbench.v1",
+    "mode": "mobile-workbench",
+    "role": "standard-workbench-template",
+    "entry": "workbench/index.html",
+    "generation": true,
+    "actions": [
+      "switch-tab",
+      "search",
+      "navigate"
+    ]
+  },
+  "dashboardTemplate": {
+    "key": "MobileDashboard",
+    "mode": "mobile-dashboard",
+    "registryId": "bip.mobile.dashboard.v1",
+    "title": "移动仪表板",
+    "role": "standard-dashboard-template",
+    "generation": true,
+    "sourceRuntime": "templates/mobile-dashboard/index.html"
+  }
+}

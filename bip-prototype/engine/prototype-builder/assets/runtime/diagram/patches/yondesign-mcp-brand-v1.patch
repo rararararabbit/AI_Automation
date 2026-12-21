@@ -1,0 +1,24 @@
+diff --git a/packages/mcp-server/src/http-server.ts b/packages/mcp-server/src/http-server.ts
+index a30d820..6e6c76c 100644
+--- a/packages/mcp-server/src/http-server.ts
++++ b/packages/mcp-server/src/http-server.ts
+@@ -520,9 +520,8 @@ function getHtmlPage(sessionId: string): string {
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-    <title>Next AI Draw.io</title>
++    <title>原型构建师 · 流程图</title>
+     <style>
+-        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+         * { margin: 0; padding: 0; box-sizing: border-box; }
+         html, body { width: 100%; height: 100%; overflow: hidden; }
+         #container { width: 100%; height: 100%; display: flex; flex-direction: column; }
+@@ -693,7 +692,7 @@ function getHtmlPage(sessionId: string): string {
+                         </g>
+                     </svg>
+                 </div>
+-                <span class="title">Next AI Draw.io</span>
++                <span class="title">原型构建师 · 流程图</span>
+                 ${sessionId ? `<span class="session">${sessionId.slice(-8)}</span>` : ""}
+             </div>
+             <div class="right">

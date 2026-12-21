@@ -1,0 +1,164 @@
+{
+  "version": 2,
+  "name": "equipment-check",
+  "productionContract": "production-contract.json",
+  "now": "2026-09-13T09:30:00+08:00",
+  "entry": "requests",
+  "datasetOptions": {
+    "requests": {
+      "recordKey": "RequestNo"
+    }
+  },
+  "datasets": {
+    "requests": [
+      {
+        "RequestNo": "REQ-001",
+        "Applicant": "王宁",
+        "Amount": 0,
+        "Enabled": false,
+        "Remark": null
+      },
+      {
+        "RequestNo": "REQ-002",
+        "Applicant": "李明",
+        "Amount": 12.5,
+        "Enabled": true,
+        "Remark": "设备点检"
+      }
+    ]
+  },
+  "pages": [
+    {
+      "key": "requests",
+      "reviewPage": "申请列表",
+      "mode": "mobile-list-card",
+      "title": "设备点检申请",
+      "dataset": "requests",
+      "fields": [
+        {
+          "key": "RequestNo",
+          "label": "申请编号",
+          "type": "text",
+          "readonly": true
+        },
+        {
+          "key": "Applicant",
+          "label": "申请人",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "Amount",
+          "label": "金额",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "key": "Enabled",
+          "label": "是否启用",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "key": "Remark",
+          "label": "说明",
+          "type": "textarea"
+        }
+      ],
+      "listFields": [
+        {
+          "key": "RequestNo",
+          "label": "申请编号"
+        },
+        {
+          "key": "Applicant",
+          "label": "申请人"
+        },
+        {
+          "key": "Amount",
+          "label": "金额"
+        },
+        {
+          "key": "Enabled",
+          "label": "是否启用"
+        },
+        {
+          "key": "Remark",
+          "label": "说明"
+        }
+      ],
+      "queryMode": "fields",
+      "searchFields": [
+        "RequestNo",
+        "Applicant"
+      ],
+      "fieldMap": {
+        "customer": "Applicant",
+        "amount": "Amount"
+      },
+      "detailPage": "request-detail",
+      "actions": [
+        "edit",
+        "copy"
+      ],
+      "requiredActions": [
+        "search",
+        "browse",
+        "create",
+        "edit",
+        "copy",
+        "return"
+      ]
+    },
+    {
+      "key": "request-detail",
+      "reviewPage": "申请详情",
+      "mode": "mobile-detail-edit",
+      "title": "设备点检申请",
+      "dataset": "requests",
+      "fields": [
+        {
+          "key": "RequestNo",
+          "label": "申请编号",
+          "type": "text",
+          "readonly": true
+        },
+        {
+          "key": "Applicant",
+          "label": "申请人",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "Amount",
+          "label": "金额",
+          "type": "number",
+          "default": 0
+        },
+        {
+          "key": "Enabled",
+          "label": "是否启用",
+          "type": "switch",
+          "default": false
+        },
+        {
+          "key": "Remark",
+          "label": "说明",
+          "type": "textarea"
+        }
+      ],
+      "listFields": [],
+      "listPage": "requests",
+      "requiredActions": [
+        "browse",
+        "create",
+        "edit",
+        "copy",
+        "cancel",
+        "save",
+        "save-next",
+        "return"
+      ]
+    }
+  ]
+}

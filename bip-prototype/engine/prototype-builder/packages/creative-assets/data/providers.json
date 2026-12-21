@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "yondesign.creative-providers/v1",
+  "note": "本制品登记的是「哪些创意动作存在、各自需要什么外部前置、缺了会怎样」。登记表只描述事实，不授予能力：本包没有任何一条代码路径会调用远程生成服务、执行 npx 或下载图片。三条外部路径的前置取自开发挂载里那些脚本的实际依赖（凭据变量名、pip 包名、命令行、硬编码素材 URL），因此这里写的缺项可以在本机被复验，而不是照抄一份乐观假设。",
+  "providers": [
+    {
+      "id": "gemini-cip",
+      "action": "远端文生图／图_editing（Google Gemini）",
+      "produces": [".png", ".jpg", ".jpeg", ".webp"],
+      "requires": [
+        { "kind": "env-any", "names": ["GEMINI_API_KEY", "GOOGLE_API_KEY"], "name": "GEMINI_API_KEY|GOOGLE_API_KEY", "detail": "生成服务凭据：两者任一非空。本制品不读取、不转发、也不得写入任何凭据值。" },
+        { "kind": "python-module", "name": "google.genai", "detail": "官方 SDK（pip 包 google-genai）；本包不内置远程安装脚本。" },
+        { "kind": "python-module", "name": "PIL", "detail": "遮罩与图 Editling 需要 Pillow；缺它时只有纯文生图路径可谈，本机实测为缺。" },
+        { "kind": "not-offline", "name": "YONDESIGN_OFFLINE", "detail": "挂载脚本在 YONDESIGN_OFFLINE=1 时直接 DISABLED，本能力沿用同一开关语义。" },
+        { "kind": "network", "name": "internet", "detail": "需要能访问生成服务；本能力不联网，所以这一项永远只报『未证实』。" }
+      ],
+      "missingMessage": "缺凭据／SDK／联网之一：该槽位保持 OPEN，不得用占位图冒充生成结果",
+      "note": "挂载侧事实来源：assets/runtime/creative-studio/cip/scripts/generate.py 的凭据变量、import 与离线开关判断。"
+    },
+    {
+      "id": "shadcn-registry",
+      "action": "从 shadcn 注册表拉取组件源码",
+      "produces": [".tsx", ".jsx"],
+      "requires": [
+        { "kind": "program", "name": "npx", "detail": "挂载脚本执行 `npx shadcn@latest add <components>`：需要 Node 工具链与 npm 可写缓存。" },
+        { "kind": "network", "name": "internet", "detail": "注册表是远程的；本能力不执行它，因此永远只报『未证实』。" }
+      ],
+      "missingMessage": "缺 npx 或网络：组件源码不会也不应由本能力伪造",
+      "note": "挂载侧事实来源：assets/runtime/creative-studio/shadcn/scripts/shadcn_add.py 的命令拼装与 dry-run 分支。"
+    },
+    {
+      "id": "pexels-library",
+      "action": "下载随挂载硬编码的图库素材",
+      "produces": [".jpg", ".jpeg", ".png"],
+      "requires": [
+        { "kind": "network", "name": "internet", "detail": "挂载脚本里是一批 images.pexels.com 的固定 URL：取图必须联网。" },
+        { "kind": "licence-review", "name": "per-asset-licence", "detail": "素材许可与署名要求逐条评审后才可进入交付；评审记录不在本制品内，因此这一项不能报为已满足。" }
+      ],
+      "missingMessage": "缺联网或许可评审：素材 URL 不构成已获授权的素材",
+      "note": "挂载侧事实来源：assets/runtime/creative-studio/slides/scripts/fetch-background.py 的 CURATED_IMAGES 常量。本制品不复制这些 URL。"
+    },
+    {
+      "id": "local-svg-placeholder",
+      "action": "在本机为槽位写出明确标注的 SVG 占位图",
+      "produces": [".svg"],
+      "requires": [
+        { "kind": "program", "name": "python3", "detail": "只用标准库写文件；不装 pip 包、不联网、不读凭据。" }
+      ],
+      "missingMessage": "缺 python3：连占位图也不写，绝不返回『已生成』",
+      "note": "占位图不是产出：文件内容带 data-placeholder=\"true\" 与可见的 PLACEHOLDER 字样，清单里 generated=false。"
+    }
+  ]
+}

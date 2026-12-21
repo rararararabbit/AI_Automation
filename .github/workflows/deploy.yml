@@ -1,0 +1,61 @@
+name: Deploy AI_Automation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-ai-automation
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          set -euo pipefail
+          test -n "${DEPLOY_SSH_KEY}" || { echo "Missing secret DEPLOY_SSH_KEY"; exit 1; }
+          test -n "${DEPLOY_HOST}" || { echo "Missing secret DEPLOY_HOST"; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Rsync to /var/www/AI_Automation only
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          USER_NAME="${DEPLOY_USER:-root}"
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            "${USER_NAME}@${DEPLOY_HOST}" \
+            'mkdir -p /var/www/AI_Automation'
+          rsync -az --delete \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.gitignore' \
+            --exclude '.gitattributes' \
+            --exclude '.DS_Store' \
+            --exclude '.cursor/' \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            ./ "${USER_NAME}@${DEPLOY_HOST}:/var/www/AI_Automation/"
+
+      - name: Fix permissions on AI_Automation only
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        run: |
+          set -euo pipefail
+          USER_NAME="${DEPLOY_USER:-root}"
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
+            "${USER_NAME}@${DEPLOY_HOST}" \
+            'chown -R nginx:nginx /var/www/AI_Automation && find /var/www/AI_Automation -type d -exec chmod 755 {} + && find /var/www/AI_Automation -type f -exec chmod 644 {} +'

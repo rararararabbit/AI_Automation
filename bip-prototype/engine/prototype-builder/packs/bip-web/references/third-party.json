@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "note": "BIP Web Pack 自带的第三方与上游素材清单：这些二进制住在 packs/bip-web/runtime/bip-tailwind 里，所以清单跟着制品走，不跟家族公共库走。third-party.mjs 由它渲染逐条产物并在本产品构建期 fail-closed；licence 值只写文件或包内已声明的内容，未声明的一律 review=required，不得凭记忆填写。",
+  "groups": [
+    {
+      "id": "tinper-portable-assets",
+      "paths": [
+        "bip-tailwind/src/portable-assets/assets/**"
+      ],
+      "inventory": "bip-tailwind/src/portable-assets/provenance.json",
+      "origin": "workspace-template/preview-app 上游素材（逐条记录 source 与 sha256）",
+      "licence": "未随附件声明",
+      "review": "required",
+      "usedFor": "工作台图标、卡片插画、消息角标",
+      "inlinedInto": [
+        "交付 assets/img/** 与 assets/css/app.css 的 url() 引用"
+      ]
+    },
+    {
+      "id": "approval-demo-assets",
+      "paths": [
+        "bip-tailwind/src/approval/assets/**"
+      ],
+      "origin": "本包演示素材；其中头像已于 2026-09-20 全部替换为生成的合成 SVG，原 4 张真人照片已删除",
+      "licence": "内置合成素材，无第三方来源",
+      "review": "not-required",
+      "usedFor": "审批流演示页",
+      "inlinedInto": [
+        "仅 template-lab 与目录构建（businessProduction 交付不含）"
+      ]
+    },
+    {
+      "id": "tinper-direct-images",
+      "paths": [
+        "bip-tailwind/src/return-arrow.png",
+        "bip-tailwind/src/card-empty.png",
+        "bip-tailwind/assets/img/card-empty.png"
+      ],
+      "origin": "return-arrow.png 登记于 src/portable-assets/provenance.json（上游 workspace-template/preview-app/src/assets/images）；card-empty.png 未在 provenance 登记，来源待查；构建镜像进 assets/img/ 的同一份字节按同一条目与同一待评审状态登记",
+      "licence": "未声明",
+      "review": "required",
+      "usedFor": "列表返回箭头与空态插画",
+      "inlinedInto": [
+        "交付 assets/img/**"
+      ]
+    },
+    {
+      "id": "scheme-editor-source-icon",
+      "paths": [
+        "bip-tailwind/src/scheme-editor-custom.svg",
+        "bip-tailwind/assets/img/scheme-editor-custom.svg"
+      ],
+      "origin": "2026-11-17 https://c1.yonyoucloud.com/ 新增方案弹窗 SVG sprite #zidingyitiaozheng；原始矢量路径复用",
+      "licence": "未随页面声明",
+      "review": "required",
+      "usedFor": "新增方案 / 自定义查询条件入口图标",
+      "inlinedInto": [
+        "交付 assets/img/scheme-editor-custom.svg"
+      ]
+    },
+    {
+      "id": "source-query-controls",
+      "paths": [
+        "bip-tailwind/src/query-controls.svg",
+        "bip-tailwind/assets/img/query-controls.svg"
+      ],
+      "origin": "2026-11-17 https://c1.yonyoucloud.com/ 标准列表查询区 SVG sprite #xiangxia-copy #arrow-down #dingzhu_xiao #budingzhu_xiao 原始路径",
+      "licence": "未随页面声明",
+      "review": "required",
+      "usedFor": "平铺查询区展开、收起和固定控件",
+      "inlinedInto": [
+        "交付 assets/img/query-controls.svg"
+      ]
+    },
+    {
+      "id": "offline-dashboard-echarts",
+      "paths": [
+        "bip-tailwind/vendor/echarts/**"
+      ],
+      "origin": "dashboard 分支随附的 Apache ECharts 6.1.0，摘要见 vendor/echarts/provenance.json",
+      "licence": "Apache-2.0（vendor/echarts/LICENSE 与 NOTICE）",
+      "review": "not-required",
+      "usedFor": "正式可配置 PC 看板的本地图表",
+      "inlinedInto": [
+        "看板目录 assets/vendor，单 HTML 内嵌"
+      ]
+    },
+    {
+      "id": "offline-dashboard-query",
+      "paths": [
+        "bip-tailwind/vendor/tinper-query/**"
+      ],
+      "origin": "dashboard 分支随附的 TinperNext、TinperSearchForm、React、ReactDOM、Moment 及配套字体和图标；共享 PC 图标字体沿用 用友 BIP Tinper 组件库原始附件（ux-smart-builder-developer-skill-full-deps），与原 src/tinper-icons.woff2 内容相同，仅归并物理路径。",
+      "licence": "各组件见 vendor/tinper-query 随附的许可与 notices，字体和图片的逐项授权待确认",
+      "review": "required",
+      "usedFor": "正式看板查询控件与底部页签；全部 PC 页面共享图标字形",
+      "inlinedInto": [
+        "看板目录 assets/vendor/tinper-query，单 HTML 内嵌",
+        "每份交付的 assets/css/tokens.css（base64 内联）"
+      ],
+      "sharedAssets": [
+        {
+          "path": "bip-tailwind/vendor/tinper-query/69736aa55fcd5b800bfd4e8f8d7911a2.woff2",
+          "sha256": "31842abf0034f3afe0e836681f3a491d3d0f1a324b89f6a39d8ad0f4155164fc",
+          "bytes": 48864,
+          "deduplicatedSource": {
+            "path": "bip-tailwind/src/tinper-icons.woff2",
+            "sha256": "31842abf0034f3afe0e836681f3a491d3d0f1a324b89f6a39d8ad0f4155164fc"
+          },
+          "originalDeclaration": {
+            "id": "tinper-icon-font",
+            "paths": [
+              "bip-tailwind/src/tinper-icons.woff2"
+            ],
+            "origin": "用友 BIP Tinper 组件库原始附件（ux-smart-builder-developer-skill-full-deps）",
+            "licence": "未随附件声明",
+            "review": "required",
+            "usedFor": "PC 图标字形",
+            "inlinedInto": [
+              "每份交付的 assets/css/tokens.css（base64 内联）"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "distribution": [
+    "bip-tailwind/src",
+    "bip-tailwind/assets",
+    "bip-tailwind/vendor"
+  ],
+  "coverage": {
+    "ownedPrefixes": [
+      "runtime/",
+      "lib/",
+      "commands/",
+      "references/",
+      "README.md",
+      "yondesign-pack.json",
+      "yondesign-artefact.json"
+    ],
+    "note": "以下路径是本仓库自己写并持有的文件，不需要第三方许可条目；除此之外的随包文件都必须被上面某个许可组覆盖。"
+  }
+}

@@ -1,0 +1,103 @@
+[
+  {
+    "key": "OrderNo",
+    "label": "单据编号",
+    "type": "text",
+    "readonly": true
+  },
+  {
+    "key": "VenderName",
+    "label": "供应商",
+    "type": "picker",
+    "required": true,
+    "default": "1",
+    "options": [
+      {
+        "value": "1",
+        "text": "达利园"
+      },
+      {
+        "value": "2",
+        "text": "蒙牛乳业"
+      },
+      {
+        "value": "3",
+        "text": "比亚迪汽车"
+      },
+      {
+        "value": "4",
+        "text": "小牛电动车"
+      }
+    ]
+  },
+  {
+    "key": "PurchaserGroup",
+    "label": "仓库",
+    "type": "picker",
+    "required": true,
+    "default": "1",
+    "options": [
+      {
+        "value": "1",
+        "text": "上海四行仓库"
+      },
+      {
+        "value": "2",
+        "text": "太行山仓库"
+      },
+      {
+        "value": "3",
+        "text": "天津港仓库"
+      },
+      {
+        "value": "4",
+        "text": "大连港仓库"
+      }
+    ]
+  },
+  {
+    "key": "PurchaserName",
+    "label": "采购人",
+    "type": "picker",
+    "required": true,
+    "more": true,
+    "default": "1",
+    "options": [
+      {
+        "value": "1",
+        "text": "章三"
+      },
+      {
+        "value": "2",
+        "text": "里斯"
+      },
+      {
+        "value": "3",
+        "text": "旺唔"
+      },
+      {
+        "value": "4",
+        "text": "神六"
+      }
+    ]
+  },
+  {
+    "key": "CreateTime",
+    "label": "单据日期",
+    "type": "datetime",
+    "required": true,
+    "more": true
+  },
+  {
+    "key": "PurchaserPhone",
+    "label": "联系电话",
+    "type": "text",
+    "more": true
+  },
+  {
+    "key": "Remark",
+    "label": "备注",
+    "type": "textarea",
+    "more": true
+  }
+]

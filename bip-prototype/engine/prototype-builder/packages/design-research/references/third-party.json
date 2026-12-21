@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "note": "design-research 能力制品自带知识的来源与许可：随包分发的检索表与参考资料逐条在这里担保，根目录就是本制品目录（`third-party.mjs` 按制品清单的 `kind: capability` 发现本清单）。上游快照中许可评审未完成、或已登记为非分发内容的资料**不在本制品内**，也不由本清单冒充：它们留在开发挂载 `assets/runtime/design-intelligence/`，由该挂载自己的清单登记，边界见 `data/data-boundary.json`。",
+  "groups": [
+    {
+      "id": "design-knowledge-tables",
+      "paths": [
+        "data/styles.csv",
+        "data/colors.csv",
+        "data/charts.csv",
+        "data/typography.csv",
+        "data/ux-guidelines.csv",
+        "data/ui-reasoning.csv",
+        "data/app-interface.csv",
+        "data/landing.csv",
+        "data/products.csv",
+        "data/icons.csv",
+        "data/motion.csv",
+        "data/react-performance.csv"
+      ],
+      "origin": "本项目整理的设计知识表（风格／配色／图表／排版／UX／界面推理／Web 基线等 12 个检索域），每条记录的来源与时效见 data/data-provenance.json",
+      "licence": "本项目整理的目录数据；实体出处按 data-provenance.json 逐条登记（含 verifiedAt 与 SLA）",
+      "review": "not-required",
+      "usedFor": "方法卡与基线检索（style／color／chart／ux／web 等域）",
+      "inlinedInto": [
+        "不进入业务交付；只在能力包内被检索"
+      ]
+    },
+    {
+      "id": "google-fonts-catalog",
+      "paths": [
+        "data/google-fonts.csv",
+        "data/google-font-licenses.json"
+      ],
+      "origin": "Google Fonts 公开目录表与逐字体许可快照",
+      "licence": "仅目录与许可元数据；字体文件本身的许可见仓库开发挂载侧第三方清单的 canvas-fonts 条目",
+      "review": "not-required",
+      "usedFor": "字体推荐（google-fonts 域）与许可排除表",
+      "inlinedInto": [
+        "不进入业务交付"
+      ]
+    },
+    {
+      "id": "catalog-summaries",
+      "paths": [
+        "data/catalog-summary.json",
+        "data/data-provenance.json",
+        "data/data-boundary.json"
+      ],
+      "origin": "本制品自生成的目录摘要、出处登记表与分发边界声明",
+      "licence": "本项目内容",
+      "review": "not-required",
+      "usedFor": "出处核验与边界拒绝的可核对依据",
+      "inlinedInto": [
+        "不进入业务交付"
+      ]
+    },
+    {
+      "id": "reference-notes",
+      "paths": [
+        "references/pro-rules.md",
+        "references/quick-reference.md"
+      ],
+      "origin": "本项目整理的通用设计规则速查（无产品专有页型／组件）",
+      "licence": "本项目内容",
+      "review": "not-required",
+      "usedFor": "检索结果的解释材料",
+      "inlinedInto": [
+        "不进入业务交付"
+      ]
+    }
+  ],
+  "distribution": [
+    "data",
+    "references",
+    "scripts"
+  ],
+  "coverage": {
+    "ownedPrefixes": [
+      "README.md",
+      "scripts/",
+      "references/",
+      "yondesign-artefact.json"
+    ],
+    "note": "以下路径是本仓库自己写并持有的文件，不需要第三方许可条目；除此之外的随包文件都必须被上面某个许可组覆盖。"
+  }
+}

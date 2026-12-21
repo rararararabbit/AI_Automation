@@ -1,0 +1,2328 @@
+{
+  "version": 1,
+  "name": "ai-automation",
+  "terminal": "pc",
+  "title": "AI 自动化",
+  "requirement": "requirements.md",
+  "frame": "workbench",
+  "theme": "red",
+  "entry": "AutomationHome",
+  "semanticReview": {
+    "status": "complete",
+    "method": "agent",
+    "reviewer": "agent:kimi-code",
+    "findings": [],
+    "rules": [],
+    "unresolved": []
+  },
+  "businessFlowDiagram": {
+    "choice": "skip",
+    "sourceQuote": "本次不生成业务流程图"
+  },
+  "shellScope": {
+    "sourceQuote": "本次保留 BIP 工作台外壳，使用工作台外壳交付。"
+  },
+  "requirementCoverage": {
+    "unimplemented": [],
+    "approximated": []
+  },
+  "requirementAttestation": {
+    "delivered": "FULL",
+    "reason": "六个页面、两条流程主线、首页指标与入口、明细页签与演示数据均按需求原文逐句登记并出包；语义与页面效果仍需人工与浏览器验收。"
+  },
+  "usageIntent": {
+    "status": "resolved",
+    "scenario": "customer-demo",
+    "frame": "workbench",
+    "deliveryFormat": "single-html",
+    "sourceQuotes": [
+      "用于客户演示",
+      "本次保留 BIP 工作台外壳，使用工作台外壳交付"
+    ],
+    "assessment": {
+      "purpose": {
+        "value": "customer-demo",
+        "sourceQuotes": [
+          "用于客户演示"
+        ]
+      },
+      "frame": {
+        "value": "workbench",
+        "sourceQuotes": [
+          "本次保留 BIP 工作台外壳，使用工作台外壳交付"
+        ]
+      },
+      "deliveryFormat": {
+        "value": null,
+        "sourceQuotes": []
+      }
+    }
+  },
+  "entities": {
+    "automationHome": {
+      "identity": "id",
+      "fields": [],
+      "records": []
+    },
+    "automationFlow": {
+      "identity": "flowCode",
+      "fields": [
+        {
+          "key": "flowCode",
+          "label": "流程编号",
+          "type": "text",
+          "display": "link",
+          "linkTarget": {
+            "entity": "automationFlow",
+            "page": "AutomationFlowDetail",
+            "relation": "same-record",
+            "sourceQuote": "流程编号"
+          },
+          "sourceQuote": "流程编号"
+        },
+        {
+          "key": "flowName",
+          "label": "流程名称",
+          "type": "text",
+          "sourceQuote": "流程名称"
+        },
+        {
+          "key": "businessDomain",
+          "label": "业务域",
+          "type": "select",
+          "options": [
+            "采购管理",
+            "人力资源",
+            "库存管理",
+            "合同管理",
+            "考勤管理"
+          ],
+          "sourceQuote": "业务域包括采购管理、人力资源、库存管理、合同管理和考勤管理。"
+        },
+        {
+          "key": "triggerDesc",
+          "label": "触发方式",
+          "type": "text",
+          "sourceQuote": "触发方式"
+        },
+        {
+          "key": "status",
+          "label": "流程状态",
+          "type": "select",
+          "options": [
+            "已发布",
+            "草稿",
+            "异常",
+            "运行中"
+          ],
+          "display": "status",
+          "statusColors": {
+            "已发布": "success",
+            "草稿": "blue",
+            "异常": "invalid",
+            "运行中": "warning"
+          },
+          "sourceQuote": "流程状态包括已发布、草稿、异常和运行中。"
+        },
+        {
+          "key": "runCount",
+          "label": "运行次数",
+          "type": "number",
+          "sourceQuote": "运行次数"
+        },
+        {
+          "key": "successRate",
+          "label": "成功率",
+          "type": "text",
+          "sourceQuote": "成功率"
+        },
+        {
+          "key": "lastRunAt",
+          "label": "最近运行时间",
+          "type": "text",
+          "sourceQuote": "最近运行时间"
+        },
+        {
+          "key": "owner",
+          "label": "负责人",
+          "type": "text",
+          "sourceQuote": "负责人"
+        },
+        {
+          "key": "description",
+          "label": "流程说明",
+          "type": "textarea",
+          "sourceQuote": "流程说明"
+        },
+        {
+          "key": "runIdentity",
+          "label": "运行身份",
+          "type": "text",
+          "group": "自动化契约",
+          "sourceQuote": "运行身份"
+        },
+        {
+          "key": "dataScope",
+          "label": "数据范围",
+          "type": "text",
+          "group": "自动化契约",
+          "sourceQuote": "数据范围"
+        },
+        {
+          "key": "triggerObject",
+          "label": "触发对象",
+          "type": "text",
+          "group": "自动化契约",
+          "sourceQuote": "触发对象"
+        },
+        {
+          "key": "writeCount",
+          "label": "写操作数量",
+          "type": "number",
+          "group": "自动化契约",
+          "sourceQuote": "写操作数量"
+        },
+        {
+          "key": "idempotentKey",
+          "label": "幂等键",
+          "type": "text",
+          "group": "自动化契约",
+          "sourceQuote": "幂等键"
+        },
+        {
+          "key": "simPassRate",
+          "label": "仿真通过率",
+          "type": "text",
+          "group": "自动化契约",
+          "sourceQuote": "仿真通过率"
+        },
+        {
+          "key": "gateConclusion",
+          "label": "发布门禁结论",
+          "type": "text",
+          "group": "自动化契约",
+          "sourceQuote": "发布门禁结论"
+        }
+      ],
+      "records": [
+        {
+          "id": "flow-1",
+          "flowCode": "AF-2026-001",
+          "flowName": "采购高风险订单复核",
+          "businessDomain": "采购管理",
+          "triggerDesc": "采购订单提交后",
+          "status": "草稿",
+          "runCount": 0,
+          "successRate": "—",
+          "lastRunAt": "—",
+          "owner": "周敏",
+          "description": "采购订单提交后自动识别高风险订单，生成风险摘要并提交采购经理审批。",
+          "runIdentity": "发起人",
+          "dataScope": "采购管理·本人及本部门订单",
+          "triggerObject": "采购订单",
+          "writeCount": 2,
+          "idempotentKey": "订单编号+节点序号",
+          "simPassRate": "4/4",
+          "gateConclusion": "存在 3 项待处理问题，暂不可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "采购订单提交",
+                "nodeType": "触发",
+                "nodeDesc": "监听采购订单提交事件",
+                "nodeBasis": "采购订单提交后触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "金额与风险判定",
+                "nodeType": "判断",
+                "nodeDesc": "校验订单金额与风险等级",
+                "nodeBasis": "高风险订单判定规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "生成风险摘要",
+                "nodeType": "处理",
+                "nodeDesc": "汇总风险项与订单金额",
+                "nodeBasis": "风险摘要生成规则"
+              },
+              {
+                "id": "n-4",
+                "nodeSeq": 4,
+                "nodeName": "采购经理审批",
+                "nodeType": "人工",
+                "nodeDesc": "高风险订单提交采购经理审批",
+                "nodeBasis": "采购经理审批要求"
+              },
+              {
+                "id": "n-5",
+                "nodeSeq": 5,
+                "nodeName": "审批结果通知",
+                "nodeType": "通知",
+                "nodeDesc": "向发起人发送审批结果",
+                "nodeBasis": "审批结果通知要求"
+              },
+              {
+                "id": "n-6",
+                "nodeSeq": 6,
+                "nodeName": "异常通知与日志",
+                "nodeType": "兜底",
+                "nodeDesc": "异常时通知负责人并记录日志",
+                "nodeBasis": "异常处理要求"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "占位",
+                "issueDesc": "风险摘要中的供应商名称取不到值时显示占位符",
+                "issueScope": "生成风险摘要节点",
+                "issueStatus": "待处理"
+              },
+              {
+                "id": "i-2",
+                "issueNo": "ISS-002",
+                "issueType": "边界",
+                "issueDesc": "订单金额等于阈值时是否判定为高风险未明确",
+                "issueScope": "金额与风险判定节点",
+                "issueStatus": "待处理"
+              },
+              {
+                "id": "i-3",
+                "issueNo": "ISS-003",
+                "issueType": "权限",
+                "issueDesc": "采购经理审批人取不到时流程中断",
+                "issueScope": "采购经理审批节点",
+                "issueStatus": "待处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "订单 PO-2026-1201 金额 180000",
+                "simAssert": "通过",
+                "simBoundary": "正常",
+                "simDuration": "1.2 秒"
+              },
+              {
+                "id": "s-2",
+                "simBatch": "SIM-002",
+                "simSample": "订单 PO-2026-1202 金额 12000",
+                "simAssert": "通过",
+                "simBoundary": "条件不满足",
+                "simDuration": "0.8 秒"
+              },
+              {
+                "id": "s-3",
+                "simBatch": "SIM-003",
+                "simSample": "订单 PO-2026-1203 供应商名称为空",
+                "simAssert": "通过",
+                "simBoundary": "空值",
+                "simDuration": "1.5 秒"
+              },
+              {
+                "id": "s-4",
+                "simBatch": "SIM-004",
+                "simSample": "订单 PO-2026-1204 无审批人",
+                "simAssert": "通过",
+                "simBoundary": "无审批人",
+                "simDuration": "1.1 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V0.1",
+                "changeType": "新建",
+                "changeDesc": "建立流程骨架与节点清单",
+                "changeBy": "周敏",
+                "changeAt": "2026-12-10 10:20"
+              },
+              {
+                "id": "v-2",
+                "versionNo": "V0.2",
+                "changeType": "调整",
+                "changeDesc": "增加异常通知与日志节点",
+                "changeBy": "周敏",
+                "changeAt": "2026-12-14 16:05"
+              },
+              {
+                "id": "v-3",
+                "versionNo": "V0.3",
+                "changeType": "调整",
+                "changeDesc": "补充仿真记录与门禁结论",
+                "changeBy": "周敏",
+                "changeAt": "2026-12-18 09:30"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow-2",
+          "flowCode": "AF-2026-002",
+          "flowName": "员工任职自动分角色",
+          "businessDomain": "人力资源",
+          "triggerDesc": "任职变更单审核通过后",
+          "status": "已发布",
+          "runCount": 128,
+          "successRate": "99.2%",
+          "lastRunAt": "2026-12-20 09:12",
+          "owner": "林岚",
+          "description": "任职变更单审核通过后，按岗位计算应得角色并调整角色，写入档案并通知发起人。",
+          "runIdentity": "发起人",
+          "dataScope": "权限中心·本人角色",
+          "triggerObject": "任职变更单",
+          "writeCount": 2,
+          "idempotentKey": "工号+角色",
+          "simPassRate": "2/2",
+          "gateConclusion": "门禁通过，可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "任职单据生效",
+                "nodeType": "触发",
+                "nodeDesc": "监听任职变更单审核通过事件",
+                "nodeBasis": "任职变更单审核通过后触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "读取员工信息",
+                "nodeType": "查询",
+                "nodeDesc": "按工号读取员工姓名、岗位与部门",
+                "nodeBasis": "员工信息读取规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "判断事件类型",
+                "nodeType": "判断",
+                "nodeDesc": "区分入职、岗位调整与离职事件",
+                "nodeBasis": "事件类型判断规则"
+              },
+              {
+                "id": "n-4",
+                "nodeSeq": 4,
+                "nodeName": "计算应得角色",
+                "nodeType": "计算",
+                "nodeDesc": "按岗位映射计算应得角色集合",
+                "nodeBasis": "岗位角色映射规则"
+              },
+              {
+                "id": "n-5",
+                "nodeSeq": 5,
+                "nodeName": "分配角色",
+                "nodeType": "处理",
+                "nodeDesc": "分配应得角色中尚未拥有的角色",
+                "nodeBasis": "角色分配规则"
+              },
+              {
+                "id": "n-6",
+                "nodeSeq": 6,
+                "nodeName": "计算角色差集",
+                "nodeType": "计算",
+                "nodeDesc": "计算现有角色与应得角色的差集",
+                "nodeBasis": "角色差集规则"
+              },
+              {
+                "id": "n-7",
+                "nodeSeq": 7,
+                "nodeName": "调整角色",
+                "nodeType": "处理",
+                "nodeDesc": "收回差集角色并保留应得角色",
+                "nodeBasis": "角色调整规则"
+              },
+              {
+                "id": "n-8",
+                "nodeSeq": 8,
+                "nodeName": "汇合分支",
+                "nodeType": "控制",
+                "nodeDesc": "汇合分配与调整两条分支结果",
+                "nodeBasis": "分支汇合规则"
+              },
+              {
+                "id": "n-9",
+                "nodeSeq": 9,
+                "nodeName": "写入档案并通知",
+                "nodeType": "处理",
+                "nodeDesc": "写入任职档案并通知发起人",
+                "nodeBasis": "档案写入与通知规则"
+              },
+              {
+                "id": "n-10",
+                "nodeSeq": 10,
+                "nodeName": "结束",
+                "nodeType": "结束",
+                "nodeDesc": "释放流程上下文",
+                "nodeBasis": "流程结束规则"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "权限",
+                "issueDesc": "收回差集角色时未校验是否为管理员角色",
+                "issueScope": "调整角色节点",
+                "issueStatus": "待处理"
+              },
+              {
+                "id": "i-2",
+                "issueNo": "ISS-002",
+                "issueType": "边界",
+                "issueDesc": "员工同时命中多个岗位时角色合并规则未明确",
+                "issueScope": "计算应得角色节点",
+                "issueStatus": "已处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "任职变更单 HR-20261220-0117",
+                "simAssert": "通过",
+                "simBoundary": "正常",
+                "simDuration": "0.9 秒"
+              },
+              {
+                "id": "s-2",
+                "simBatch": "SIM-002",
+                "simSample": "任职变更单 HR-20261219-0089",
+                "simAssert": "未通过",
+                "simBoundary": "接口超时",
+                "simDuration": "6.2 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V1.0",
+                "changeType": "新建",
+                "changeDesc": "建立任职自动分角色流程",
+                "changeBy": "林岚",
+                "changeAt": "2026-11-02 09:30"
+              },
+              {
+                "id": "v-2",
+                "versionNo": "V1.1",
+                "changeType": "调整",
+                "changeDesc": "增加角色差集收回",
+                "changeBy": "林岚",
+                "changeAt": "2026-11-20 16:40"
+              },
+              {
+                "id": "v-3",
+                "versionNo": "V1.2",
+                "changeType": "调整",
+                "changeDesc": "补充读取失败重试与日志",
+                "changeBy": "林岚",
+                "changeAt": "2026-12-05 11:15"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow-3",
+          "flowCode": "AF-2026-003",
+          "flowName": "员工离职权限回收",
+          "businessDomain": "人力资源",
+          "triggerDesc": "离职单生效后",
+          "status": "已发布",
+          "runCount": 64,
+          "successRate": "100%",
+          "lastRunAt": "2026-12-20 08:40",
+          "owner": "林岚",
+          "description": "离职单生效后收回该员工全部角色，并通知人事与部门负责人。",
+          "runIdentity": "发起人",
+          "dataScope": "权限中心·本人角色",
+          "triggerObject": "离职单",
+          "writeCount": 2,
+          "idempotentKey": "工号+角色",
+          "simPassRate": "2/2",
+          "gateConclusion": "门禁通过，可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "离职单生效",
+                "nodeType": "触发",
+                "nodeDesc": "监听离职单生效事件",
+                "nodeBasis": "离职单生效后触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "收回全部角色",
+                "nodeType": "处理",
+                "nodeDesc": "收回该员工当前全部角色",
+                "nodeBasis": "角色回收规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "通知人事与负责人",
+                "nodeType": "通知",
+                "nodeDesc": "向人事与部门负责人发送通知",
+                "nodeBasis": "离职通知要求"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "权限",
+                "issueDesc": "收回角色时未校验是否为系统管理员角色",
+                "issueScope": "收回全部角色节点",
+                "issueStatus": "待处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "离职单 HR-20261120-0032",
+                "simAssert": "通过",
+                "simBoundary": "正常",
+                "simDuration": "0.8 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V1.0",
+                "changeType": "新建",
+                "changeDesc": "建立离职权限回收流程",
+                "changeBy": "林岚",
+                "changeAt": "2026-10-12 09:20"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow-4",
+          "flowCode": "AF-2026-004",
+          "flowName": "合同到期提醒",
+          "businessDomain": "合同管理",
+          "triggerDesc": "每天 09:00",
+          "status": "草稿",
+          "runCount": 0,
+          "successRate": "—",
+          "lastRunAt": "—",
+          "owner": "陈默",
+          "description": "每天 09:00 扫描合同到期日，提前 30 天提醒合同负责人。",
+          "runIdentity": "系统",
+          "dataScope": "合同管理·全部合同",
+          "triggerObject": "合同",
+          "writeCount": 0,
+          "idempotentKey": "合同编号+提醒日期",
+          "simPassRate": "0/0",
+          "gateConclusion": "未仿真，暂不可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "定时扫描合同",
+                "nodeType": "触发",
+                "nodeDesc": "每天 09:00 扫描合同到期日",
+                "nodeBasis": "每天 09:00 触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "判断到期天数",
+                "nodeType": "判断",
+                "nodeDesc": "判断合同是否进入提醒窗口",
+                "nodeBasis": "到期提醒窗口规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "发送到期提醒",
+                "nodeType": "通知",
+                "nodeDesc": "向合同负责人发送到期提醒",
+                "nodeBasis": "到期提醒通知要求"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "边界",
+                "issueDesc": "合同到期日为空时提醒日期无法计算",
+                "issueScope": "判断到期天数节点",
+                "issueStatus": "待处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "合同 HT-2024-0912 到期日 2027-01-19",
+                "simAssert": "通过",
+                "simBoundary": "正常",
+                "simDuration": "0.6 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V0.1",
+                "changeType": "新建",
+                "changeDesc": "建立合同到期提醒流程",
+                "changeBy": "陈默",
+                "changeAt": "2026-12-11 14:10"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow-5",
+          "flowCode": "AF-2026-005",
+          "flowName": "库存低于安全库存自动补货",
+          "businessDomain": "库存管理",
+          "triggerDesc": "库存变动",
+          "status": "异常",
+          "runCount": 212,
+          "successRate": "94.3%",
+          "lastRunAt": "2026-12-20 07:05",
+          "owner": "陈默",
+          "description": "库存变动后判断是否低于安全库存，低于时生成补货申请。",
+          "runIdentity": "系统",
+          "dataScope": "库存管理·本仓库物料",
+          "triggerObject": "库存变动",
+          "writeCount": 2,
+          "idempotentKey": "物料编码+仓库编码",
+          "simPassRate": "1/3",
+          "gateConclusion": "存在越权写入问题，暂不可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "库存变动触发",
+                "nodeType": "触发",
+                "nodeDesc": "监听库存变动事件",
+                "nodeBasis": "库存变动触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "判断是否低于安全库存",
+                "nodeType": "判断",
+                "nodeDesc": "比较当前库存与安全库存",
+                "nodeBasis": "安全库存判断规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "生成补货申请",
+                "nodeType": "处理",
+                "nodeDesc": "按差额生成补货申请",
+                "nodeBasis": "补货申请生成规则"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "权限",
+                "issueDesc": "生成补货申请时当前身份无写入权限",
+                "issueScope": "生成补货申请节点",
+                "issueStatus": "待处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "物料 M-2041 当前库存 12 安全库存 50",
+                "simAssert": "未通过",
+                "simBoundary": "越权写入",
+                "simDuration": "3.1 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V1.3",
+                "changeType": "调整",
+                "changeDesc": "补充安全库存判断与补货申请",
+                "changeBy": "陈默",
+                "changeAt": "2026-12-16 11:45"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow-6",
+          "flowCode": "AF-2026-006",
+          "flowName": "试用期到期转正提醒",
+          "businessDomain": "人力资源",
+          "triggerDesc": "每天 08:00",
+          "status": "已发布",
+          "runCount": 96,
+          "successRate": "100%",
+          "lastRunAt": "2026-12-20 08:00",
+          "owner": "林岚",
+          "description": "每天 08:00 扫描试用期到期员工，提醒直接主管办理转正。",
+          "runIdentity": "系统",
+          "dataScope": "人力资源·全部员工",
+          "triggerObject": "员工",
+          "writeCount": 0,
+          "idempotentKey": "工号+提醒日期",
+          "simPassRate": "2/2",
+          "gateConclusion": "门禁通过，可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "定时扫描员工",
+                "nodeType": "触发",
+                "nodeDesc": "每天 08:00 扫描试用期到期员工",
+                "nodeBasis": "每天 08:00 触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "判断试用期是否到期",
+                "nodeType": "判断",
+                "nodeDesc": "判断试用期到期日是否已到",
+                "nodeBasis": "试用期到期判断规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "发送转正提醒",
+                "nodeType": "通知",
+                "nodeDesc": "向直接主管发送转正提醒",
+                "nodeBasis": "转正提醒通知要求"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "占位",
+                "issueDesc": "员工直接主管为空时提醒对象显示占位符",
+                "issueScope": "发送转正提醒节点",
+                "issueStatus": "已处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "员工 E10305 试用期到期 2026-12-21",
+                "simAssert": "通过",
+                "simBoundary": "正常",
+                "simDuration": "0.7 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V1.0",
+                "changeType": "新建",
+                "changeDesc": "建立试用期转正提醒流程",
+                "changeBy": "林岚",
+                "changeAt": "2026-11-08 10:05"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow-7",
+          "flowCode": "AF-2026-007",
+          "flowName": "月度考勤异常汇总",
+          "businessDomain": "考勤管理",
+          "triggerDesc": "每月 1 日 10:00",
+          "status": "运行中",
+          "runCount": 12,
+          "successRate": "100%",
+          "lastRunAt": "正在运行",
+          "owner": "周敏",
+          "description": "每月 1 日 10:00 汇总上月考勤异常记录并推送部门负责人。",
+          "runIdentity": "系统",
+          "dataScope": "考勤管理·本部门",
+          "triggerObject": "考勤记录",
+          "writeCount": 1,
+          "idempotentKey": "部门编码+月份",
+          "simPassRate": "1/1",
+          "gateConclusion": "门禁通过，可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "定时汇总启动",
+                "nodeType": "触发",
+                "nodeDesc": "每月 1 日 10:00 启动汇总",
+                "nodeBasis": "每月 1 日 10:00 触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "汇总考勤异常",
+                "nodeType": "处理",
+                "nodeDesc": "汇总上月考勤异常记录",
+                "nodeBasis": "考勤异常汇总规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "推送部门负责人",
+                "nodeType": "通知",
+                "nodeDesc": "向部门负责人推送汇总结果",
+                "nodeBasis": "汇总推送要求"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "边界",
+                "issueDesc": "跨月补录的考勤记录未纳入汇总",
+                "issueScope": "汇总考勤异常节点",
+                "issueStatus": "待处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "部门 D-07 2026-11 考勤记录",
+                "simAssert": "通过",
+                "simBoundary": "正常",
+                "simDuration": "1.4 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V1.1",
+                "changeType": "调整",
+                "changeDesc": "增加跨月补录记录处理",
+                "changeBy": "周敏",
+                "changeAt": "2026-12-02 15:30"
+              }
+            ]
+          }
+        },
+        {
+          "id": "flow-8",
+          "flowCode": "AF-2026-008",
+          "flowName": "采购申请超时催办",
+          "businessDomain": "采购管理",
+          "triggerDesc": "每小时",
+          "status": "已发布",
+          "runCount": 340,
+          "successRate": "98.8%",
+          "lastRunAt": "2026-12-20 10:00",
+          "owner": "周敏",
+          "description": "每小时扫描超时未处理的采购申请，向审批人发送催办通知。",
+          "runIdentity": "系统",
+          "dataScope": "采购管理·全部申请",
+          "triggerObject": "采购申请",
+          "writeCount": 1,
+          "idempotentKey": "申请编号+催办轮次",
+          "simPassRate": "3/3",
+          "gateConclusion": "门禁通过，可发布",
+          "details": {
+            "nodes": [
+              {
+                "id": "n-1",
+                "nodeSeq": 1,
+                "nodeName": "每小时扫描申请",
+                "nodeType": "触发",
+                "nodeDesc": "每小时扫描超时未处理的采购申请",
+                "nodeBasis": "每小时触发"
+              },
+              {
+                "id": "n-2",
+                "nodeSeq": 2,
+                "nodeName": "判断是否超时",
+                "nodeType": "判断",
+                "nodeDesc": "判断申请是否超过处理时限",
+                "nodeBasis": "超时判断规则"
+              },
+              {
+                "id": "n-3",
+                "nodeSeq": 3,
+                "nodeName": "发送催办通知",
+                "nodeType": "通知",
+                "nodeDesc": "向审批人发送催办通知",
+                "nodeBasis": "催办通知要求"
+              }
+            ],
+            "issues": [
+              {
+                "id": "i-1",
+                "issueNo": "ISS-001",
+                "issueType": "条件",
+                "issueDesc": "催办轮次上限未在需求中明确",
+                "issueScope": "发送催办通知节点",
+                "issueStatus": "待处理"
+              }
+            ],
+            "sims": [
+              {
+                "id": "s-1",
+                "simBatch": "SIM-001",
+                "simSample": "申请 PA-20261218-0042 超时 48 小时",
+                "simAssert": "通过",
+                "simBoundary": "正常",
+                "simDuration": "0.5 秒"
+              }
+            ],
+            "versions": [
+              {
+                "id": "v-1",
+                "versionNo": "V2.0",
+                "changeType": "调整",
+                "changeDesc": "增加催办轮次与通知模板",
+                "changeBy": "周敏",
+                "changeAt": "2026-12-09 17:20"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "automationRun": {
+      "identity": "runNo",
+      "fields": [
+        {
+          "key": "runNo",
+          "label": "运行编号",
+          "type": "text",
+          "display": "link",
+          "linkTarget": {
+            "entity": "automationRun",
+            "page": "RunLogDetail",
+            "relation": "same-record",
+            "sourceQuote": "运行编号"
+          },
+          "sourceQuote": "运行编号"
+        },
+        {
+          "key": "flowName",
+          "label": "所属流程",
+          "type": "text",
+          "sourceQuote": "所属流程"
+        },
+        {
+          "key": "triggerSource",
+          "label": "触发来源",
+          "type": "text",
+          "sourceQuote": "触发来源"
+        },
+        {
+          "key": "status",
+          "label": "运行状态",
+          "type": "select",
+          "options": [
+            "成功",
+            "失败",
+            "运行中"
+          ],
+          "display": "status",
+          "statusColors": {
+            "成功": "success",
+            "失败": "invalid",
+            "运行中": "warning"
+          },
+          "sourceQuote": "运行状态包括成功、失败和运行中。"
+        },
+        {
+          "key": "startedAt",
+          "label": "开始时间",
+          "type": "text",
+          "sourceQuote": "开始时间"
+        },
+        {
+          "key": "durationMs",
+          "label": "耗时",
+          "type": "text",
+          "sourceQuote": "耗时"
+        },
+        {
+          "key": "runIdentity",
+          "label": "运行身份",
+          "type": "text",
+          "sourceQuote": "运行身份"
+        }
+      ],
+      "records": [
+        {
+          "id": "run-1",
+          "runNo": "RUN-8821",
+          "flowName": "员工任职自动分角色",
+          "triggerSource": "任职变更单 HR-20261220-0117",
+          "status": "成功",
+          "startedAt": "2026-12-20 09:12",
+          "durationMs": "861 毫秒",
+          "runIdentity": "发起人",
+          "details": {
+            "nodeLog": [
+              {
+                "id": "l-1",
+                "logSeq": 1,
+                "logNodeName": "任职单据生效",
+                "logNodeType": "触发",
+                "logStatus": "成功",
+                "logDuration": "32 毫秒",
+                "logInput": "任职变更单 HR-20261220-0117",
+                "logOutput": "单据已生效",
+                "logError": "—"
+              },
+              {
+                "id": "l-2",
+                "logSeq": 2,
+                "logNodeName": "读取员工信息",
+                "logNodeType": "查询",
+                "logStatus": "成功",
+                "logDuration": "118 毫秒",
+                "logInput": "工号 E10237",
+                "logOutput": "姓名、岗位、部门",
+                "logError": "—"
+              },
+              {
+                "id": "l-3",
+                "logSeq": 3,
+                "logNodeName": "判断事件类型",
+                "logNodeType": "判断",
+                "logStatus": "成功",
+                "logDuration": "45 毫秒",
+                "logInput": "任职变更单",
+                "logOutput": "事件类型=岗位调整",
+                "logError": "—"
+              },
+              {
+                "id": "l-4",
+                "logSeq": 4,
+                "logNodeName": "计算应得角色",
+                "logNodeType": "计算",
+                "logStatus": "成功",
+                "logDuration": "86 毫秒",
+                "logInput": "岗位=采购主管",
+                "logOutput": "应得角色=采购主管、员工报销",
+                "logError": "—"
+              },
+              {
+                "id": "l-5",
+                "logSeq": 5,
+                "logNodeName": "分配角色",
+                "logNodeType": "处理",
+                "logStatus": "成功",
+                "logDuration": "142 毫秒",
+                "logInput": "应得角色 2 项",
+                "logOutput": "已分配 2 项",
+                "logError": "—"
+              },
+              {
+                "id": "l-6",
+                "logSeq": 6,
+                "logNodeName": "计算角色差集",
+                "logNodeType": "计算",
+                "logStatus": "成功",
+                "logDuration": "77 毫秒",
+                "logInput": "现有角色 3 项",
+                "logOutput": "差集=采购部长",
+                "logError": "—"
+              },
+              {
+                "id": "l-7",
+                "logSeq": 7,
+                "logNodeName": "调整角色",
+                "logNodeType": "处理",
+                "logStatus": "成功",
+                "logDuration": "165 毫秒",
+                "logInput": "差集=采购部长",
+                "logOutput": "已收回采购部长，保留员工报销",
+                "logError": "—"
+              },
+              {
+                "id": "l-8",
+                "logSeq": 8,
+                "logNodeName": "汇合分支",
+                "logNodeType": "控制",
+                "logStatus": "成功",
+                "logDuration": "21 毫秒",
+                "logInput": "分支结果",
+                "logOutput": "汇合完成",
+                "logError": "—"
+              },
+              {
+                "id": "l-9",
+                "logSeq": 9,
+                "logNodeName": "写入档案并通知",
+                "logNodeType": "处理",
+                "logStatus": "成功",
+                "logDuration": "154 毫秒",
+                "logInput": "角色结果",
+                "logOutput": "档案已写入，已通知发起人",
+                "logError": "—"
+              },
+              {
+                "id": "l-10",
+                "logSeq": 10,
+                "logNodeName": "结束",
+                "logNodeType": "结束",
+                "logStatus": "成功",
+                "logDuration": "21 毫秒",
+                "logInput": "流程上下文",
+                "logOutput": "流程结束",
+                "logError": "—"
+              }
+            ]
+          }
+        },
+        {
+          "id": "run-2",
+          "runNo": "RUN-8790",
+          "flowName": "员工任职自动分角色",
+          "triggerSource": "任职变更单 HR-20261220-0114",
+          "status": "成功",
+          "startedAt": "2026-12-20 08:40",
+          "durationMs": "842 毫秒",
+          "runIdentity": "发起人",
+          "details": {
+            "nodeLog": [
+              {
+                "id": "l-1",
+                "logSeq": 1,
+                "logNodeName": "任职单据生效",
+                "logNodeType": "触发",
+                "logStatus": "成功",
+                "logDuration": "30 毫秒",
+                "logInput": "任职变更单 HR-20261220-0114",
+                "logOutput": "单据已生效",
+                "logError": "—"
+              },
+              {
+                "id": "l-2",
+                "logSeq": 2,
+                "logNodeName": "读取员工信息",
+                "logNodeType": "查询",
+                "logStatus": "成功",
+                "logDuration": "115 毫秒",
+                "logInput": "工号 E10237",
+                "logOutput": "姓名、岗位、部门",
+                "logError": "—"
+              },
+              {
+                "id": "l-3",
+                "logSeq": 3,
+                "logNodeName": "判断事件类型",
+                "logNodeType": "判断",
+                "logStatus": "成功",
+                "logDuration": "44 毫秒",
+                "logInput": "任职变更单",
+                "logOutput": "事件类型=岗位调整",
+                "logError": "—"
+              },
+              {
+                "id": "l-4",
+                "logSeq": 4,
+                "logNodeName": "计算应得角色",
+                "logNodeType": "计算",
+                "logStatus": "成功",
+                "logDuration": "84 毫秒",
+                "logInput": "岗位=采购主管",
+                "logOutput": "应得角色=采购主管、员工报销",
+                "logError": "—"
+              },
+              {
+                "id": "l-5",
+                "logSeq": 5,
+                "logNodeName": "分配角色",
+                "logNodeType": "处理",
+                "logStatus": "成功",
+                "logDuration": "139 毫秒",
+                "logInput": "应得角色 2 项",
+                "logOutput": "已分配 2 项",
+                "logError": "—"
+              },
+              {
+                "id": "l-6",
+                "logSeq": 6,
+                "logNodeName": "计算角色差集",
+                "logNodeType": "计算",
+                "logStatus": "成功",
+                "logDuration": "75 毫秒",
+                "logInput": "现有角色 3 项",
+                "logOutput": "差集=采购部长",
+                "logError": "—"
+              },
+              {
+                "id": "l-7",
+                "logSeq": 7,
+                "logNodeName": "调整角色",
+                "logNodeType": "处理",
+                "logStatus": "成功",
+                "logDuration": "162 毫秒",
+                "logInput": "差集=采购部长",
+                "logOutput": "已收回采购部长，保留员工报销",
+                "logError": "—"
+              },
+              {
+                "id": "l-8",
+                "logSeq": 8,
+                "logNodeName": "汇合分支",
+                "logNodeType": "控制",
+                "logStatus": "成功",
+                "logDuration": "20 毫秒",
+                "logInput": "分支结果",
+                "logOutput": "汇合完成",
+                "logError": "—"
+              },
+              {
+                "id": "l-9",
+                "logSeq": 9,
+                "logNodeName": "写入档案并通知",
+                "logNodeType": "处理",
+                "logStatus": "成功",
+                "logDuration": "152 毫秒",
+                "logInput": "角色结果",
+                "logOutput": "档案已写入，已通知发起人",
+                "logError": "—"
+              },
+              {
+                "id": "l-10",
+                "logSeq": 10,
+                "logNodeName": "结束",
+                "logNodeType": "结束",
+                "logStatus": "成功",
+                "logDuration": "21 毫秒",
+                "logInput": "流程上下文",
+                "logOutput": "流程结束",
+                "logError": "—"
+              }
+            ]
+          }
+        },
+        {
+          "id": "run-3",
+          "runNo": "RUN-8654",
+          "flowName": "员工任职自动分角色",
+          "triggerSource": "任职变更单 HR-20261219-0089",
+          "status": "失败",
+          "startedAt": "2026-12-19 07:05",
+          "durationMs": "6214 毫秒",
+          "runIdentity": "发起人",
+          "details": {
+            "nodeLog": [
+              {
+                "id": "l-1",
+                "logSeq": 1,
+                "logNodeName": "任职单据生效",
+                "logNodeType": "触发",
+                "logStatus": "成功",
+                "logDuration": "31 毫秒",
+                "logInput": "任职变更单 HR-20261219-0089",
+                "logOutput": "单据已生效",
+                "logError": "—"
+              },
+              {
+                "id": "l-2",
+                "logSeq": 2,
+                "logNodeName": "读取员工信息",
+                "logNodeType": "查询",
+                "logStatus": "失败",
+                "logDuration": "6183 毫秒",
+                "logInput": "工号 E10237",
+                "logOutput": "—",
+                "logError": "504 Gateway Timeout，重试 3 次后仍失败"
+              },
+              {
+                "id": "l-3",
+                "logSeq": 3,
+                "logNodeName": "判断事件类型",
+                "logNodeType": "查询",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              },
+              {
+                "id": "l-4",
+                "logSeq": 4,
+                "logNodeName": "计算应得角色",
+                "logNodeType": "判断",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              },
+              {
+                "id": "l-5",
+                "logSeq": 5,
+                "logNodeName": "分配角色",
+                "logNodeType": "计算",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              },
+              {
+                "id": "l-6",
+                "logSeq": 6,
+                "logNodeName": "计算角色差集",
+                "logNodeType": "处理",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              },
+              {
+                "id": "l-7",
+                "logSeq": 7,
+                "logNodeName": "调整角色",
+                "logNodeType": "计算",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              },
+              {
+                "id": "l-8",
+                "logSeq": 8,
+                "logNodeName": "汇合分支",
+                "logNodeType": "处理",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              },
+              {
+                "id": "l-9",
+                "logSeq": 9,
+                "logNodeName": "写入档案并通知",
+                "logNodeType": "控制",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              },
+              {
+                "id": "l-10",
+                "logSeq": 10,
+                "logNodeName": "结束",
+                "logNodeType": "处理",
+                "logStatus": "跳过",
+                "logDuration": "0 毫秒",
+                "logInput": "—",
+                "logOutput": "—",
+                "logError": "上游节点失败，未执行"
+              }
+            ]
+          }
+        },
+        {
+          "id": "run-4",
+          "runNo": "RUN-8702",
+          "flowName": "库存低于安全库存自动补货",
+          "triggerSource": "库存变动 20261220-0705",
+          "status": "失败",
+          "startedAt": "2026-12-20 07:05",
+          "durationMs": "3120 毫秒",
+          "runIdentity": "发起人",
+          "details": {
+            "nodeLog": [
+              {
+                "id": "l-1",
+                "logSeq": 1,
+                "logNodeName": "库存变动触发",
+                "logNodeType": "触发",
+                "logStatus": "成功",
+                "logDuration": "28 毫秒",
+                "logInput": "库存变动 20261220-0705",
+                "logOutput": "事件已接收",
+                "logError": "—"
+              },
+              {
+                "id": "l-2",
+                "logSeq": 2,
+                "logNodeName": "判断是否低于安全库存",
+                "logNodeType": "判断",
+                "logStatus": "成功",
+                "logDuration": "34 毫秒",
+                "logInput": "物料 M-2041 当前库存 12 安全库存 50",
+                "logOutput": "低于安全库存",
+                "logError": "—"
+              },
+              {
+                "id": "l-3",
+                "logSeq": 3,
+                "logNodeName": "生成补货申请",
+                "logNodeType": "处理",
+                "logStatus": "失败",
+                "logDuration": "3058 毫秒",
+                "logInput": "补货数量 38",
+                "logOutput": "—",
+                "logError": "403 Forbidden，当前身份无补货申请写入权限"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "key": "AutomationHome",
+      "title": "AI 自动化工作台",
+      "kind": "workbench",
+      "entity": "automationHome",
+      "actions": [
+        "open-page",
+        "recent"
+      ],
+      "sourceQuote": "制作 AI 自动化工作台首页，页面标题为 AI 自动化工作台，首页展示欢迎语、当前用户、待办与预警指标、关注指标、快捷应用、服务入口、区域统计、运行趋势、日程、公告和帮助中心。",
+      "sourceQuotes": [
+        "首页关注指标包括自动化流程总数、已发布流程数、草稿流程数、异常流程数和今日运行成功率。",
+        "首页快捷应用包括自动化流程和运行记录两个入口，分别打开自动化流程列表和运行记录列表。",
+        "首页服务入口包括流程治理服务和运行监控服务，流程治理服务提供采购高风险订单复核、员工任职自动分角色和库存低于安全库存自动补货入口，运行监控服务提供运行记录列表和失败运行日志入口。",
+        "首页的欢迎语、当前用户、待办与预警指标、今日运行成功率、区域统计、运行趋势、日程、公告和帮助中心均为演示数据。"
+      ],
+      "home": {
+        "hello": "你好，林岚",
+        "profile": {
+          "name": "林岚",
+          "org": "流程治理中心",
+          "date": "2026-12-20 周日"
+        },
+        "messageMetrics": [
+          {
+            "label": "待处理问题",
+            "value": "3"
+          },
+          {
+            "label": "待确认契约",
+            "value": "2"
+          },
+          {
+            "label": "未仿真流程",
+            "value": "1"
+          }
+        ],
+        "focusTitle": "流程概况",
+        "focusMetrics": [
+          {
+            "label": "自动化流程总数",
+            "source": {
+              "dataset": "automationFlow",
+              "fn": "count"
+            },
+            "icon": "a1"
+          },
+          {
+            "label": "已发布流程数",
+            "source": {
+              "dataset": "automationFlow",
+              "fn": "count",
+              "where": {
+                "field": "status",
+                "equals": "已发布"
+              }
+            },
+            "icon": "a2"
+          },
+          {
+            "label": "草稿流程数",
+            "source": {
+              "dataset": "automationFlow",
+              "fn": "count",
+              "where": {
+                "field": "status",
+                "equals": "草稿"
+              }
+            },
+            "icon": "a3"
+          },
+          {
+            "label": "异常流程数",
+            "source": {
+              "dataset": "automationFlow",
+              "fn": "count",
+              "where": {
+                "field": "status",
+                "equals": "异常"
+              }
+            },
+            "icon": "a4"
+          },
+          {
+            "label": "今日运行成功率",
+            "value": "98.6%",
+            "icon": "b1"
+          }
+        ],
+        "regionalTitle": "各业务域流程分布",
+        "regionalKpis": [
+          {
+            "label": "业务域数",
+            "source": {
+              "dataset": "automationFlow",
+              "fn": "groupCount",
+              "field": "businessDomain"
+            },
+            "tone": "kpiBlue",
+            "meta": [
+              {
+                "label": "流程总数",
+                "source": {
+                  "dataset": "automationFlow",
+                  "fn": "count"
+                }
+              }
+            ]
+          },
+          {
+            "label": "运行中流程",
+            "source": {
+              "dataset": "automationFlow",
+              "fn": "count",
+              "where": {
+                "field": "status",
+                "equals": "运行中"
+              }
+            },
+            "tone": "kpiGreen",
+            "meta": []
+          }
+        ],
+        "regions": [
+          {
+            "name": "采购管理",
+            "sales": 25,
+            "stock": 13
+          },
+          {
+            "name": "人力资源",
+            "sales": 38,
+            "stock": 38
+          },
+          {
+            "name": "库存管理",
+            "sales": 13,
+            "stock": 0
+          },
+          {
+            "name": "合同管理",
+            "sales": 13,
+            "stock": 0
+          },
+          {
+            "name": "考勤管理",
+            "sales": 13,
+            "stock": 0
+          }
+        ],
+        "regionalLegend": [
+          "流程数占比",
+          "已发布占比"
+        ],
+        "trendTitle": "近 7 日流程触发次数（演示数据）",
+        "trendFilters": [
+          "运行日期",
+          "至",
+          "运行日期"
+        ],
+        "trendKpis": [
+          {
+            "label": "运行记录数",
+            "source": {
+              "dataset": "automationRun",
+              "fn": "count"
+            },
+            "tone": "kpiBlue",
+            "meta": [
+              {
+                "label": "成功",
+                "source": {
+                  "dataset": "automationRun",
+                  "fn": "count",
+                  "where": {
+                    "field": "status",
+                    "equals": "成功"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "失败运行",
+            "source": {
+              "dataset": "automationRun",
+              "fn": "count",
+              "where": {
+                "field": "status",
+                "equals": "失败"
+              }
+            },
+            "tone": "kpiGreen",
+            "meta": []
+          }
+        ],
+        "trendBars": [
+          62,
+          48,
+          70,
+          55,
+          83,
+          40,
+          100
+        ],
+        "trendMonths": [
+          "12-14",
+          "12-15",
+          "12-16",
+          "12-17",
+          "12-18",
+          "12-19",
+          "12-20"
+        ],
+        "serviceGroups": [
+          {
+            "title": "流程治理服务",
+            "tone": "collabService",
+            "items": [
+              {
+                "title": "采购高风险订单复核",
+                "target": "AutomationFlowDetail",
+                "recordId": "flow-1"
+              },
+              {
+                "title": "员工任职自动分角色",
+                "target": "AutomationFlowDetail",
+                "recordId": "flow-2"
+              },
+              {
+                "title": "库存低于安全库存自动补货",
+                "target": "AutomationFlowDetail",
+                "recordId": "flow-5"
+              }
+            ]
+          },
+          {
+            "title": "运行监控服务",
+            "tone": "financeService",
+            "items": [
+              {
+                "title": "运行记录列表",
+                "target": "AutomationRunList"
+              },
+              {
+                "title": "失败运行日志",
+                "target": "RunLogDetail",
+                "recordId": "run-3"
+              }
+            ]
+          }
+        ],
+        "quickApps": [
+          {
+            "title": "自动化流程",
+            "target": "AutomationFlowList",
+            "icon": "a2"
+          },
+          {
+            "title": "运行记录",
+            "target": "AutomationRunList",
+            "icon": "b3"
+          }
+        ],
+        "scheduleTitle": "运行日程",
+        "scheduleDate": "12月20日",
+        "weekDays": [
+          {
+            "week": "一",
+            "date": "14",
+            "lunar": ""
+          },
+          {
+            "week": "二",
+            "date": "15",
+            "lunar": ""
+          },
+          {
+            "week": "三",
+            "date": "16",
+            "lunar": ""
+          },
+          {
+            "week": "四",
+            "date": "17",
+            "lunar": ""
+          },
+          {
+            "week": "五",
+            "date": "18",
+            "lunar": ""
+          },
+          {
+            "week": "六",
+            "date": "19",
+            "lunar": ""
+          },
+          {
+            "week": "日",
+            "date": "20",
+            "lunar": ""
+          }
+        ],
+        "activeDay": "20",
+        "scheduleEmpty": "今日无运行计划",
+        "noticeTitle": "公告",
+        "noticeEmpty": "暂无公告",
+        "helpTitle": "帮助中心",
+        "helpText": "流程治理与运行监控说明见自动化流程列表与运行记录列表。"
+      }
+    },
+    {
+      "key": "AutomationFlowList",
+      "title": "自动化流程列表",
+      "kind": "list",
+      "entity": "automationFlow",
+      "fieldKeys": [
+        "flowCode",
+        "flowName",
+        "businessDomain",
+        "triggerDesc",
+        "status",
+        "runCount",
+        "successRate",
+        "lastRunAt",
+        "owner"
+      ],
+      "actions": [
+        "search",
+        "advanced-search",
+        "browse"
+      ],
+      "sourceQuote": "制作自动化流程列表页，页面标题为自动化流程列表，字段有流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间和负责人，要能查询、高级查询和查看详情。",
+      "sourceQuotes": [
+        "流程状态包括已发布、草稿、异常和运行中。",
+        "业务域包括采购管理、人力资源、库存管理、合同管理和考勤管理。",
+        "初始8条自动化流程记录如下：",
+        "- AF-2026-001，流程名称采购高风险订单复核，业务域采购管理，触发方式采购订单提交后，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人周敏。",
+        "- AF-2026-002，流程名称员工任职自动分角色，业务域人力资源，触发方式任职变更单审核通过后，流程状态已发布，运行次数128，成功率99.2%，最近运行时间2026-12-20 09:12，负责人林岚。",
+        "- AF-2026-003，流程名称员工离职权限回收，业务域人力资源，触发方式离职单生效后，流程状态已发布，运行次数64，成功率100%，最近运行时间2026-12-20 08:40，负责人林岚。",
+        "- AF-2026-004，流程名称合同到期提醒，业务域合同管理，触发方式每天 09:00，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人陈默。",
+        "- AF-2026-005，流程名称库存低于安全库存自动补货，业务域库存管理，触发方式库存变动，流程状态异常，运行次数212，成功率94.3%，最近运行时间2026-12-20 07:05，负责人陈默。",
+        "- AF-2026-006，流程名称试用期到期转正提醒，业务域人力资源，触发方式每天 08:00，流程状态已发布，运行次数96，成功率100%，最近运行时间2026-12-20 08:00，负责人林岚。",
+        "- AF-2026-007，流程名称月度考勤异常汇总，业务域考勤管理，触发方式每月 1 日 10:00，流程状态运行中，运行次数12，成功率100%，最近运行时间正在运行，负责人周敏。",
+        "- AF-2026-008，流程名称采购申请超时催办，业务域采购管理，触发方式每小时，流程状态已发布，运行次数340，成功率98.8%，最近运行时间2026-12-20 10:00，负责人周敏。"
+      ],
+      "routes": {
+        "detail": "AutomationFlowDetail"
+      },
+      "config": {
+        "linkNavigationRequired": true
+      },
+      "query": [
+        {
+          "key": "flowCode",
+          "label": "流程编号",
+          "type": "text",
+          "filterKeys": [
+            "flowCode"
+          ]
+        },
+        {
+          "key": "flowName",
+          "label": "流程名称",
+          "type": "text",
+          "filterKeys": [
+            "flowName"
+          ]
+        },
+        {
+          "key": "status",
+          "label": "流程状态",
+          "options": [
+            "已发布",
+            "草稿",
+            "异常",
+            "运行中"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "AutomationFlowDetail",
+      "title": "自动化流程详情",
+      "kind": "detail",
+      "entity": "automationFlow",
+      "detailEditPolicy": {
+        "mode": "editable",
+        "sourceQuote": "自动化流程详情页支持编辑"
+      },
+      "actions": [
+        "edit",
+        "return"
+      ],
+      "sourceQuote": "制作自动化流程详情页，页面标题为自动化流程详情，展示基本信息（流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间、负责人、流程说明）和自动化契约（运行身份、数据范围、触发对象、写操作数量、幂等键、仿真通过率、发布门禁结论）。",
+      "sourceQuotes": [
+        "自动化流程详情页的页签包括节点清单、问题清单、仿真记录和版本与变更。",
+        "节点清单的列有节点序号、节点名称、节点类型、节点说明和需求依据。",
+        "问题清单的列有问题编号、问题类型、问题描述、影响范围和处理状态。",
+        "仿真记录的列有仿真批次、样例数据、断言结果、覆盖边界和耗时。",
+        "版本与变更的列有版本号、变更类型、变更说明、变更人和变更时间。",
+        "各条记录的自动化契约、流程说明以及节点清单、问题清单、仿真记录、版本与变更和节点日志明细行均为演示数据。"
+      ],
+      "routes": {
+        "list": "AutomationFlowList",
+        "edit": "AutomationFlowEdit"
+      },
+      "config": {
+        "tabs": [
+          {
+            "key": "nodes",
+            "label": "节点清单"
+          },
+          {
+            "key": "issues",
+            "label": "问题清单"
+          },
+          {
+            "key": "sims",
+            "label": "仿真记录"
+          },
+          {
+            "key": "versions",
+            "label": "版本与变更"
+          }
+        ],
+        "tables": {
+          "detail-nodes": {
+            "columns": [
+              {
+                "key": "nodeSeq",
+                "label": "节点序号",
+                "type": "number",
+                "width": 90
+              },
+              {
+                "key": "nodeName",
+                "label": "节点名称",
+                "type": "text",
+                "width": 160
+              },
+              {
+                "key": "nodeType",
+                "label": "节点类型",
+                "type": "text",
+                "width": 100
+              },
+              {
+                "key": "nodeDesc",
+                "label": "节点说明",
+                "type": "text",
+                "width": 260
+              },
+              {
+                "key": "nodeBasis",
+                "label": "需求依据",
+                "type": "text",
+                "width": 220
+              }
+            ]
+          },
+          "detail-issues": {
+            "columns": [
+              {
+                "key": "issueNo",
+                "label": "问题编号",
+                "type": "text",
+                "width": 110
+              },
+              {
+                "key": "issueType",
+                "label": "问题类型",
+                "type": "text",
+                "width": 100
+              },
+              {
+                "key": "issueDesc",
+                "label": "问题描述",
+                "type": "text",
+                "width": 300
+              },
+              {
+                "key": "issueScope",
+                "label": "影响范围",
+                "type": "text",
+                "width": 160
+              },
+              {
+                "key": "issueStatus",
+                "label": "处理状态",
+                "type": "text",
+                "width": 100
+              }
+            ]
+          },
+          "detail-sims": {
+            "columns": [
+              {
+                "key": "simBatch",
+                "label": "仿真批次",
+                "type": "text",
+                "width": 110
+              },
+              {
+                "key": "simSample",
+                "label": "样例数据",
+                "type": "text",
+                "width": 260
+              },
+              {
+                "key": "simAssert",
+                "label": "断言结果",
+                "type": "text",
+                "width": 100
+              },
+              {
+                "key": "simBoundary",
+                "label": "覆盖边界",
+                "type": "text",
+                "width": 140
+              },
+              {
+                "key": "simDuration",
+                "label": "耗时",
+                "type": "text",
+                "width": 90
+              }
+            ]
+          },
+          "detail-versions": {
+            "columns": [
+              {
+                "key": "versionNo",
+                "label": "版本号",
+                "type": "text",
+                "width": 90
+              },
+              {
+                "key": "changeType",
+                "label": "变更类型",
+                "type": "text",
+                "width": 100
+              },
+              {
+                "key": "changeDesc",
+                "label": "变更说明",
+                "type": "text",
+                "width": 280
+              },
+              {
+                "key": "changeBy",
+                "label": "变更人",
+                "type": "text",
+                "width": 90
+              },
+              {
+                "key": "changeAt",
+                "label": "变更时间",
+                "type": "text",
+                "width": 150
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "AutomationFlowEdit",
+      "title": "自动化流程编辑",
+      "kind": "edit",
+      "entity": "automationFlow",
+      "fieldKeys": [
+        "flowCode",
+        "flowName",
+        "businessDomain",
+        "triggerDesc",
+        "status",
+        "runCount",
+        "successRate",
+        "lastRunAt",
+        "owner",
+        "description"
+      ],
+      "actions": [
+        "save",
+        "cancel",
+        "return",
+        "add-row",
+        "delete-row"
+      ],
+      "sourceQuote": "自动化流程详情页支持编辑，自动化流程编辑页支持修改流程基本信息、节点清单和问题清单，编辑支持增行、删行，保存后跳转到详情页。",
+      "routes": {
+        "list": "AutomationFlowList",
+        "detail": "AutomationFlowDetail"
+      },
+      "saveNavigation": {
+        "target": "detail",
+        "sourceQuote": "保存后跳转到详情页"
+      },
+      "config": {
+        "tabs": [
+          {
+            "key": "nodes",
+            "label": "节点清单"
+          },
+          {
+            "key": "issues",
+            "label": "问题清单"
+          }
+        ],
+        "tables": {
+          "detail-nodes": {
+            "columns": [
+              {
+                "key": "nodeSeq",
+                "label": "节点序号",
+                "type": "number",
+                "width": 90,
+                "editable": true
+              },
+              {
+                "key": "nodeName",
+                "label": "节点名称",
+                "type": "text",
+                "width": 160,
+                "editable": true
+              },
+              {
+                "key": "nodeType",
+                "label": "节点类型",
+                "type": "text",
+                "width": 100,
+                "editable": true
+              },
+              {
+                "key": "nodeDesc",
+                "label": "节点说明",
+                "type": "text",
+                "width": 260,
+                "editable": true
+              },
+              {
+                "key": "nodeBasis",
+                "label": "需求依据",
+                "type": "text",
+                "width": 220,
+                "editable": true
+              }
+            ]
+          },
+          "detail-issues": {
+            "columns": [
+              {
+                "key": "issueNo",
+                "label": "问题编号",
+                "type": "text",
+                "width": 110,
+                "editable": true
+              },
+              {
+                "key": "issueType",
+                "label": "问题类型",
+                "type": "text",
+                "width": 100,
+                "editable": true
+              },
+              {
+                "key": "issueDesc",
+                "label": "问题描述",
+                "type": "text",
+                "width": 300,
+                "editable": true
+              },
+              {
+                "key": "issueScope",
+                "label": "影响范围",
+                "type": "text",
+                "width": 160,
+                "editable": true
+              },
+              {
+                "key": "issueStatus",
+                "label": "处理状态",
+                "type": "text",
+                "width": 100,
+                "editable": true
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "AutomationRunList",
+      "title": "运行记录列表",
+      "kind": "list",
+      "entity": "automationRun",
+      "fieldKeys": [
+        "runNo",
+        "flowName",
+        "triggerSource",
+        "status",
+        "startedAt",
+        "durationMs",
+        "runIdentity"
+      ],
+      "actions": [
+        "search",
+        "advanced-search",
+        "browse"
+      ],
+      "sourceQuote": "制作运行记录列表页，页面标题为运行记录列表，字段有运行编号、所属流程、触发来源、运行状态、开始时间、耗时和运行身份，要能查询、高级查询和查看详情。",
+      "sourceQuotes": [
+        "运行状态包括成功、失败和运行中。",
+        "初始4条运行记录如下：",
+        "- RUN-8821，所属流程员工任职自动分角色，触发来源任职变更单 HR-20261220-0117，运行状态成功，开始时间2026-12-20 09:12，耗时861 毫秒，运行身份发起人。",
+        "- RUN-8790，所属流程员工任职自动分角色，触发来源任职变更单 HR-20261220-0114，运行状态成功，开始时间2026-12-20 08:40，耗时842 毫秒，运行身份发起人。",
+        "- RUN-8654，所属流程员工任职自动分角色，触发来源任职变更单 HR-20261219-0089，运行状态失败，开始时间2026-12-19 07:05，耗时6214 毫秒，运行身份发起人。",
+        "- RUN-8702，所属流程库存低于安全库存自动补货，触发来源库存变动 20261220-0705，运行状态失败，开始时间2026-12-20 07:05，耗时3120 毫秒，运行身份发起人。"
+      ],
+      "routes": {
+        "detail": "RunLogDetail"
+      },
+      "config": {
+        "linkNavigationRequired": true
+      },
+      "query": [
+        {
+          "key": "runNo",
+          "label": "运行编号",
+          "type": "text",
+          "filterKeys": [
+            "runNo"
+          ]
+        },
+        {
+          "key": "flowName",
+          "label": "所属流程",
+          "type": "text",
+          "filterKeys": [
+            "flowName"
+          ]
+        },
+        {
+          "key": "status",
+          "label": "运行状态",
+          "options": [
+            "成功",
+            "失败",
+            "运行中"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "RunLogDetail",
+      "title": "运行日志详情",
+      "kind": "detail",
+      "entity": "automationRun",
+      "detailEditPolicy": {
+        "mode": "readonly",
+        "sourceQuote": "运行日志详情为只读"
+      },
+      "actions": [
+        "return"
+      ],
+      "sourceQuote": "运行日志详情页展示基本信息（运行编号、所属流程、触发来源、运行状态、开始时间、耗时、运行身份）和节点日志。",
+      "sourceQuotes": [
+        "节点日志的列有节点序号、节点名称、节点类型、执行状态、耗时、输入摘要、输出摘要和错误信息。",
+        "运行日志详情为只读。"
+      ],
+      "routes": {
+        "list": "AutomationRunList"
+      },
+      "config": {
+        "tabs": [
+          {
+            "key": "nodeLog",
+            "label": "节点日志"
+          }
+        ],
+        "tables": {
+          "detail-nodeLog": {
+            "columns": [
+              {
+                "key": "logSeq",
+                "label": "节点序号",
+                "type": "number",
+                "width": 90
+              },
+              {
+                "key": "logNodeName",
+                "label": "节点名称",
+                "type": "text",
+                "width": 150
+              },
+              {
+                "key": "logNodeType",
+                "label": "节点类型",
+                "type": "text",
+                "width": 90
+              },
+              {
+                "key": "logStatus",
+                "label": "执行状态",
+                "type": "text",
+                "width": 90
+              },
+              {
+                "key": "logDuration",
+                "label": "耗时",
+                "type": "text",
+                "width": 100
+              },
+              {
+                "key": "logInput",
+                "label": "输入摘要",
+                "type": "text",
+                "width": 240
+              },
+              {
+                "key": "logOutput",
+                "label": "输出摘要",
+                "type": "text",
+                "width": 240
+              },
+              {
+                "key": "logError",
+                "label": "错误信息",
+                "type": "text",
+                "width": 260
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,430 @@
+{
+  "WorkbenchPreviewFrame": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/WorkbenchPreviewFrame/schema.json",
+      "sha256": "e3193a01f6cc05751ce36021439dedf719d13c20cfc86dbffda8d4af1278ae32",
+      "baseMode": "standard-workbench-template-tinper",
+      "structure": [
+        "顶栏",
+        "页签",
+        "左侧常用",
+        "BIP-pc-web 分类菜单",
+        "多页签嵌入工作区",
+        "右侧工具区",
+        "编辑入口"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "DetailPageTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/DetailPageTinperTemplate/schema.json",
+      "sha256": "026f954f2dfae1617e124bf34453e8a9e0e5191acd713ec5b2b266cefb690918",
+      "baseMode": "detail-page-browse-template-tinper",
+      "structure": [
+        "吸顶标题条",
+        "TinperPro DataForm 浏览态折叠分组基础信息区",
+        "页签明细工作区",
+        "右侧业务辅助区（审批 / 业务助手 / 智能审核，可展开收起，右栏协作隐藏）",
+        "表格内原生合计行",
+        "左侧单据详情区审计信息区"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "DetailPageFlowTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/DetailPageFlowTinperTemplate/schema.json",
+      "sha256": "70e5b30e1f84e41be2631aa93cb593286447c8eed8c0994ff7584d54c61127b5",
+      "baseMode": "detail-page-browse-flow-template-tinper",
+      "structure": [
+        "吸顶标题条",
+        "关键信息摘要",
+        "锚点 Tabs",
+        "纵向流式分组工作面",
+        "记录型表格分组",
+        "审计信息区"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "DocumentPreviewFrame": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/DocumentPreviewFrame/schema.json",
+      "sha256": "5136d681040e2febf6f7994337783561d239d9225f4fb8ac455fda48025f059e",
+      "baseMode": "standard-workbench-template-tinper",
+      "structure": [
+        "顶栏",
+        "页签",
+        "左侧场景菜单",
+        "单据内容区",
+        "右侧工具区"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "DetailPageTinperTemplateEdit": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/DetailPageTinperTemplateEdit/schema.json",
+      "sha256": "b54742a380f3a1b5edd4c55b3aaae3f17231433b8d3eb09ced80edb5b24ceaad",
+      "baseMode": "detail-page-edit-template-tinper",
+      "structure": [
+        "吸顶标题条",
+        "TinperPro DataForm 编辑态分组主表",
+        "页签编辑子表工作区",
+        "底部动作条"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "TreeListRecipePilot": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "valuable-example",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/TreeListRecipePilot/schema.json",
+      "sha256": "b6101bc6b892edb1387657083f0de53a5a1601044b8977a40f95809870b427ea",
+      "baseMode": "tree-list.v1",
+      "structure": []
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "ApiSupportPublish": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/ApiSupportPublish/schema.json",
+      "sha256": "ae67e28d3a5637c56561d7fa5c03feea51372dc0ee9b65f5b1cb2eb35ef8620d",
+      "baseMode": "left-tree-right-table",
+      "structure": []
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "DetailPageLayoutSwitchTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/DetailPageLayoutSwitchTinperTemplate/schema.json",
+      "sha256": "7dc5cd2ac9c7ae22d677e9573733690091e7b0f26cb37bcbbca36c73bef8329a",
+      "baseMode": "detail-page-layout-switch-template-tinper",
+      "structure": [
+        "内容壳层内标题条",
+        "顶部动作区布局切换",
+        "主子表布局",
+        "流式分组布局",
+        "审计信息区"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "StandardListTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/StandardListTinperTemplate/schema.json",
+      "sha256": "83fb2482e8f14a8a6a808a898fdc9286a797dc11a27ccef03750daa4f9d1fab7",
+      "baseMode": "standard-list-template-tinper",
+      "structure": [
+        "查询区",
+        "已选条件条",
+        "操作区",
+        "DataTable（含小计/合计行）",
+        "分页区"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "StandardWorkbenchTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/StandardWorkbenchTinperTemplate/schema.json",
+      "sha256": "81d95adbb2973aaba5926b0ddf1722eae093bbc5676fc69bfeb3521ebaf87a83",
+      "baseMode": "standard-workbench-template-tinper",
+      "structure": [
+        "YonBIP 顶栏与打开页签",
+        "左侧窄轨快捷导航",
+        "主工作区两列紧凑布局",
+        "Hi 问候标题",
+        "复用消息磁贴的个人事项摘要与三类通知指标",
+        "关注业务空状态",
+        "各大区销售数量与库存数量趋势示例",
+        "服务入口横向按钮组",
+        "右栏快捷应用 6 列真实图标宫格",
+        "右栏日程周视图",
+        "右栏公告空状态",
+        "帮助中心",
+        "右侧辅助工具",
+        "编辑工作台入口"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "EnterpriseRiskPanoramaTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "local:dashboard-config/v1",
+      "sha256": "dbef2d241cc2ebf6885c81ac8a4cff166acacceda71333aba4b170c5077c27b9",
+      "baseMode": "shared-dashboard.v1",
+      "structure": [
+        "标题与离线演示提示",
+        "组织/月份/等级过滤",
+        "指标总览",
+        "内联 SVG 图表",
+        "分页明细与空态",
+        "数据导入导出"
+      ]
+    },
+    "provenance": "locally implemented from PH-20261102-YD-DASH-01 handoff; reference bundle unavailable in uploaded ZIP; not original visual parity evidence"
+  },
+  "FinancialComprehensiveOverviewTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "local:dashboard-config/v1",
+      "sha256": "059497505c69d74538aa40d17355cfc08656dd3eed42c0f4ce1007141be212dd",
+      "baseMode": "shared-dashboard.v1",
+      "structure": [
+        "标题与离线演示提示",
+        "组织/月份/等级过滤",
+        "指标总览",
+        "内联 SVG 图表",
+        "分页明细与空态",
+        "数据导入导出"
+      ]
+    },
+    "provenance": "locally implemented from PH-20261102-YD-DASH-01 handoff; reference bundle unavailable in uploaded ZIP; not original visual parity evidence"
+  },
+  "OverDebtRiskOverviewTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "local:dashboard-config/v1",
+      "sha256": "541ee9af436def59402694d81a2c5b4daed1e87b966751941eed4a927d36bf19",
+      "baseMode": "shared-dashboard.v1",
+      "structure": [
+        "标题与离线演示提示",
+        "组织/月份/等级过滤",
+        "指标总览",
+        "内联 SVG 图表",
+        "分页明细与空态",
+        "数据导入导出"
+      ]
+    },
+    "provenance": "locally implemented from PH-20261102-YD-DASH-01 handoff; reference bundle unavailable in uploaded ZIP; not original visual parity evidence"
+  },
+  "PurchaseRiskAnalysisDashboard": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "local:dashboard-config/v1",
+      "sha256": "93d2a951895a05cfa5a84a11836c8c2b52f062cb5589675630a9d90976e645be",
+      "baseMode": "shared-dashboard.v1",
+      "structure": [
+        "标题与离线演示提示",
+        "组织/月份/等级过滤",
+        "指标总览",
+        "内联 SVG 图表",
+        "分页明细与空态",
+        "数据导入导出"
+      ]
+    },
+    "provenance": "locally implemented from PH-20261102-YD-DASH-01 handoff; reference bundle unavailable in uploaded ZIP; not original visual parity evidence"
+  },
+  "OrganizationRiskListReportTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "local:dashboard-config/v1",
+      "sha256": "4a97eeced643431c40d1a14842e10eab895071fd46d73e90e7b263e943148498",
+      "baseMode": "shared-dashboard.v1",
+      "structure": [
+        "标题与离线演示提示",
+        "组织/月份/等级过滤",
+        "指标总览",
+        "内联 SVG 图表",
+        "分页明细与空态",
+        "数据导入导出"
+      ]
+    },
+    "provenance": "locally implemented from PH-20261102-YD-DASH-01 handoff; reference bundle unavailable in uploaded ZIP; not original visual parity evidence"
+  },
+  "TinperAgenticEChartsShowcase": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "local:dashboard-config/v1",
+      "sha256": "0917bc45521d401009c83839452a1b083bd5959e3da5dcb2f4a94f2e3e6cce32",
+      "baseMode": "shared-dashboard.v1",
+      "structure": [
+        "标题与离线演示提示",
+        "组织/月份/等级过滤",
+        "指标总览",
+        "内联 SVG 图表",
+        "分页明细与空态",
+        "数据导入导出"
+      ]
+    },
+    "provenance": "locally implemented from PH-20261102-YD-DASH-01 handoff; reference bundle unavailable in uploaded ZIP; not original visual parity evidence"
+  },
+  "TableGroupLayoutTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/TableGroupLayoutTinperTemplate/schema.json",
+      "sha256": "712eae0217c0aaa97eb0519a06fba3a400a8ea98e0de782c6b3fb37b9ab2cc29",
+      "baseMode": "table-group-layout-template-tinper",
+      "structure": [
+        "标题动作区",
+        "横向多表",
+        "纵向多表",
+        "父子联动",
+        "并列对比",
+        "选择穿梭"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "DepartmentTreeDetailTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "valuable-example",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/DepartmentTreeDetailTinperTemplate/schema.json",
+      "sha256": "196a0c21b742c1cf9a38f008096bc7288cc690759b321edfb62e935ba3856b49",
+      "baseMode": "left-tree-detail-tinper-template",
+      "structure": []
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "PurchaseOrderLeftListDetailDryRun": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "valuable-example",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/PurchaseOrderLeftListDetailDryRun/schema.json",
+      "sha256": "f8a0f355c1d6251ee7573d88f80974b3b17fd4c5db9e6fb02c65833610e93c52",
+      "baseMode": "record-workspace-left-list-detail.v1",
+      "structure": [
+        "左侧方案切换与简易订单列表",
+        "右侧详情主区",
+        "右侧业务辅助区",
+        "底部选中统计与分页"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "SalesOrderLeftListDetailDryRun": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "valuable-example",
+      "previewAudience": "template-lab"
+    },
+    "declaredSource": {
+      "schema": "preview-app/src/generated/SalesOrderLeftListDetailDryRun/schema.json",
+      "sha256": "fa19ea9b923514a23829206486c3c88956cfc7ba14e0e534583dcbf76f083903",
+      "baseMode": "record-workspace-left-list-detail.v1",
+      "structure": [
+        "左侧方案切换与简易订单列表",
+        "右侧详情主区",
+        "右侧业务辅助区",
+        "底部选中统计与分页"
+      ]
+    },
+    "provenance": "candidate ZIP template contract; not proof of original runtime parity"
+  },
+  "StandardDashboardTinperTemplate": {
+    "meta": {
+      "productLine": "bip",
+      "terminal": "pc-web",
+      "pageRole": "reference-template",
+      "previewAudience": "template-lab"
+    },
+    "provenance": "Native configurable dashboard content, introduced in 1.1.0; visual parity separately verified"
+  }
+}

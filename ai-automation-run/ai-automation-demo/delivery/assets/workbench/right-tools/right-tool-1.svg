@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="24px" height="23px" viewBox="0 0 24 23" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>帮助备份 2</title>
+    <defs>
+        <linearGradient x1="50%" y1="8.44718667%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#66EEBF" offset="0%"></stop>
+            <stop stop-color="#3BE4AC" offset="11.3960033%"></stop>
+            <stop stop-color="#2CDDA2" offset="26.5648266%"></stop>
+            <stop stop-color="#00BA7D" offset="100%"></stop>
+        </linearGradient>
+        <path d="M17.9964434,14.4203052 L17.9964434,2.60885997 C17.9964434,1.18651558 16.7524978,1.33169571 16.7524978,1.33169571 L9.70486644,1.33169571 C9.27000814,1.33169571 9.07557631,1.10024913 9.07557631,1.10024913 C9.07557631,1.10024913 8.97408161,0.92728365 8.79072383,0.621254876 C8.65177775,0.38935035 0.367993549,-0.379888536 0.179395449,0.230356253 C0.130709684,0.387888245 0.0952220862,0.543667518 0.0693589995,0.686291364 C0.00298496087,1.05231576 0,1.33169571 0,1.33169571 L0,14.3466631 C0,16.0383271 1.24394561,15.8426496 1.24394561,15.8426496 L16.8591217,15.8426496 C18.1783313,15.8447536 17.9838994,14.4329295 17.9964434,14.4203052 Z" id="path-2"></path>
+        <filter x="-27.8%" y="-25.2%" width="155.6%" height="163.1%" filterUnits="objectBoundingBox" id="filter-3">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0.199190033   0 0 0 0 0.698882062   0 0 0 0 0.512722286  0 0 0 0.349603506 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <linearGradient x1="42.6774226%" y1="-16.0023459%" x2="42.6774226%" y2="148.953775%" id="linearGradient-4">
+            <stop stop-color="#0EC589" offset="0%"></stop>
+            <stop stop-color="#2FD7A0" offset="30.8641346%"></stop>
+            <stop stop-color="#50E8B5" offset="100%"></stop>
+        </linearGradient>
+        <path d="M6.18136191,6.78957057 C6.18136191,5.35978945 7.30979106,4.54093144 8.91438082,4.54093144 C10.662227,4.54093144 11.5564057,6.01529434 11.5564057,7.89520771 L11.5930896,11.455584 C11.5930896,13.2509358 10.5489027,14.5409314 8.95106474,14.5409314 C7.22112557,14.5409314 6.30903988,13.1186286 6.30903988,11.398922 L6.30903988,10.0539901 C6.30903988,9.01566586 7.00007616,8.56840985 7.63005231,8.56840985 C8.52276316,8.56840985 8.95106474,9.33924336 8.95106474,10.0539901 L8.95106474,12.0564315" id="path-5"></path>
+        <filter x="-31.4%" y="-17.0%" width="162.8%" height="134.0%" filterUnits="objectBoundingBox" id="filter-6">
+            <feGaussianBlur stdDeviation="0.5" in="SourceAlpha" result="shadowBlurInner1"></feGaussianBlur>
+            <feOffset dx="0" dy="-1" in="shadowBlurInner1" result="shadowOffsetInner1"></feOffset>
+            <feComposite in="shadowOffsetInner1" in2="SourceAlpha" operator="arithmetic" k2="-1" k3="1" result="shadowInnerInner1"></feComposite>
+            <feColorMatrix values="0 0 0 0 0   0 0 0 0 0.512442326   0 0 0 0 0.33563474  0 0 0 1 0" type="matrix" in="shadowInnerInner1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="数智区应用栏样式调整" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="场景/列表/常规" transform="translate(-1412.000000, -197.000000)">
+            <g id="编组-48" transform="translate(1408.000000, 73.000000)">
+                <g id="帮助备份-2" transform="translate(7.000000, 125.500000)">
+                    <g id="编组-5">
+                        <g id="编组-4备份" transform="translate(0.000000, 1.025443)">
+                            <g id="路径">
+                                <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                                <use fill="url(#linearGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
+                            </g>
+                            <g id="icon/附件" transform="translate(4.089412, 3.578127)"></g>
+                        </g>
+                        <path d="M9.70486644,2.35713903 C9.27000814,2.35713903 9,2.00174272 9,2.00174272 C9,2.00174272 8.76197657,1.59126128 8.24140101,0.73911709 C7.68528415,-0.136171761 7.02045271,0.00900836138 7.02045271,0.00900836138 L1.54709202,0.00900836138 C0.0250879787,0.00900836138 0,2.35713903 0,2.35713903 L9.70486644,2.35713903 Z" id="路径备份" fill="url(#linearGradient-4)"></path>
+                    </g>
+                    <g id="Stroke-1" stroke-linecap="round" stroke-linejoin="round" transform="translate(8.887226, 9.540931) rotate(45.000000) translate(-8.887226, -9.540931) ">
+                        <use fill="black" fill-opacity="1" filter="url(#filter-6)" xlink:href="#path-5"></use>
+                        <use stroke="#FFFFFF" stroke-width="1.4" xlink:href="#path-5"></use>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

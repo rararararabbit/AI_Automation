@@ -1,0 +1,36 @@
+{
+  "layer": "user",
+  "title": "使用层",
+  "answers": "怎么拿去用",
+  "producesDeliverable": true,
+  "entry": "layers/user/README.md",
+  "writableBy": [],
+  "sources": {
+    "present": [
+      "install.sh",
+      "verify.sh"
+    ],
+    "missing": []
+  },
+  "dirs": {
+    "present": [
+      "examples/purchase-order-minimal",
+      "examples/expense-report-minimal",
+      "examples/real-pages",
+      "examples/template-demos"
+    ],
+    "missing": []
+  },
+  "contract": {
+    "upstream": "master",
+    "downstream": null,
+    "contractFile": "bip-tailwind/SPEC.md"
+  },
+  "counts": {
+    "examples/purchase-order-minimal": 4,
+    "examples/expense-report-minimal": 4,
+    "examples/real-pages": 3,
+    "examples/template-demos": 6
+  },
+  "pathBasis": "路径口径：`bip-tailwind/**` 由 BIP Web Pack 自带（packs/bip-web/runtime/bip-tailwind），其余条目仍在 runtime 挂载（assets/runtime）；layers/sync-check.mjs 按这个口径解析。"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "standard-list.mjs",
+  "source": "workspace-template/preview-app/src/generated/StandardListTinperTemplate/templateInstanceAdapter.js",
+  "sha256": "751353fc4d3d857ec0311aee2c1999a981f963ba8c2f179df5f3c9fcba3de02d",
+  "purpose": "Unchanged build-time instance protocol. It is not a React runtime or a visual baseline."
+}

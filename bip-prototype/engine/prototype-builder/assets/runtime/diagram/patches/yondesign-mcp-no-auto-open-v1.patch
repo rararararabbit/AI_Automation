@@ -1,0 +1,12 @@
+diff --git a/packages/mcp-server/src/index.ts b/packages/mcp-server/src/index.ts
+--- a/packages/mcp-server/src/index.ts
++++ b/packages/mcp-server/src/index.ts
+@@ -279,4 +279,6 @@
+             const browserUrl = `http://localhost:${port}?mcp=${sessionId}`
+-            await open(browserUrl)
+-
++            if (process.env.YONDESIGN_DIAGRAM_AUTO_OPEN !== '0') {
++                await open(browserUrl)
++            }
++
+             log.info(`Started session ${sessionId}, browser at ${browserUrl}`)

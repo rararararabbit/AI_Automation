@@ -1,0 +1,815 @@
+{
+  "schemaVersion": "prototype-builder.static-demo-recipe/v1",
+  "output": {
+    "path": "assets/runtime/examples/template-demos/document-dashboard-current/document.html",
+    "sha256": "57526faa8071955d18b814d0fe7c5a940ab40433b808e5cd18ad605d17533454",
+    "bytes": 4580397
+  },
+  "prefix": "<!doctype html>\n<html lang=\"zh-CN\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline' blob:; img-src data: blob:; font-src data: blob:; frame-src 'self' about: blob:; connect-src 'none'; object-src 'none'\"><title>首页</title><style>html,body{width:100%;height:100%;margin:0;overflow:hidden}#prototype-root{display:block;width:100%;height:100%;border:0}#prototype-root[hidden]{display:none}#prototype-status{font:14px/1.6 system-ui,sans-serif;margin:24px;color:#a02}</style></head><body><iframe id=\"prototype-root\" title=\"业务原型\" hidden></iframe><p id=\"prototype-status\" role=\"alert\">正在打开原型。如果页面未显示，请使用本次交付的独立预览地址，或下载 HTML 文件后在浏览器中打开。</p><script>(function staticHtmlRuntime(bundle) {\n  'use strict';\n  const owner = window;\n  let startupPhase = 'address';\n  try {\n  // A host may place the complete export in about:srcdoc. Its security origin\n  // and inherited base can be valid even though location.href cannot resolve\n  // relative URLs. These addresses only index sealed bundle members; no fetch\n  // or permission override is introduced.\n  const ownerAddress = new URL(owner.location.href);\n  let documentAddress, virtualBase;\n  for (const candidate of [owner.location.href, owner.document.baseURI, typeof owner.origin === 'string' && owner.origin !== 'null' ? owner.origin + '/' : null]) {\n    if (!candidate) continue;\n    try {\n      const address = new URL(candidate), base = new URL('./', address);\n      if (/^(?:about|data|blob|javascript):$/i.test(base.protocol)) continue;\n      documentAddress = address; virtualBase = base; break;\n    } catch {}\n  }\n  if (!virtualBase) throw Error('当前内嵌预览未提供可解析的页面地址');\n  const addressable = !/^(?:about|data|blob|javascript):$/i.test(ownerAddress.protocol);\n  const physicalOrigin = typeof owner.origin === 'string' ? owner.origin : documentAddress.origin;\n  const scopeAddress = addressable ? ownerAddress : documentAddress;\n  const documentScope = encodeURIComponent(scopeAddress.origin + scopeAddress.pathname);\n  const prefix = 'prototype-static:' + bundle.sourceManifestSha256 + ':' + documentScope + ':';\n  const dec = new TextDecoder();\n  const texts = new Map(), urls = new Map(), windows = new Map();\n  const bytes = id => Uint8Array.from(atob(bundle.contents[id]), c => c.charCodeAt(0));\n  const fileText = file => {\n    const item = bundle.files[file];\n    if (!item) throw Error('原型资源不存在：' + file);\n    if (!texts.has(item.id)) texts.set(item.id, dec.decode(bytes(item.id)));\n    return texts.get(item.id);\n  };\n  const escape = value => String(value).replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n  const scriptJSON = value => JSON.stringify(value).replace(/[<>&\\u2028\\u2029]/g, c => '\\\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));\n  const decodeAttr = value => value.replace(/&amp;/g, '&').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\");\n  function resolve(value, base) {\n    if (typeof value !== 'string' || !value || /^(?:data:|blob:|#|mailto:|tel:)/i.test(value)) return null;\n    const url = new URL(decodeAttr(value), base);\n    if (url.origin !== virtualBase.origin || !url.pathname.startsWith(virtualBase.pathname)) return null;\n    let file;\n    try { file = decodeURIComponent(url.pathname.slice(virtualBase.pathname.length)); } catch { return null; }\n    return bundle.files[file] ? { file, url } : null;\n  }\n  function asset(value, base) {\n    const target = resolve(value, base);\n    if (!target) return value;\n    if (/\\.html?$/i.test(target.file)) return target.url.href;\n    return resourceURL(target.file) + target.url.hash;\n  }\n  function rewriteCSS(text, base) {\n    return text.replace(/url\\(\\s*(['\"]?)([^)'\"\\s]+)\\1\\s*\\)/gi, (all, quote, value) => {\n      if (/^(?:data:|blob:|#)/i.test(value)) return all;\n      const mapped = asset(value, base);\n      if (mapped === value) throw Error('原型样式资源不存在：' + value);\n      return 'url(\"' + mapped.replace(/\"/g, '%22') + '\")';\n    });\n  }\n  function resourceURL(file) {\n    const item = bundle.files[file];\n    if (!item) throw Error('原型资源不存在：' + file);\n    if (urls.has(file)) return urls.get(file);\n    let data = bytes(item.id);\n    if (/\\.css$/i.test(file)) data = rewriteCSS(fileText(file), new URL(file, virtualBase));\n    if (/\\.js$/i.test(file)) {\n      // Native scripts use a lexical location and storage; keep their original\n      // closures and DOM while giving srcdoc pages a real virtual page address.\n      data = '(function(location,localStorage,sessionStorage){\\n' + fileText(file) +\n        '\\n}).call(window,window.__prototypeStaticContext.location,window.__prototypeStaticContext.localStorage,window.__prototypeStaticContext.sessionStorage);\\n';\n    }\n    const url = URL.createObjectURL(new Blob([data], {type:item.mime}));\n    urls.set(file, url);\n    return url;\n  }\n  function rewriteMarkup(html, base) {\n    // Retain native virtual hrefs on frames so source-workbench's routing and\n    // unsaved-edit handshake continue comparing the same page/query addresses.\n    html = html.replace(/<iframe\\b[^>]*>/gi, tag => tag.replace(/\\bsrc\\s*=\\s*([\"'])(.*?)\\1/i, (all, quote, value) => {\n      const target = resolve(value, base);\n      if (!target || !/\\.html?$/i.test(target.file)) throw Error('不支持的原型内嵌页面：' + value);\n      return 'data-prototype-static-src=\"' + escape(target.url.href) + '\"';\n    }));\n    html = html.replace(/<(?:script|link|img|source|video|audio|input|image|use)\\b[^>]*>/gi, tag => tag.replace(/\\b(src|href|xlink:href|poster)\\s*=\\s*([\"'])(.*?)\\2/gi,\n      (all, name, quote, value) => name + '=' + quote + escape(asset(value, base)) + quote));\n    // Icon swap values are data attributes, so they must follow the same map.\n    html = html.replace(/\\b(data-(?:collapse|expand)-icon)\\s*=\\s*([\"'])(.*?)\\2/gi,\n      (all, name, quote, value) => name + '=' + quote + escape(asset(value, base)) + quote);\n    html = html.replace(/\\bstyle\\s*=\\s*([\"'])(.*?)\\1/gi, (all, quote, value) => 'style=' + quote + escape(rewriteCSS(decodeAttr(value), base)) + quote);\n    html = html.replace(/<style\\b([^>]*)>([\\s\\S]*?)<\\/style\\s*>/gi, (all, attrs, value) => '<style' + attrs + '>' + rewriteCSS(value, base) + '</style>');\n    return html;\n  }\n  function render(file, href) {\n    const base = new URL(href || file, virtualBase);\n    let html = fileText(file);\n    html = html.replace(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script\\s*>/gi, (all, attrs, body) => {\n      if (/\\bsrc\\s*=/.test(attrs) || /\\btype\\s*=\\s*[\"']application\\/json[\"']/i.test(attrs)) return all;\n      if (!body.trim()) return all;\n      return '<script' + attrs + '>(function(location,localStorage,sessionStorage){\\n' + body +\n        '\\n}).call(window,window.__prototypeStaticContext.location,window.__prototypeStaticContext.localStorage,window.__prototypeStaticContext.sessionStorage);<\\/script>';\n    });\n    html = rewriteMarkup(html, base);\n    const boot = '<script>window.parent.__prototypeStaticRuntime.attach(window,' + scriptJSON(base.href) + ');<\\/script>';\n    return html.replace(/<head\\b[^>]*>/i, match => match + boot);\n  }\n  function notifyStorage(kind, key, oldValue, newValue, source, url) {\n    for (const [win, context] of windows) {\n      try {\n        if (win.closed || !win.frameElement?.isConnected) { windows.delete(win); continue; }\n        if (win === source) continue;\n        win.dispatchEvent(new win.StorageEvent('storage', {key, oldValue, newValue, url: url || context.location.href}));\n      } catch { windows.delete(win); }\n    }\n  }\n  function storageFor(win, kind, location) {\n    const native = () => owner[kind];\n    const names = () => {\n      const store = native(), result = [];\n      for (let i = 0; i < store.length; i++) { const key = store.key(i); if (key?.startsWith(prefix)) result.push(key.slice(prefix.length)); }\n      return result;\n    };\n    return {\n      get length() { return names().length; },\n      key(index) { return names()[Number(index)] ?? null; },\n      getItem(key) { return native().getItem(prefix + String(key)); },\n      setItem(key, value) {\n        key = String(key); value = String(value);\n        const store = native(), oldValue = store.getItem(prefix + key);\n        store.setItem(prefix + key, value);\n        if (store.getItem(prefix + key) !== value) throw Error('无法保存本地原型数据');\n        if (oldValue !== value) queueMicrotask(() => notifyStorage(kind, key, oldValue, value, win, location.href));\n      },\n      removeItem(key) {\n        key = String(key); const store = native(), oldValue = store.getItem(prefix + key);\n        store.removeItem(prefix + key);\n        if (oldValue !== null) queueMicrotask(() => notifyStorage(kind, key, oldValue, null, win, location.href));\n      },\n      clear() { for (const key of names()) this.removeItem(key); },\n    };\n  }\n  function pageLocation(win, initial) {\n    let url = new URL(initial);\n    function navigate(value, replace = false) {\n      const target = resolve(String(value), url);\n      if (!target || !/\\.html?$/i.test(target.file)) throw Error('目标页面未包含在本原型中');\n      const frame = win.frameElement;\n      if (!frame) throw Error('原型页面容器不可用');\n      if (frame === document.getElementById('prototype-root')) mount(target.url.href, {replace});\n      else setFrame(frame, target.url.href, win.parent);\n    }\n    const value = {\n      get href() { return url.href; }, set href(next) { navigate(next); },\n      get origin() { return physicalOrigin; }, get protocol() { return documentAddress.protocol; },\n      get host() { return url.host; }, get hostname() { return url.hostname; }, get port() { return url.port; },\n      get pathname() { return url.pathname; }, get search() { return url.search; }, get hash() { return url.hash; },\n      assign(next) { navigate(next); }, replace(next) { navigate(next, true); }, reload() { navigate(url.href, true); },\n      toString() { return url.href; },\n    };\n    return value;\n  }\n  function setFrame(frame, value, host) {\n    const base = host?.__prototypeStaticContext?.location.href || virtualBase;\n    const target = resolve(String(value), base);\n    if (!target || !/\\.html?$/i.test(target.file)) throw Error('目标页面未包含在本原型中：' + value);\n    const markup = render(target.file, target.url.href);\n    const context = host?.__prototypeStaticContext;\n    // srcdoc takes precedence over src. Set it first, so the virtual src remains\n    // inspectable without ever requesting the original neighbouring file.\n    frame.srcdoc = markup;\n    if (context?.nativeFrameSrc) context.nativeFrameSrc.set.call(frame, target.url.href);\n    else frame.setAttribute('src', target.url.href);\n    frame.removeAttribute('data-prototype-static-src');\n  }\n  function installDOMBridge(win) {\n    // A node first observed by a parent callback can retain that realm's DOM\n    // prototype even inside a srcdoc document. Bridge both realms, and resolve\n    // every write against the receiver's document rather than the hook's realm.\n    const contextFor = node => node.ownerDocument?.defaultView?.__prototypeStaticContext;\n    const htmlElement = (node, name) => node.namespaceURI === 'http://www.w3.org/1999/xhtml' && node.localName === name;\n    const frameDescriptor = Object.getOwnPropertyDescriptor(win.HTMLIFrameElement.prototype, 'src');\n    Object.defineProperty(win.HTMLIFrameElement.prototype, 'src', {\n      configurable:true, enumerable:frameDescriptor.enumerable,\n      get() { return this.getAttribute('data-prototype-static-src') || frameDescriptor.get.call(this); },\n      set(value) {\n        if (contextFor(this)) setFrame(this, value, this.ownerDocument.defaultView);\n        else frameDescriptor.set.call(this, value);\n      },\n    });\n    const attribute = win.Element.prototype.setAttribute;\n    win.Element.prototype.setAttribute = function(name, value) {\n      const context = contextFor(this);\n      if (context) {\n        if (htmlElement(this, 'iframe') && String(name).toLowerCase() === 'src') { setFrame(this, value, this.ownerDocument.defaultView); return; }\n        if (/^(?:src|href|poster|xlink:href)$/i.test(name) && !htmlElement(this, 'a')) value = asset(String(value), context.location.href);\n      }\n      return attribute.call(this, name, value);\n    };\n    for (const [type, property] of [[win.HTMLImageElement,'src'],[win.HTMLScriptElement,'src'],[win.HTMLLinkElement,'href'],[win.HTMLSourceElement,'src'],[win.HTMLMediaElement,'src'],[win.HTMLVideoElement,'poster']]) {\n      const descriptor = Object.getOwnPropertyDescriptor(type.prototype, property);\n      if (!descriptor?.set) continue;\n      Object.defineProperty(type.prototype, property, {...descriptor, set(value) {\n        const context = contextFor(this);\n        descriptor.set.call(this, context ? asset(String(value), context.location.href) : value);\n      }});\n    }\n    const inner = Object.getOwnPropertyDescriptor(win.Element.prototype, 'innerHTML');\n    Object.defineProperty(win.Element.prototype, 'innerHTML', {...inner, set(value) {\n      const context = contextFor(this);\n      inner.set.call(this, context ? rewriteMarkup(String(value), context.location.href) : value);\n    }});\n    const adjacent = win.Element.prototype.insertAdjacentHTML;\n    win.Element.prototype.insertAdjacentHTML = function(position, text) {\n      const context = contextFor(this);\n      return adjacent.call(this, position, context ? rewriteMarkup(String(text), context.location.href) : text);\n    };\n    return frameDescriptor;\n  }\n  function attach(win, href) {\n    const location = pageLocation(win, href);\n    const context = {location, localStorage:storageFor(win, 'localStorage', location), sessionStorage:storageFor(win, 'sessionStorage', location)};\n    win.__prototypeStaticRuntime = api;\n    win.__prototypeStaticContext = context;\n    windows.set(win, context);\n    // Include explicit window/globalThis storage access in the shared bridge.\n    for (const kind of ['localStorage', 'sessionStorage']) Object.defineProperty(win, kind, {configurable:true, get:() => context[kind]});\n    context.nativeFrameSrc = installDOMBridge(win);\n    const initialize = root => {\n      // Parser-created frames must finish their initial insertion before navigation.\n      // Keep their markers until DOMContentLoaded; dynamic frames still initialize immediately.\n      if (win.document.readyState === 'loading') return;\n      const frames = [];\n      if (root.matches?.('iframe[data-prototype-static-src]')) frames.push(root);\n      frames.push(...(root.querySelectorAll?.('iframe[data-prototype-static-src]') || []));\n      for (const frame of frames) setFrame(frame, frame.getAttribute('data-prototype-static-src'), win);\n    };\n    const observer = new win.MutationObserver(records => { for (const record of records) for (const node of record.addedNodes) if (node.nodeType === 1) initialize(node); });\n    observer.observe(win.document, {subtree:true, childList:true});\n    win.addEventListener('DOMContentLoaded', () => initialize(win.document), {once:true});\n    win.document.addEventListener('click', event => {\n      const anchor = event.target.closest?.('a[href]');\n      if (!anchor || event.defaultPrevented || anchor.hasAttribute('download') || anchor.hasAttribute('data-action')) return;\n      const raw = anchor.getAttribute('href');\n      if (raw?.startsWith('#')) return;\n      const target = resolve(raw, location.href);\n      if (!target) return;\n      event.preventDefault();\n      if (/\\.html?$/i.test(target.file)) location.assign(target.url.href);\n      else {\n        const link = win.document.createElement('a'); link.href = resourceURL(target.file); link.download = target.file.split('/').pop(); link.click();\n      }\n    }, true);\n    win.addEventListener('pagehide', () => { observer.disconnect(); windows.delete(win); }, {once:true});\n  }\n  function mount(value, {replace = false, record = true} = {}) {\n    const target = resolve(value, virtualBase);\n    if (!target || !/\\.html?$/i.test(target.file)) throw Error('原型入口不存在');\n    if (record && addressable) {\n      const logical = target.file + target.url.search + target.url.hash;\n      const address = new URL(owner.location.href); address.hash = 'prototype=' + encodeURIComponent(logical);\n      owner.history[replace ? 'replaceState' : 'pushState']({prototypePage:logical}, '', address);\n    }\n    const frame = document.getElementById('prototype-root');\n    frame.srcdoc = render(target.file, target.url.href);\n    frame.setAttribute('src', target.url.href);\n    frame.hidden = false;\n    document.getElementById('prototype-status').hidden = true;\n  }\n  const api = {attach};\n  owner.__prototypeStaticRuntime = api;\n  installDOMBridge(owner);\n  owner.addEventListener('storage', event => {\n    if (event.key?.startsWith(prefix)) notifyStorage('localStorage', event.key.slice(prefix.length), event.oldValue, event.newValue, null, event.url);\n  });\n  owner.addEventListener('popstate', () => mountFromAddress(false));\n  function mountFromAddress(record) {\n    let selected = bundle.entry;\n    if (owner.location.hash.startsWith('#prototype=')) {\n      try { selected = decodeURIComponent(owner.location.hash.slice(11)); } catch { selected = bundle.entry; }\n    }\n    if (!resolve(selected, virtualBase)) selected = bundle.entry;\n    mount(selected, {replace:true, record});\n  }\n    startupPhase = 'storage';\n    // Document editors require persistent storage. A dashboard can still display\n    // its embedded data and reports a failure at the point a preference is saved.\n    if (!bundle.dashboardOnly) {\n      for (const kind of ['localStorage','sessionStorage']) {\n        const key = prefix + '__probe__', store = owner[kind];\n        store.setItem(key, '1');\n        if (store.getItem(key) !== '1') throw Error('无法使用本地存储');\n        store.removeItem(key);\n      }\n    }\n    startupPhase = 'mount';\n    mountFromAddress(true);\n  } catch (error) {\n    const frame = document.getElementById('prototype-root'); frame.hidden = true;\n    const status = document.getElementById('prototype-status'); status.hidden = false;\n    status.dataset.prototypeError = startupPhase;\n    status.textContent = startupPhase === 'storage'\n      ? '当前预览环境不允许保存原型数据。请使用本次交付的独立预览地址，或下载 HTML 文件后在浏览器中打开。'\n      : '原型暂时无法在此预览中打开。请使用本次交付的独立预览地址，或下载 HTML 文件后在浏览器中打开。';\n    console.error(error);\n  }\n})(",
+  "suffix": ");</script></body></html>\n",
+  "bundle": {
+    "schemaVersion": 1,
+    "entry": "index.html",
+    "sourceManifestSha256": "7ac064a248f762dba8252e802b3ad85e976efa9827ec99cd035bc53299af78e5",
+    "files": {
+      "DELIVERY.md": {
+        "id": "153b2864583581f4e9387e431cd6346d11ddd27a3310d75e7ba3d107ce1ae852",
+        "mime": "text/markdown; charset=utf-8"
+      },
+      "EnergyDetail.html": {
+        "id": "9f5060a122378cf8ba9934745c689118178c4c4d53ded3f5d6b369b1f5b9f314",
+        "mime": "text/html; charset=utf-8"
+      },
+      "EnergyEdit.html": {
+        "id": "c96ea9eae62f17c8128bde0c49941c487810ac4c62e9c5058bd88b023f7242f2",
+        "mime": "text/html; charset=utf-8"
+      },
+      "EnergyList.html": {
+        "id": "e4cf7943892a07de35bd3f401b2417a86e1cf1c0423aa46d77c2609fc856bd2a",
+        "mime": "text/html; charset=utf-8"
+      },
+      "assets/css/app.css": {
+        "id": "e5352161d6506c33afd7a3a1d00f85e957da64d670b45d66a8438dcda833b95b",
+        "mime": "text/css; charset=utf-8"
+      },
+      "assets/css/dashboard.css": {
+        "id": "88ef5d278a7253c59d1cc19e7355b7eceeae9cf2bda50fafb1b0d045a692d324",
+        "mime": "text/css; charset=utf-8"
+      },
+      "assets/css/scheme-save-dialog.css": {
+        "id": "c42230c82673fc1158c6bcf81a6206a2b689c684b6e733d476eec02aba699fbb",
+        "mime": "text/css; charset=utf-8"
+      },
+      "assets/css/tailwind.css": {
+        "id": "6afccb95d19549a791b0f033e70f8fcd0b9c121abe9999c9c7d20d9cd501a384",
+        "mime": "text/css; charset=utf-8"
+      },
+      "assets/css/theme-compat.css": {
+        "id": "6907cf9ff93e5907fbb275847b6e75b7281f51f09673fd161ad338a551e68fad",
+        "mime": "text/css; charset=utf-8"
+      },
+      "assets/css/tokens.css": {
+        "id": "4c808e705938706a05ce3319718b3031bbbcb66b05ad60c94634b803dd882ec7",
+        "mime": "text/css; charset=utf-8"
+      },
+      "assets/img/ai-mark.svg": {
+        "id": "d92f47d541093b950b37b9b06bbc2ff2f20583171ff88a45330681d576e0021b",
+        "mime": "image/svg+xml"
+      },
+      "assets/img/card-empty.png": {
+        "id": "277788da3e41ea7d2930aaee873003fc1800d596d134473e6c0925604d5c826e",
+        "mime": "image/png"
+      },
+      "assets/img/query-controls.svg": {
+        "id": "75a4949875b62d2a3fbfb61a82292886baa7e53d7d7165fdbbfcc793ad16a2c9",
+        "mime": "image/svg+xml"
+      },
+      "assets/img/scheme-editor-custom.svg": {
+        "id": "0d8a53a29fe524ada6db6742f5787a6921d541f36d5acd4becd7147205725a67",
+        "mime": "image/svg+xml"
+      },
+      "assets/js/app.js": {
+        "id": "3ac53431c2a33a87d506e0450b3b8538d31645f41e549aa12ca5bd317bec452c",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/advanced-search.js": {
+        "id": "43f6f8cb03835e72226d6bbf76bbe458b5dd0d7675e90a0e1530f451771c7e15",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/collapse.js": {
+        "id": "d5dd4eb7216ca8e09a45e283c632eba03e9059e4446a7da1d4a53d728bcbc72c",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/column-resize.js": {
+        "id": "e8729114ad6fb804a5eef51ff5a12e4c26e6e7810b9b8ac3acf124e90b6f98e8",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/dataform.js": {
+        "id": "9d0c809630b7c5132f8f67b49a6a8a4491c8dbe9812e2148a661c3e8e5dea653",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/datatable.js": {
+        "id": "dd75085f1674cdbca193ed1007bf4f054fac914f5610493cae323ab5a8f36aac",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/date-range.js": {
+        "id": "af8ab211a765ffc20bf972f57d008ae3ab96834b1e92b953564bfddbe7f36ab7",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/document-fields.js": {
+        "id": "851ff6f749fe5315aa1f4b45bf257103171fb74790564baeefa03016749c72b0",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/document-reference.js": {
+        "id": "3473bc1264c0bf5fa22bbf3dee60526c692d9e7f0b96625ecb78d0f102b200f8",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/document-support.js": {
+        "id": "dd246248cf511c3c948b667f6b472e9db221bbd23a7a93a333c698adcdc003bc",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/document-temporal.js": {
+        "id": "0ad2a52d1acff6beb3ba9e5b04d932f2e997d0f98a71dabad9882e5c0640742a",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/dropdown.js": {
+        "id": "6d249bc5440bb6cd1493c113f6815a083e4d256424c88b09716fcd4a8da53280",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/edittable.js": {
+        "id": "d0e7baefadb3957828443a9918f9785a005db33a900c58abaa25c9d536413216",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/layout.js": {
+        "id": "3319931df4b7d943ce2f4e5dcf44d139c046bb9fb640b24070212a7b75a38c0d",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/list-detail-cards.js": {
+        "id": "8829e8528ee9e16e8f5dc06d6ce198360bc203a0ad3669f61552fb8ea332e6a5",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/menu.js": {
+        "id": "96e41c79cf506318249896281095abe3fca8e909801c1d2ce7cb55f47dd6b127",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/message.js": {
+        "id": "fde1889fcf4b210c2613c7f4ddc634cf9d06f57de492d70c91fd36b425feb7b2",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/modal.js": {
+        "id": "5d7f05f37ca1f3fbfc8be34070e24762ab81c267c52c090b417e5b3d41ab11b0",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/native-cards.js": {
+        "id": "89b1f4f2b3c9cf719846e730010e07ad60e4c0641d9eaa0f689a134b68ad5f46",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/pagination.js": {
+        "id": "51a47ea388429d958939b565e7e504f4005c48dc161107447aac4a93f5847a5d",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/popover.js": {
+        "id": "4c378e1a4b45eee4890ce5916c557763b76b750f986ada3827530bac1eca2545",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/row-actions.js": {
+        "id": "b235c186816d1ee9a8a1aa200f0bef4930eff777790c5fe222b3c9d698673ae6",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/scheme-editor-shell.js": {
+        "id": "f8d76b01457eb1a3cd762567d71c7ca1c01682c961559c9b2586dbd4d9fad4ff",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/scheme-panel.js": {
+        "id": "82887e23fb3767576427e3fc8580d76d23f90d4c5f8f4f0fcb0bb889054b205a",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/search-scheme-editor.js": {
+        "id": "07f9e3fe09bcb1af6f7bdb6cc47d926e3d9a1ec1f0d92f4fdd255b83aef37851",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/searchform.js": {
+        "id": "4952f49d1963a676fe891eafb5cf9517cc3868f377f2cf29097f77716c73e2b4",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/select.js": {
+        "id": "cd9b1bdade64e1d549dff5f38febc016b3f49cc88f041ae659388af6d633f2ae",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-api.js": {
+        "id": "d2752faa573a37f501c898ae36198c52d79505d9444a63545e8a03d19cc29852",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-dashboard.js": {
+        "id": "01e0b3dacab3ad45b426f5458f483d45365d461f78e99b6e22eb27577efe3893",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-detail.js": {
+        "id": "602dce8e462a0206af85602df34debb97aee564608e77161a5cb2b7f91bab304",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-flow.js": {
+        "id": "39e7ce900c987723b382dea3776575603a731e009700bea48f292e721165eb00",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-group.js": {
+        "id": "3fffd442828f32fbfb4d40e45c4b9f036444070695f96c055d5de0ebc25d570e",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-list.js": {
+        "id": "1bf78c41489f4751204f55c4d7f3bf2616ec20a4035346075310970b7184ac34",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-records.js": {
+        "id": "6656ad7371754b516bcb03a16a6c131b2f334ff64e9fe320c32c09c732e77f63",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-switch.js": {
+        "id": "412d12584b7bcf1a35f29db351cc2bb8722c86c464cec72befacb3c189af688c",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-tree.js": {
+        "id": "8e704bbf55b1406b050f40f48fc654262fd708efc9ed5d10b815936d28ac0143",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/source-workbench.js": {
+        "id": "526d0f5b02c9b822bf62974ab77a5a88b2cbcebfa7d796761ed379b37dbadda1",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/standard-edit.js": {
+        "id": "a8692c179d46d590c5f23b39fdf643267f1881c16e63ce78ce51e18391c4c411",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/switch.js": {
+        "id": "27307633e4f0d22a6f1b39b2c296993da9e4be181426e634e02ad7d55a2a42d9",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/table-popovers.js": {
+        "id": "283d239b16cb302ff4ed9732e5e18307bb1e87b2de57c04d15461bd970070bdf",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/tabs.js": {
+        "id": "97e78e7cd970525fef02331a15fc05d3c531b21853832cefe6d1afcf3a60dc82",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/tree.js": {
+        "id": "7a1e8fe804969b46ff8c976cb7eea83478a0430e4a94623ca48eace6ad5e755d",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/workbench-menu-data.js": {
+        "id": "5cf43187cf565d914f773779fe75ef1b365a6e56af8f632b3ce924fbd5d5b3d9",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/components/workbench.js": {
+        "id": "afd51c966533a9f65f1a060e5203f1188564393ec5f50d9c325c39609217065c",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/column-filter.js": {
+        "id": "e6ddc605237233bef91ee3dc3623ef97228e0bf129f63a93d1bf00bc680f15d9",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/column-settings.js": {
+        "id": "342eb605a0da0c218a784fbf48a95eca33f26921d01d44c3226681b1679136ca",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/delegate.js": {
+        "id": "0eb33f22f54f2405409e4a97782569d6843397f1344877d48098766eb1f3474f",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/find-state.js": {
+        "id": "38484f6be485e53b644c60580dbef32b2bfde590d5b0d2c5d6bc68dd1bf6f97a",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/list-state.js": {
+        "id": "20d85d9eebdfacedbcd136c1ec2ad1552884a09908eac70ff3a9416303124eb3",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/offline-image.js": {
+        "id": "bfaae54c6462c88c6d31c4f4c006f2e9fa1c5db43bd9121813bcf33b96cb9c4c",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/template-actions.js": {
+        "id": "dda7a98edcf599b9ce231631610df86edb02452f71b0ef8466e82cb3bb596ed9",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/js/core/theme.js": {
+        "id": "7345b7726fa4f1140e6305616a446aa70597a6f68782356f0b6fb2d47f4c17c7",
+        "mime": "text/javascript; charset=utf-8"
+      },
+      "assets/workbench/card-header-icons/add.svg": {
+        "id": "0ff752e4e74c4db115d69b3e9e78b62329f4c0d30caef72a6674277ad57bd1e3",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/card-header-icons/enter-detail.svg": {
+        "id": "72c9b2ab52f5bc58d1041276efde37de09580de5702adf59b622ca56eeb525aa",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/card-header-icons/filter.svg": {
+        "id": "05e646bf9cd2088eb2b2b44c9f940191666eb878b2c44f6041e9dedabc5ca5ef",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/card-header-icons/maximize.svg": {
+        "id": "ec2489f2639175fb6f6cd1ccdc38e44624ec5289df98e7862c2b3f71e4b4b445",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/card-header-icons/refresh.svg": {
+        "id": "dfbe447786a54cac60116e487e0645be417b1590f69e646ad072c60390ca68b9",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/domain-menu/云平台CPC@4x.png": {
+        "id": "ceb4db19b880110bdf5ea3db08a46314a6bca09b408676c001beaae2aabc66c0",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/人力云HCC@4x.png": {
+        "id": "b5deeb2ae9eda02401352ae72d095a9813515d6835e76cbe5b44c107d2d76fcb",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/企业自定义default@4x.png": {
+        "id": "2d05fd9dafc174977be9b26ca5b4c1c4f32f1b1911535970d2b59f1f5fd3a17b",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/供应链云SCC@4x.png": {
+        "id": "b028d231fb77474bbb49a7905ca31ad616e09304c63fcddbf70dfd37ab037ac3",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/制造云MFC@4x.png": {
+        "id": "5fc0e861dc8fa11b6970983b275ffa0b30d70b1b250c6e32b411a76c8bae7da1",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/协同云SCCC@4x.png": {
+        "id": "f982186095dc19563a70346416749cf397525b3f0f81f8967b74901f20609e66",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/友工程YE@4x.png": {
+        "id": "f1df383ada02e1873eefa636e4c8291f51eca64bc167fb9486805a1b38ddab6f",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/展开.svg": {
+        "id": "5f97a5c8f2cda96fe71eaddeec873b617fea1dbe0d9e86bba2ddeebc6e7df043",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/domain-menu/常用@4x.png": {
+        "id": "215ecba3a9c72625c018ee35e58986e3d7949b59e5ec64e33224d73b67d53b57",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/应用平台APP@4x.png": {
+        "id": "ceeba6a606b70309eebedf1386b41b832d54a72803fb32ddfb6a938d9d7811b9",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/搜索@4x.png": {
+        "id": "7977c42c73c00a7c1d41916658dc94269a42c1639c1e3e030d2f5109f388b60c",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/收起.svg": {
+        "id": "a5bef1df20eea5014bf46c093ee818589c78ecfee50dafb6b43c6b9e34f03af1",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/domain-menu/研发云RDC@4x.png": {
+        "id": "8b614568c3d6853b22e5b21819a528cef8a0e55112c6d31f95144bed62911dca",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/营销云MCC@4x.png": {
+        "id": "8beacf3682c82ddbcebdf2ab9e86d9f1e068d258455f35c83109fe67a794de75",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/财务云FCC@4x.png": {
+        "id": "ef99495a01f0f6819a45e887ac98e8ce0404a5d2ce06b018896876f2924c0bd3",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/资产云ACC@4x.png": {
+        "id": "2fde75c2f88de35eda75797fb0c8cb8e7dc32618fab28957ebad2b75d43db788",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/采购云PCC@4x.png": {
+        "id": "f21a6b7d990b7fab2e6dbb24ca261ee7747fe1a433c2b4e533cdd48813b0da61",
+        "mime": "image/png"
+      },
+      "assets/workbench/domain-menu/项目云PMCC@4x.png": {
+        "id": "312a369e50f2f54b8ea641a6f3efda4b2a5e278ec332b2df9533468d5c5ba6f1",
+        "mime": "image/png"
+      },
+      "assets/workbench/frame/document-frame-background.jpg": {
+        "id": "eb680a1dc4278d359b38df45bdcf4f2e5d0d547075cc0825e6e494f3d6d6457b",
+        "mime": "image/jpeg"
+      },
+      "assets/workbench/mastergo/card-bg.png": {
+        "id": "58292cdd56f94604fc361218cc6274dba37f522d5e8237282c5ebcc6135b3190",
+        "mime": "image/png"
+      },
+      "assets/workbench/mastergo/help-card-bg.webp": {
+        "id": "df46c2ea27e8c31aceb77dfd9573ea7f1b1afeb81b7a18a409c72fafc0e63149",
+        "mime": "image/webp"
+      },
+      "assets/workbench/mastergo/main-bg.png": {
+        "id": "6f50e6fca6c224d92fe9e130f45ee37b641d4662e777fe2a1a9daddbd05e9721",
+        "mime": "image/png"
+      },
+      "assets/workbench/mastergo/service-assets-bg.png": {
+        "id": "6867f966dd82edb245569198b7a0482fba97c772d5546dee5da566a48e72317f",
+        "mime": "image/png"
+      },
+      "assets/workbench/mastergo/service-collab-bg.png": {
+        "id": "d44141b7c73c530f20a87562c5d76b7c0992a009eeef339d92d038616ea60b90",
+        "mime": "image/png"
+      },
+      "assets/workbench/mastergo/service-finance-bg.webp": {
+        "id": "e3c83324916c12f92a2675e3351fafa2b60560b4f0bb5c455b4f8bc8d2634523",
+        "mime": "image/webp"
+      },
+      "assets/workbench/mastergo/service-human-bg.webp": {
+        "id": "fbb5c53be50d4d7b4abaa2f0b9f8a746d6592e5785e7eb9bff5875365a47a922",
+        "mime": "image/webp"
+      },
+      "assets/workbench/mastergo/topbar/bip-logo.png": {
+        "id": "a6e1dd777cc517eec6271ab2aed94cc6071706f44758c8fa2cabf90b73dc606e",
+        "mime": "image/png"
+      },
+      "assets/workbench/mastergo/topbar/logo-menu-mark.svg": {
+        "id": "1ec8489a7bd55a101e53ca7aec2e03e655ec2a2e10f86054f0ea08f3d890de20",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/mastergo/workbench-head-bg.jpg": {
+        "id": "a62dcc5521985cdc705950b35b8931a6d7968b7104c67718138628e7a69ee047",
+        "mime": "image/jpeg"
+      },
+      "assets/workbench/message-tile/demo-avatar-a.svg": {
+        "id": "c964db3167069ae4c9c92be667cb1e6dd3938e3560ef0aab5c4f1af99b4ef395",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/message-tile/reference-avatar.jpg": {
+        "id": "3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025",
+        "mime": "image/jpeg"
+      },
+      "assets/workbench/message-tile/工作通知-圆角.svg": {
+        "id": "a74f6bf9d7fd0c286523a97355b9cc5f7abc8b8dc81acc6c89f6e173d5ccae30",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/message-tile/待办任务-圆角.svg": {
+        "id": "a4c972e58897ee4cff727cbc361eeba06fc95eeb55b0206e2c37ec437ab0d62f",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/message-tile/预警通知-圆角.svg": {
+        "id": "cc299681dbcf4f4fbd4e25e974fc4e2debde6d9574de65a7e9213e8e576f050a",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/my-common.svg": {
+        "id": "f14b64448e37b9e76dbd666dc4e61340e3c796d43d5606e3463c34c279b72784",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/account-management.svg": {
+        "id": "e480c694c2eb6dfaed87af7f923b3ce4eb897b54db60ad252e5bc505b128158e",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/change-business-date.svg": {
+        "id": "e7d115af3a00b470c7d7f2c0edb8b7782e8e3983acce39b2ecd442781d4f6a22",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/default-business-unit.svg": {
+        "id": "2f1e5eaba42453cf7ee05678a6f1f6e75ecce943289009ed7171d75c3020992b",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/feature-guide.svg": {
+        "id": "6f94c009e41416e13d7b3a81e3c8c17612bc93ce3915c1194f4d9f1ad3f91c55",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/information.svg": {
+        "id": "44724315b4789b0ec3e2680d1ccf2163b8b8b4bc226bdebfaf1cd2037f9e5254",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/interface-personalization.svg": {
+        "id": "60ecbda0b16de6b291b667eb270e74c1ae944c587e118e1b8fa4e4e5ac7830f5",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/my-language.svg": {
+        "id": "906476fa962019b3d11c2578a049ac0819fcbb36a0a6fa9ee938a724185e1f5d",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/my-preferences.svg": {
+        "id": "0ebdca6977c6f98969da826033a52b23bfc9603fa729d24980b18838e8690473",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/privacy-policy.svg": {
+        "id": "e37f32c8447653d5eadb3eeca191514d2c6f13ea40654606de2d0f8dbaf9dfc4",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/start-recording.svg": {
+        "id": "1c3b9d2056c22a026be3e90161823cc987b6bed6990e5b319effe8ab5d081244",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/theme-color-settings.svg": {
+        "id": "efc6f75a399a1996ee9e28d1122bdab839e221091c8117f5fdac2e4f279abb20",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/personal-center/user-community.svg": {
+        "id": "2e7b8dea68be3a0c208425759421b5b93e6efeae8b0e1770ae9bf292a1c509ab",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/rail-service-icon.png": {
+        "id": "362c161835a0be047bf8926391dbc20678f988081feb2984df44332147f4bb0b",
+        "mime": "image/png"
+      },
+      "assets/workbench/rail/light-background.png": {
+        "id": "ae644cc71174bc0508a7a2cb1dfe928f781a33f67bfee3591c1fa79263db37fe",
+        "mime": "image/png"
+      },
+      "assets/workbench/right-tools/right-tool-1.svg": {
+        "id": "f6bd661e78f65cc103088ab7f8f654c74eb7bab6f5f9ac260441c014f6c2423c",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/right-tools/right-tool-2.svg": {
+        "id": "5628392120bb8248791b552f5ecd5969a9fb91be9bea5568ce43dba978fe0458",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/right-tools/right-tool-3.svg": {
+        "id": "9431d61bc5db9b378ae944246de80004368770e4b343c16289368ff06267a989",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/right-tools/right-tool-4.svg": {
+        "id": "695865c49001f0082d9d29204146f94b492fb5cd3dcfbef1c5a057b1989667b8",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/right-tools/right-tool-5.png": {
+        "id": "c07e7c036057da277d98c27194d5dc0d255e6ad816403129033c68a8746e1da1",
+        "mime": "image/png"
+      },
+      "assets/workbench/scene-menu/analysis.png": {
+        "id": "6ef7e0f1d1348b676b0d0901d0a533f33fc01992204f583fbdcc08f7ec594e08",
+        "mime": "image/png"
+      },
+      "assets/workbench/scene-menu/code.png": {
+        "id": "573f05f7ca73d83c19c923570230b013ba62efa509891dad28f15ed22725110f",
+        "mime": "image/png"
+      },
+      "assets/workbench/scene-menu/document.png": {
+        "id": "9330be377defb51f60526f32bd6d7c54115d7606b6a77f1764410749eb2c7eb5",
+        "mime": "image/png"
+      },
+      "assets/workbench/scene-menu/integration.png": {
+        "id": "fa179cc91f57baf7200e075cd7e540f241052e89c3b04ea18143a15f7fec59ee",
+        "mime": "image/png"
+      },
+      "assets/workbench/scene-menu/kanban.png": {
+        "id": "01ce8960cbd5bdc93f36057f8ac29250cddfc6d656e381f11f66949e230759a7",
+        "mime": "image/png"
+      },
+      "assets/workbench/scene-menu/paas.png": {
+        "id": "95241a151339743d1027860c8497db0203a31a8a7ba99a4bf7c5db66d0ba8c15",
+        "mime": "image/png"
+      },
+      "assets/workbench/shared/noData.png": {
+        "id": "277788da3e41ea7d2930aaee873003fc1800d596d134473e6c0925604d5c826e",
+        "mime": "image/png"
+      },
+      "assets/workbench/tab-actions/collapse.svg": {
+        "id": "3bce2b7fb53f252a5c69038aca3a7611e8b42f0d0cd8d55a69fd823ca6d94159",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/tab-actions/fullscreen.svg": {
+        "id": "852bbf66806d4099bd9a66bbb1c631960c459bab9c84a929e96124a8494c6bb6",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/tab-actions/query-expand.svg": {
+        "id": "75745f36bac02a5f0a7f8283aeb2911e897ac305ac72f024f0e03d027e6c2b3e",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/top-tools/date.svg": {
+        "id": "c8f02059694a18d57768b1f513abc66e1f0e8457aa6f2ae2a37b6af2e886671c",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/top-tools/help.svg": {
+        "id": "aab5d52754d485a00ae99c11413bc273ad1418edcc01c0670c4e439c5fc6dbe9",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/top-tools/support.svg": {
+        "id": "a605f82114962ec36cba2c0f7f1cd30327a4eab8761f969f9f1847b68b4c7638",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_a1.svg": {
+        "id": "6c413b7ff8adee03065546d9cc0405545afca9fccee25c34ba411dd9d31b724f",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_a2.svg": {
+        "id": "84759fd20e3e270cdbb107bfd0e7973d884bc4f24b71c84aaf786ea9b128c306",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_a3.svg": {
+        "id": "787060a098942daab6e9e4bcaffb1bf5c01cf6edf26a4eb2d20dec46ef92dc42",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_a4.svg": {
+        "id": "c6935b69282bec100a8319730039f2cc49fe9ccd92b15524312b9a4afb78e137",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_b1.svg": {
+        "id": "07ad9b263e6c4389a52c6190b6347db3abf2001f2eef42d0c15a7865fd15a970",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_b2.svg": {
+        "id": "e2e9f19176b9303f703533a7ecc75a04644e344e96fb3aae2142f207a9167cc4",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_b3.svg": {
+        "id": "f3117e46c5ccbeb8e4cc28047a6e40f2174f34e39859767d86e3eca1919c9ce4",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_b4.svg": {
+        "id": "e6d5c220c5e89dbde2c95476a0acce1103eeb61d205b31f315f59916eaa065be",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_c1.svg": {
+        "id": "3453fb8aa271fcac60fef4029914fa3de84a781355f639e28a29835607aaa5fd",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_c2.svg": {
+        "id": "d93569505d9d996e525d7aa75935f594f1ecc68874333d8ed4920073e3eb1270",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_c3.svg": {
+        "id": "3913bbeb8ffcd634712d5472abbfaa657dc97bc14776a0c29ef1d43e4f16ea1f",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_c4.svg": {
+        "id": "6fae880b529e7278d7cae08775200e7747ca8b14b931f173fbbeba97244dc3f4",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_d1.svg": {
+        "id": "53dadb376f8bfd4959c359f1bac8e471e73669e7dd5fb2409de9c90b21f9cc25",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_d2.svg": {
+        "id": "15ad4c073f933facaa578c14ef8d253698df757b8c8554f595f2d1c42d0d05b6",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_d3.svg": {
+        "id": "6da73583078e483140355c881616ad73a3ffa5cdb6e5ba678824d5d14a32800f",
+        "mime": "image/svg+xml"
+      },
+      "assets/workbench/ty/ty_d4.svg": {
+        "id": "90eea591956bc51bb2402081b4f1bdd80a27131aa6bf641c17df5c1ad27cc100",
+        "mime": "image/svg+xml"
+      },
+      "business-object-requirements/energy.md": {
+        "id": "35656cd3d75db67278399ed8fdffb5c222185bb6ae94492005112f2708d5e71a",
+        "mime": "text/markdown; charset=utf-8"
+      },
+      "catalog.html": {
+        "id": "d9dc286fc1d2fa4e7c497bcab4379111e5d4b4761a115166e2a758034f028d43",
+        "mime": "text/html; charset=utf-8"
+      },
+      "data/mock.json": {
+        "id": "e8927865ab6f975a1fd6fefb91a00aca94bdcb581e78eb69fc0528d1b9867ca3",
+        "mime": "application/json; charset=utf-8"
+      },
+      "index.html": {
+        "id": "0392f5cc7a26f3b27a8ffd2b470fd06ed2ce6551bb992cfc0a16d3eb3157570f",
+        "mime": "text/html; charset=utf-8"
+      },
+      "types/tokens.d.ts": {
+        "id": "99fd276056b680ef210cdccfb2e0af62c1c4e43289324ed8abbed14caed9ad3b",
+        "mime": "text/plain; charset=utf-8"
+      }
+    },
+    "contents": null,
+    "dashboardOnly": false
+  },
+  "contentOrder": [
+    "153b2864583581f4e9387e431cd6346d11ddd27a3310d75e7ba3d107ce1ae852",
+    "9f5060a122378cf8ba9934745c689118178c4c4d53ded3f5d6b369b1f5b9f314",
+    "c96ea9eae62f17c8128bde0c49941c487810ac4c62e9c5058bd88b023f7242f2",
+    "e4cf7943892a07de35bd3f401b2417a86e1cf1c0423aa46d77c2609fc856bd2a",
+    "e5352161d6506c33afd7a3a1d00f85e957da64d670b45d66a8438dcda833b95b",
+    "88ef5d278a7253c59d1cc19e7355b7eceeae9cf2bda50fafb1b0d045a692d324",
+    "c42230c82673fc1158c6bcf81a6206a2b689c684b6e733d476eec02aba699fbb",
+    "6afccb95d19549a791b0f033e70f8fcd0b9c121abe9999c9c7d20d9cd501a384",
+    "6907cf9ff93e5907fbb275847b6e75b7281f51f09673fd161ad338a551e68fad",
+    "4c808e705938706a05ce3319718b3031bbbcb66b05ad60c94634b803dd882ec7",
+    "d92f47d541093b950b37b9b06bbc2ff2f20583171ff88a45330681d576e0021b",
+    "277788da3e41ea7d2930aaee873003fc1800d596d134473e6c0925604d5c826e",
+    "75a4949875b62d2a3fbfb61a82292886baa7e53d7d7165fdbbfcc793ad16a2c9",
+    "0d8a53a29fe524ada6db6742f5787a6921d541f36d5acd4becd7147205725a67",
+    "3ac53431c2a33a87d506e0450b3b8538d31645f41e549aa12ca5bd317bec452c",
+    "43f6f8cb03835e72226d6bbf76bbe458b5dd0d7675e90a0e1530f451771c7e15",
+    "d5dd4eb7216ca8e09a45e283c632eba03e9059e4446a7da1d4a53d728bcbc72c",
+    "e8729114ad6fb804a5eef51ff5a12e4c26e6e7810b9b8ac3acf124e90b6f98e8",
+    "9d0c809630b7c5132f8f67b49a6a8a4491c8dbe9812e2148a661c3e8e5dea653",
+    "dd75085f1674cdbca193ed1007bf4f054fac914f5610493cae323ab5a8f36aac",
+    "af8ab211a765ffc20bf972f57d008ae3ab96834b1e92b953564bfddbe7f36ab7",
+    "851ff6f749fe5315aa1f4b45bf257103171fb74790564baeefa03016749c72b0",
+    "3473bc1264c0bf5fa22bbf3dee60526c692d9e7f0b96625ecb78d0f102b200f8",
+    "dd246248cf511c3c948b667f6b472e9db221bbd23a7a93a333c698adcdc003bc",
+    "0ad2a52d1acff6beb3ba9e5b04d932f2e997d0f98a71dabad9882e5c0640742a",
+    "6d249bc5440bb6cd1493c113f6815a083e4d256424c88b09716fcd4a8da53280",
+    "d0e7baefadb3957828443a9918f9785a005db33a900c58abaa25c9d536413216",
+    "3319931df4b7d943ce2f4e5dcf44d139c046bb9fb640b24070212a7b75a38c0d",
+    "8829e8528ee9e16e8f5dc06d6ce198360bc203a0ad3669f61552fb8ea332e6a5",
+    "96e41c79cf506318249896281095abe3fca8e909801c1d2ce7cb55f47dd6b127",
+    "fde1889fcf4b210c2613c7f4ddc634cf9d06f57de492d70c91fd36b425feb7b2",
+    "5d7f05f37ca1f3fbfc8be34070e24762ab81c267c52c090b417e5b3d41ab11b0",
+    "89b1f4f2b3c9cf719846e730010e07ad60e4c0641d9eaa0f689a134b68ad5f46",
+    "51a47ea388429d958939b565e7e504f4005c48dc161107447aac4a93f5847a5d",
+    "4c378e1a4b45eee4890ce5916c557763b76b750f986ada3827530bac1eca2545",
+    "b235c186816d1ee9a8a1aa200f0bef4930eff777790c5fe222b3c9d698673ae6",
+    "f8d76b01457eb1a3cd762567d71c7ca1c01682c961559c9b2586dbd4d9fad4ff",
+    "82887e23fb3767576427e3fc8580d76d23f90d4c5f8f4f0fcb0bb889054b205a",
+    "07f9e3fe09bcb1af6f7bdb6cc47d926e3d9a1ec1f0d92f4fdd255b83aef37851",
+    "4952f49d1963a676fe891eafb5cf9517cc3868f377f2cf29097f77716c73e2b4",
+    "cd9b1bdade64e1d549dff5f38febc016b3f49cc88f041ae659388af6d633f2ae",
+    "d2752faa573a37f501c898ae36198c52d79505d9444a63545e8a03d19cc29852",
+    "01e0b3dacab3ad45b426f5458f483d45365d461f78e99b6e22eb27577efe3893",
+    "602dce8e462a0206af85602df34debb97aee564608e77161a5cb2b7f91bab304",
+    "39e7ce900c987723b382dea3776575603a731e009700bea48f292e721165eb00",
+    "3fffd442828f32fbfb4d40e45c4b9f036444070695f96c055d5de0ebc25d570e",
+    "1bf78c41489f4751204f55c4d7f3bf2616ec20a4035346075310970b7184ac34",
+    "6656ad7371754b516bcb03a16a6c131b2f334ff64e9fe320c32c09c732e77f63",
+    "412d12584b7bcf1a35f29db351cc2bb8722c86c464cec72befacb3c189af688c",
+    "8e704bbf55b1406b050f40f48fc654262fd708efc9ed5d10b815936d28ac0143",
+    "526d0f5b02c9b822bf62974ab77a5a88b2cbcebfa7d796761ed379b37dbadda1",
+    "a8692c179d46d590c5f23b39fdf643267f1881c16e63ce78ce51e18391c4c411",
+    "27307633e4f0d22a6f1b39b2c296993da9e4be181426e634e02ad7d55a2a42d9",
+    "283d239b16cb302ff4ed9732e5e18307bb1e87b2de57c04d15461bd970070bdf",
+    "97e78e7cd970525fef02331a15fc05d3c531b21853832cefe6d1afcf3a60dc82",
+    "7a1e8fe804969b46ff8c976cb7eea83478a0430e4a94623ca48eace6ad5e755d",
+    "5cf43187cf565d914f773779fe75ef1b365a6e56af8f632b3ce924fbd5d5b3d9",
+    "afd51c966533a9f65f1a060e5203f1188564393ec5f50d9c325c39609217065c",
+    "e6ddc605237233bef91ee3dc3623ef97228e0bf129f63a93d1bf00bc680f15d9",
+    "342eb605a0da0c218a784fbf48a95eca33f26921d01d44c3226681b1679136ca",
+    "0eb33f22f54f2405409e4a97782569d6843397f1344877d48098766eb1f3474f",
+    "38484f6be485e53b644c60580dbef32b2bfde590d5b0d2c5d6bc68dd1bf6f97a",
+    "20d85d9eebdfacedbcd136c1ec2ad1552884a09908eac70ff3a9416303124eb3",
+    "bfaae54c6462c88c6d31c4f4c006f2e9fa1c5db43bd9121813bcf33b96cb9c4c",
+    "dda7a98edcf599b9ce231631610df86edb02452f71b0ef8466e82cb3bb596ed9",
+    "7345b7726fa4f1140e6305616a446aa70597a6f68782356f0b6fb2d47f4c17c7",
+    "0ff752e4e74c4db115d69b3e9e78b62329f4c0d30caef72a6674277ad57bd1e3",
+    "72c9b2ab52f5bc58d1041276efde37de09580de5702adf59b622ca56eeb525aa",
+    "05e646bf9cd2088eb2b2b44c9f940191666eb878b2c44f6041e9dedabc5ca5ef",
+    "ec2489f2639175fb6f6cd1ccdc38e44624ec5289df98e7862c2b3f71e4b4b445",
+    "dfbe447786a54cac60116e487e0645be417b1590f69e646ad072c60390ca68b9",
+    "ceb4db19b880110bdf5ea3db08a46314a6bca09b408676c001beaae2aabc66c0",
+    "b5deeb2ae9eda02401352ae72d095a9813515d6835e76cbe5b44c107d2d76fcb",
+    "2d05fd9dafc174977be9b26ca5b4c1c4f32f1b1911535970d2b59f1f5fd3a17b",
+    "b028d231fb77474bbb49a7905ca31ad616e09304c63fcddbf70dfd37ab037ac3",
+    "5fc0e861dc8fa11b6970983b275ffa0b30d70b1b250c6e32b411a76c8bae7da1",
+    "f982186095dc19563a70346416749cf397525b3f0f81f8967b74901f20609e66",
+    "f1df383ada02e1873eefa636e4c8291f51eca64bc167fb9486805a1b38ddab6f",
+    "5f97a5c8f2cda96fe71eaddeec873b617fea1dbe0d9e86bba2ddeebc6e7df043",
+    "215ecba3a9c72625c018ee35e58986e3d7949b59e5ec64e33224d73b67d53b57",
+    "ceeba6a606b70309eebedf1386b41b832d54a72803fb32ddfb6a938d9d7811b9",
+    "7977c42c73c00a7c1d41916658dc94269a42c1639c1e3e030d2f5109f388b60c",
+    "a5bef1df20eea5014bf46c093ee818589c78ecfee50dafb6b43c6b9e34f03af1",
+    "8b614568c3d6853b22e5b21819a528cef8a0e55112c6d31f95144bed62911dca",
+    "8beacf3682c82ddbcebdf2ab9e86d9f1e068d258455f35c83109fe67a794de75",
+    "ef99495a01f0f6819a45e887ac98e8ce0404a5d2ce06b018896876f2924c0bd3",
+    "2fde75c2f88de35eda75797fb0c8cb8e7dc32618fab28957ebad2b75d43db788",
+    "f21a6b7d990b7fab2e6dbb24ca261ee7747fe1a433c2b4e533cdd48813b0da61",
+    "312a369e50f2f54b8ea641a6f3efda4b2a5e278ec332b2df9533468d5c5ba6f1",
+    "eb680a1dc4278d359b38df45bdcf4f2e5d0d547075cc0825e6e494f3d6d6457b",
+    "58292cdd56f94604fc361218cc6274dba37f522d5e8237282c5ebcc6135b3190",
+    "df46c2ea27e8c31aceb77dfd9573ea7f1b1afeb81b7a18a409c72fafc0e63149",
+    "6f50e6fca6c224d92fe9e130f45ee37b641d4662e777fe2a1a9daddbd05e9721",
+    "6867f966dd82edb245569198b7a0482fba97c772d5546dee5da566a48e72317f",
+    "d44141b7c73c530f20a87562c5d76b7c0992a009eeef339d92d038616ea60b90",
+    "e3c83324916c12f92a2675e3351fafa2b60560b4f0bb5c455b4f8bc8d2634523",
+    "fbb5c53be50d4d7b4abaa2f0b9f8a746d6592e5785e7eb9bff5875365a47a922",
+    "a6e1dd777cc517eec6271ab2aed94cc6071706f44758c8fa2cabf90b73dc606e",
+    "1ec8489a7bd55a101e53ca7aec2e03e655ec2a2e10f86054f0ea08f3d890de20",
+    "a62dcc5521985cdc705950b35b8931a6d7968b7104c67718138628e7a69ee047",
+    "c964db3167069ae4c9c92be667cb1e6dd3938e3560ef0aab5c4f1af99b4ef395",
+    "3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025",
+    "a74f6bf9d7fd0c286523a97355b9cc5f7abc8b8dc81acc6c89f6e173d5ccae30",
+    "a4c972e58897ee4cff727cbc361eeba06fc95eeb55b0206e2c37ec437ab0d62f",
+    "cc299681dbcf4f4fbd4e25e974fc4e2debde6d9574de65a7e9213e8e576f050a",
+    "f14b64448e37b9e76dbd666dc4e61340e3c796d43d5606e3463c34c279b72784",
+    "e480c694c2eb6dfaed87af7f923b3ce4eb897b54db60ad252e5bc505b128158e",
+    "e7d115af3a00b470c7d7f2c0edb8b7782e8e3983acce39b2ecd442781d4f6a22",
+    "2f1e5eaba42453cf7ee05678a6f1f6e75ecce943289009ed7171d75c3020992b",
+    "6f94c009e41416e13d7b3a81e3c8c17612bc93ce3915c1194f4d9f1ad3f91c55",
+    "44724315b4789b0ec3e2680d1ccf2163b8b8b4bc226bdebfaf1cd2037f9e5254",
+    "60ecbda0b16de6b291b667eb270e74c1ae944c587e118e1b8fa4e4e5ac7830f5",
+    "906476fa962019b3d11c2578a049ac0819fcbb36a0a6fa9ee938a724185e1f5d",
+    "0ebdca6977c6f98969da826033a52b23bfc9603fa729d24980b18838e8690473",
+    "e37f32c8447653d5eadb3eeca191514d2c6f13ea40654606de2d0f8dbaf9dfc4",
+    "1c3b9d2056c22a026be3e90161823cc987b6bed6990e5b319effe8ab5d081244",
+    "efc6f75a399a1996ee9e28d1122bdab839e221091c8117f5fdac2e4f279abb20",
+    "2e7b8dea68be3a0c208425759421b5b93e6efeae8b0e1770ae9bf292a1c509ab",
+    "362c161835a0be047bf8926391dbc20678f988081feb2984df44332147f4bb0b",
+    "ae644cc71174bc0508a7a2cb1dfe928f781a33f67bfee3591c1fa79263db37fe",
+    "f6bd661e78f65cc103088ab7f8f654c74eb7bab6f5f9ac260441c014f6c2423c",
+    "5628392120bb8248791b552f5ecd5969a9fb91be9bea5568ce43dba978fe0458",
+    "9431d61bc5db9b378ae944246de80004368770e4b343c16289368ff06267a989",
+    "695865c49001f0082d9d29204146f94b492fb5cd3dcfbef1c5a057b1989667b8",
+    "c07e7c036057da277d98c27194d5dc0d255e6ad816403129033c68a8746e1da1",
+    "6ef7e0f1d1348b676b0d0901d0a533f33fc01992204f583fbdcc08f7ec594e08",
+    "573f05f7ca73d83c19c923570230b013ba62efa509891dad28f15ed22725110f",
+    "9330be377defb51f60526f32bd6d7c54115d7606b6a77f1764410749eb2c7eb5",
+    "fa179cc91f57baf7200e075cd7e540f241052e89c3b04ea18143a15f7fec59ee",
+    "01ce8960cbd5bdc93f36057f8ac29250cddfc6d656e381f11f66949e230759a7",
+    "95241a151339743d1027860c8497db0203a31a8a7ba99a4bf7c5db66d0ba8c15",
+    "3bce2b7fb53f252a5c69038aca3a7611e8b42f0d0cd8d55a69fd823ca6d94159",
+    "852bbf66806d4099bd9a66bbb1c631960c459bab9c84a929e96124a8494c6bb6",
+    "75745f36bac02a5f0a7f8283aeb2911e897ac305ac72f024f0e03d027e6c2b3e",
+    "c8f02059694a18d57768b1f513abc66e1f0e8457aa6f2ae2a37b6af2e886671c",
+    "aab5d52754d485a00ae99c11413bc273ad1418edcc01c0670c4e439c5fc6dbe9",
+    "a605f82114962ec36cba2c0f7f1cd30327a4eab8761f969f9f1847b68b4c7638",
+    "6c413b7ff8adee03065546d9cc0405545afca9fccee25c34ba411dd9d31b724f",
+    "84759fd20e3e270cdbb107bfd0e7973d884bc4f24b71c84aaf786ea9b128c306",
+    "787060a098942daab6e9e4bcaffb1bf5c01cf6edf26a4eb2d20dec46ef92dc42",
+    "c6935b69282bec100a8319730039f2cc49fe9ccd92b15524312b9a4afb78e137",
+    "07ad9b263e6c4389a52c6190b6347db3abf2001f2eef42d0c15a7865fd15a970",
+    "e2e9f19176b9303f703533a7ecc75a04644e344e96fb3aae2142f207a9167cc4",
+    "f3117e46c5ccbeb8e4cc28047a6e40f2174f34e39859767d86e3eca1919c9ce4",
+    "e6d5c220c5e89dbde2c95476a0acce1103eeb61d205b31f315f59916eaa065be",
+    "3453fb8aa271fcac60fef4029914fa3de84a781355f639e28a29835607aaa5fd",
+    "d93569505d9d996e525d7aa75935f594f1ecc68874333d8ed4920073e3eb1270",
+    "3913bbeb8ffcd634712d5472abbfaa657dc97bc14776a0c29ef1d43e4f16ea1f",
+    "6fae880b529e7278d7cae08775200e7747ca8b14b931f173fbbeba97244dc3f4",
+    "53dadb376f8bfd4959c359f1bac8e471e73669e7dd5fb2409de9c90b21f9cc25",
+    "15ad4c073f933facaa578c14ef8d253698df757b8c8554f595f2d1c42d0d05b6",
+    "6da73583078e483140355c881616ad73a3ffa5cdb6e5ba678824d5d14a32800f",
+    "90eea591956bc51bb2402081b4f1bdd80a27131aa6bf641c17df5c1ad27cc100",
+    "35656cd3d75db67278399ed8fdffb5c222185bb6ae94492005112f2708d5e71a",
+    "d9dc286fc1d2fa4e7c497bcab4379111e5d4b4761a115166e2a758034f028d43",
+    "e8927865ab6f975a1fd6fefb91a00aca94bdcb581e78eb69fc0528d1b9867ca3",
+    "0392f5cc7a26f3b27a8ffd2b470fd06ed2ce6551bb992cfc0a16d3eb3157570f",
+    "99fd276056b680ef210cdccfb2e0af62c1c4e43289324ed8abbed14caed9ad3b"
+  ]
+}

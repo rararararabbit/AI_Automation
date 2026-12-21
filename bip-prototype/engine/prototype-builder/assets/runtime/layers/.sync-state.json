@@ -1,0 +1,19 @@
+{
+  "stampedAt": "2026-09-07T15:35:31.820Z",
+  "sources": {
+    "bip-tailwind/ref/00-index.md": "215f2af8b0b2",
+    "bip-tailwind/ref/10-global-ui-ue.md": "82250fe298d5",
+    "bip-tailwind/ref/20-list-page.md": "1835fab22633",
+    "bip-tailwind/ref/21-detail-edit-page.md": "a9ada1bef112",
+    "bip-tailwind/ref/22-workbench-shell.md": "047443aca7d6",
+    "bip-tailwind/ref/23-workbench-home.md": "cd66fae41867",
+    "bip-tailwind/ref/24-left-tree-right-table.md": "454ea910f6a9",
+    "bip-tailwind/ref/30-validation.md": "c99205d9e0ea",
+    "bip-tailwind/ref/40-creative-handoff.md": "c4132e03e741",
+    "bip-tailwind/tokens.json": "6b78dc7599ab",
+    "bip-tailwind/EXCEPTIONS.md": "988d54075acc",
+    "bip-tailwind/INTERACTION_MATRIX.md": "3a5405398a8c",
+    "bip-tailwind/CREATIVE_HANDOFF.md": "c4132e03e741",
+    "bip-tailwind/SPEC.md": "93a70e5044d1"
+  }
+}

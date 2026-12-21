@@ -1,0 +1,68 @@
+{
+  "layer": "developer",
+  "title": "构建层",
+  "answers": "怎么造出来",
+  "producesDeliverable": false,
+  "entry": "layers/developer/README.md",
+  "writableBy": [
+    "Skill 开发者",
+    "模板维护者"
+  ],
+  "sources": {
+    "present": [
+      "bip-tailwind/scripts/build.mjs",
+      "bip-tailwind/scripts/pre-build-checklist.mjs",
+      "bip-tailwind/scripts/resolve-requirement-doc.mjs",
+      "bip-tailwind/scripts/build-tokens.mjs",
+      "bip-tailwind/scripts/build-workbench.mjs",
+      "bip-tailwind/scripts/build-approval.mjs",
+      "bip-tailwind/scripts/render.mjs",
+      "bip-tailwind/scripts/paths.mjs",
+      "bip-tailwind/component-map.json",
+      "bip-tailwind/scripts/business-instance.mjs",
+      "bip-tailwind/scripts/build-inputs.mjs",
+      "scripts/review-production.mjs",
+      "bip-tailwind/INSTANCE-CONTRACT.md",
+      "mobile-tailwind/scripts/build.mjs",
+      "mobile-tailwind/scripts/instance.mjs",
+      "mobile-tailwind/INSTANCE-CONTRACT.md",
+      "bip-tailwind/scripts/workbench-instance.mjs",
+      "scripts/requirement-plan.mjs",
+      "scripts/produce.mjs",
+      "scripts/memory.mjs",
+      "scripts/memory/store.mjs",
+      "bip-tailwind/scripts/composition.mjs",
+      "bip-tailwind/src/js/composition.js",
+      "bip-tailwind/src/css/composition.css",
+      "references/production-workflow.md"
+    ],
+    "missing": []
+  },
+  "dirs": {
+    "present": [
+      "bip-tailwind/templates",
+      "bip-tailwind/specs",
+      "bip-tailwind/src",
+      "bip-tailwind/layouts",
+      "bip-tailwind/assets",
+      "bip-tailwind/data",
+      "design-intelligence/scripts"
+    ],
+    "missing": []
+  },
+  "contract": {
+    "upstream": "master",
+    "downstream": "user",
+    "contractFile": "bip-tailwind/SPEC.md"
+  },
+  "counts": {
+    "bip-tailwind/templates": 16,
+    "bip-tailwind/specs": 24,
+    "bip-tailwind/src": 22,
+    "bip-tailwind/layouts": 4,
+    "bip-tailwind/assets": 3,
+    "bip-tailwind/data": 1,
+    "design-intelligence/scripts": 6
+  },
+  "pathBasis": "路径口径：`bip-tailwind/**` 由 BIP Web Pack 自带（packs/bip-web/runtime/bip-tailwind），其余条目仍在 runtime 挂载（assets/runtime）；layers/sync-check.mjs 按这个口径解析。"
+}

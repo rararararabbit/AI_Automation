@@ -1,0 +1,106 @@
+{
+  "version": "1.0.0",
+  "distribution": [
+    "mobile-tailwind/src",
+    "mobile-tailwind/assets",
+    "mobile-tailwind/workbench"
+  ],
+  "groups": [
+    {
+      "id": "mobile-detail-browse-source-assets",
+      "paths": [
+        "mobile-tailwind/src/img/detail-browse/**",
+        "mobile-tailwind/assets/img/detail-browse/**"
+      ],
+      "origin": "用户指定的标准移动销售发票详情浏览页；原始图片及装饰 SVG，来源与摘要见 mobile-tailwind/references/detail-browse-source.json",
+      "licence": "原页未声明",
+      "review": "required",
+      "usedFor": "移动端详情浏览态模板离线预览",
+      "inlinedInto": [
+        "移动离线交付 assets/img/detail-browse/**"
+      ]
+    },
+    {
+      "id": "mobile-detail-flow-browse-source-assets",
+      "paths": [
+        "mobile-tailwind/src/img/detail-flow-browse/**",
+        "mobile-tailwind/assets/img/detail-flow-browse/**"
+      ],
+      "origin": "用户指定的标准移动销售订单流式浏览页；来源和摘要见 mobile-tailwind/references/detail-flow-browse-source.json",
+      "licence": "原页未声明",
+      "review": "required",
+      "usedFor": "流式布局详情-浏览态离线示例",
+      "inlinedInto": [
+        "移动离线交付 assets/img/detail-flow-browse/**"
+      ]
+    },
+    {
+      "id": "mobile-attachment-source-assets",
+      "paths": [
+        "mobile-tailwind/src/img/attachments/**",
+        "mobile-tailwind/assets/img/attachments/**"
+      ],
+      "origin": "用户指定订单原页附件入口的原始 PNG；来源和摘要见 mobile-tailwind/references/attachments-source.json",
+      "licence": "原页未声明",
+      "review": "required",
+      "usedFor": "标准单据附件组件添加入口",
+      "inlinedInto": [
+        "移动离线交付 assets/img/attachments/**"
+      ]
+    },
+    {
+      "id": "mobile-purchase-editor-source-icons",
+      "paths": [
+        "mobile-tailwind/src/img/icons.svg",
+        "mobile-tailwind/assets/img/icons.svg"
+      ],
+      "origin": "用户指定新增采购订单主页面、供应商参照和物料选择页的SVG图标；标准导航沿用项目原件。来源见 mobile-tailwind/references/detail-edit-source.json",
+      "licence": "原页未声明",
+      "review": "required",
+      "usedFor": "标准单据编辑公共图标",
+      "inlinedInto": [
+        "移动离线交付 assets/img/icons.svg"
+      ]
+    },
+    {
+      "id": "mobile-purchase-editor-source-assets",
+      "paths": [
+        "mobile-tailwind/src/img/detail-edit/**",
+        "mobile-tailwind/assets/img/detail-edit/**"
+      ],
+      "origin": "用户指定新增采购订单页；明细缺省图为原始内联SVG，拿铁为原页可见56x56图片截取，来源见 mobile-tailwind/references/detail-edit-source.json",
+      "licence": "原页未声明",
+      "review": "required",
+      "usedFor": "标准编辑页与物料选择本地预览",
+      "inlinedInto": [
+        "移动离线交付 assets/img/detail-edit/**"
+      ]
+    },
+    {
+      "id": "mobile-workbench-backgrounds",
+      "paths": [
+        "mobile-tailwind/workbench/media/**"
+      ],
+      "origin": "沿用仓库 packs/bip-web 的便携工作台 MasterGo 装饰背景，四张图片为本地离线副本",
+      "licence": "原工作台素材清单登记",
+      "review": "required",
+      "usedFor": "移动工作台各页签装饰背景",
+      "inlinedInto": [
+        "移动离线交付 assets/workbench/media/**"
+      ]
+    }
+  ],
+  "note": "移动运行闭包的第三方和上游素材按 groups 登记；许可信息仅记录原件声明。",
+  "coverage": {
+    "ownedPrefixes": [
+      "runtime/",
+      "lib/",
+      "commands/",
+      "references/",
+      "README.md",
+      "yondesign-pack.json",
+      "yondesign-artefact.json"
+    ],
+    "note": "以下路径是本仓库自己写并持有的文件，不需要第三方许可条目；除此之外的随包文件都必须被上面某个许可组覆盖。"
+  }
+}

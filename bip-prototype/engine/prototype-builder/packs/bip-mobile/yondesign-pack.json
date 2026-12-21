@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "yondesign.pack/v1",
+  "id": "bip-mobile",
+  "version": "0.1.0",
+  "coreApi": "^0.1.0",
+  "displayName": "BIP Mobile Pack（原生移动标准范围）",
+  "maturity": "experimental",
+  "requires": {
+    "programs": ["node", "bash", "python3"],
+    "node": ">=22",
+    "artefacts": [
+      { "id": "pack-sdk", "versionRange": "^0.1.0", "path": "packages/pack-sdk", "reason": "commands/serve.mjs 用它的 serve() 与 install-root 解析本安装内的声明制品" },
+      { "id": "bip-support", "versionRange": "^0.1.0", "path": "packages/bip-support", "reason": "构建编排 produce、能力实现 pack-service/pack-legacy、写边界判定与许可扫描都在该制品里；本包只声明移动产品事实" }
+    ]
+  },
+  "adapters": [{ "id": "tailwind-static-mobile", "version": "0.1.0", "note": "包装 packs/bip-mobile/runtime 内的移动构建器与 verify-mobile.sh，不改其内部实现" }],
+  "defaultAdapter": "tailwind-static-mobile",
+  "capabilities": {
+    "catalog": { "command": ["node", "./commands/serve.mjs"], "timeoutMs": 120000 },
+    "adapt": { "command": ["node", "./commands/serve.mjs"], "timeoutMs": 300000 },
+    "generate": { "command": ["node", "./commands/serve.mjs"], "timeoutMs": 600000 },
+    "validate": { "command": ["node", "./commands/serve.mjs"], "timeoutMs": 900000 },
+    "preview": { "command": ["node", "./commands/serve.mjs"], "timeoutMs": 900000 }
+  },
+  "design": {
+    "executionModes": ["conform"]
+  },
+  "docs": "README.md"
+}

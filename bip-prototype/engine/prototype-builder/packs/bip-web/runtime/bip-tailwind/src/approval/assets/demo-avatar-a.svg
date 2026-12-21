@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="合成演示头像">
+<title>合成演示头像（非真实人物）</title>
+<rect width="64" height="64" rx="8" fill="#dbe7f5"/>
+<circle cx="32" cy="25" r="11" fill="#8fb3dd"/>
+<path d="M10 60c2-13 11-19 22-19s20 6 22 19z" fill="#8fb3dd"/>
+<path d="M24 22c2-4 6-6 10-5" stroke="#3f6087" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="49" cy="14" r="6" fill="#3f6087"/>
+<text x="49" y="17" font-family="system-ui,sans-serif" font-size="7" fill="#fff" text-anchor="middle">演</text>
+</svg>

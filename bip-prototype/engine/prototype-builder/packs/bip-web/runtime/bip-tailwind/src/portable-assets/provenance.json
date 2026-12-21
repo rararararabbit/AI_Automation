@@ -1,0 +1,500 @@
+[
+  {
+    "path": "src/return-arrow.png",
+    "source": "workspace-template/preview-app/src/assets/images/return-arrow.png",
+    "sha256": "d73d8e0d209c9409ad8c9395d2c0b33afecc60e93e36f44770f03638e59d3c66"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/topbar/logo-menu-mark.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/topbar/logo-menu-mark.svg",
+    "sha256": "1ec8489a7bd55a101e53ca7aec2e03e655ec2a2e10f86054f0ea08f3d890de20"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/topbar/bip-logo.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/topbar/bip-logo.png",
+    "sha256": "a6e1dd777cc517eec6271ab2aed94cc6071706f44758c8fa2cabf90b73dc606e"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_a1.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a1.svg",
+    "sha256": "6c413b7ff8adee03065546d9cc0405545afca9fccee25c34ba411dd9d31b724f"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_a2.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a2.svg",
+    "sha256": "84759fd20e3e270cdbb107bfd0e7973d884bc4f24b71c84aaf786ea9b128c306"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_a3.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a3.svg",
+    "sha256": "787060a098942daab6e9e4bcaffb1bf5c01cf6edf26a4eb2d20dec46ef92dc42"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_a4.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a4.svg",
+    "sha256": "c6935b69282bec100a8319730039f2cc49fe9ccd92b15524312b9a4afb78e137"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_b1.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b1.svg",
+    "sha256": "07ad9b263e6c4389a52c6190b6347db3abf2001f2eef42d0c15a7865fd15a970"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_b2.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b2.svg",
+    "sha256": "e2e9f19176b9303f703533a7ecc75a04644e344e96fb3aae2142f207a9167cc4"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_b3.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b3.svg",
+    "sha256": "f3117e46c5ccbeb8e4cc28047a6e40f2174f34e39859767d86e3eca1919c9ce4"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_b4.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b4.svg",
+    "sha256": "e6d5c220c5e89dbde2c95476a0acce1103eeb61d205b31f315f59916eaa065be"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_c1.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c1.svg",
+    "sha256": "3453fb8aa271fcac60fef4029914fa3de84a781355f639e28a29835607aaa5fd"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_c2.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c2.svg",
+    "sha256": "d93569505d9d996e525d7aa75935f594f1ecc68874333d8ed4920073e3eb1270"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_c3.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c3.svg",
+    "sha256": "3913bbeb8ffcd634712d5472abbfaa657dc97bc14776a0c29ef1d43e4f16ea1f"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_c4.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c4.svg",
+    "sha256": "6fae880b529e7278d7cae08775200e7747ca8b14b931f173fbbeba97244dc3f4"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_d1.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d1.svg",
+    "sha256": "53dadb376f8bfd4959c359f1bac8e471e73669e7dd5fb2409de9c90b21f9cc25"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_d2.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d2.svg",
+    "sha256": "15ad4c073f933facaa578c14ef8d253698df757b8c8554f595f2d1c42d0d05b6"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_d3.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d3.svg",
+    "sha256": "6da73583078e483140355c881616ad73a3ffa5cdb6e5ba678824d5d14a32800f"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/ty/ty_d4.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d4.svg",
+    "sha256": "90eea591956bc51bb2402081b4f1bdd80a27131aa6bf641c17df5c1ad27cc100"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/rail-service-icon.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/rail-service-icon.png",
+    "sha256": "362c161835a0be047bf8926391dbc20678f988081feb2984df44332147f4bb0b"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/my-common.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/my-common.svg",
+    "sha256": "f14b64448e37b9e76dbd666dc4e61340e3c796d43d5606e3463c34c279b72784"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/scene-menu/code.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/code.png",
+    "sha256": "573f05f7ca73d83c19c923570230b013ba62efa509891dad28f15ed22725110f"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/scene-menu/document.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/document.png",
+    "sha256": "9330be377defb51f60526f32bd6d7c54115d7606b6a77f1764410749eb2c7eb5"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/scene-menu/integration.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/integration.png",
+    "sha256": "fa179cc91f57baf7200e075cd7e540f241052e89c3b04ea18143a15f7fec59ee"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/scene-menu/kanban.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/kanban.png",
+    "sha256": "01ce8960cbd5bdc93f36057f8ac29250cddfc6d656e381f11f66949e230759a7"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/scene-menu/analysis.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/analysis.png",
+    "sha256": "6ef7e0f1d1348b676b0d0901d0a533f33fc01992204f583fbdcc08f7ec594e08"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/scene-menu/paas.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/paas.png",
+    "sha256": "95241a151339743d1027860c8497db0203a31a8a7ba99a4bf7c5db66d0ba8c15"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/right-tools/right-tool-1.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-1.svg",
+    "sha256": "f6bd661e78f65cc103088ab7f8f654c74eb7bab6f5f9ac260441c014f6c2423c"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/right-tools/right-tool-2.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-2.svg",
+    "sha256": "5628392120bb8248791b552f5ecd5969a9fb91be9bea5568ce43dba978fe0458"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/right-tools/right-tool-3.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-3.svg",
+    "sha256": "9431d61bc5db9b378ae944246de80004368770e4b343c16289368ff06267a989"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/right-tools/right-tool-4.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-4.svg",
+    "sha256": "695865c49001f0082d9d29204146f94b492fb5cd3dcfbef1c5a057b1989667b8"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/right-tools/right-tool-5.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-5.png",
+    "sha256": "c07e7c036057da277d98c27194d5dc0d255e6ad816403129033c68a8746e1da1"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/card-header-icons/add.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/add.svg",
+    "sha256": "0ff752e4e74c4db115d69b3e9e78b62329f4c0d30caef72a6674277ad57bd1e3"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/card-header-icons/enter-detail.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/enter-detail.svg",
+    "sha256": "72c9b2ab52f5bc58d1041276efde37de09580de5702adf59b622ca56eeb525aa"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/card-header-icons/filter.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/filter.svg",
+    "sha256": "05e646bf9cd2088eb2b2b44c9f940191666eb878b2c44f6041e9dedabc5ca5ef"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/card-header-icons/refresh.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/refresh.svg",
+    "sha256": "dfbe447786a54cac60116e487e0645be417b1590f69e646ad072c60390ca68b9"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/card-header-icons/maximize.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/maximize.svg",
+    "sha256": "ec2489f2639175fb6f6cd1ccdc38e44624ec5289df98e7862c2b3f71e4b4b445"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/tab-actions/query-expand.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/tab-actions/query-expand.svg",
+    "sha256": "94a5574687956a75fd5ff6611b09e7b56eb8f58cbc0c0cbfef034f7b9139a519"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/tab-actions/collapse.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/tab-actions/collapse.svg",
+    "sha256": "a28c66aa2076a646da0bb239f0a605dd7b87cbf02bbf7591495fc372f3b8bf24"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/tab-actions/fullscreen.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/tab-actions/fullscreen.svg",
+    "sha256": "06b6a09968a3b1403445850557ea40127d17349ac92b3512180ca52b7660bab9"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/top-tools/help.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/top-tools/help.svg",
+    "sha256": "722b009a403e40cffb0b3dc02ad5641e369a028a89197a2b79d3749d50f68c44"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/top-tools/date.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/top-tools/date.svg",
+    "sha256": "f54038cd86e076926efc6e0dad9b4c2b7a1c8d6b3f093a4d511c0249086c1f69"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/top-tools/support.svg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/top-tools/support.svg",
+    "sha256": "97b936bb1bfb217f6d3f2d30043aa7aba4cdec87fffd014279f01309186c46ba"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/message-tile/demo-avatar-a.svg",
+    "source": "synthetic: 本包生成的合成头像",
+    "sha256": "3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025",
+    "license": "内置演示素材（合成，无第三方来源）",
+    "origin": "synthetic"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/message-tile/待办任务-圆角.svg",
+    "source": "workspace-template/preview-app/src/components/message-tile-simple-light/assets/待办任务-圆角.svg",
+    "sha256": "a4c972e58897ee4cff727cbc361eeba06fc95eeb55b0206e2c37ec437ab0d62f"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/message-tile/工作通知-圆角.svg",
+    "source": "workspace-template/preview-app/src/components/message-tile-simple-light/assets/工作通知-圆角.svg",
+    "sha256": "a74f6bf9d7fd0c286523a97355b9cc5f7abc8b8dc81acc6c89f6e173d5ccae30"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/message-tile/预警通知-圆角.svg",
+    "source": "workspace-template/preview-app/src/components/message-tile-simple-light/assets/预警通知-圆角.svg",
+    "sha256": "cc299681dbcf4f4fbd4e25e974fc4e2debde6d9574de65a7e9213e8e576f050a"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/shared/noData.png",
+    "source": "workspace-template/preview-app/.npm-offline-cache/tarballs/tinper__next-ui-15.13.0.tgz!/package/es/wui-empty/src/images/noData.png",
+    "sha256": "277788da3e41ea7d2930aaee873003fc1800d596d134473e6c0925604d5c826e"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/frame/document-frame-background.jpg",
+    "source": "workspace-template/preview-app/src/components/preview-frame/assets/document-frame-background.jpg",
+    "sha256": "eb680a1dc4278d359b38df45bdcf4f2e5d0d547075cc0825e6e494f3d6d6457b",
+    "bytes": 345302,
+    "transformation": {
+      "kind": "jpeg-progressive",
+      "originalLocalPath": "src/portable-assets/assets/workbench/frame/document-frame-background.jpg",
+      "originalLocalSha256": "d4a916663807ef83684c789851de74d0e383e0992ae546915287c3e9ba539a56",
+      "originalLocalBytes": 496757,
+      "decodedRGBASha256": "d60f5a1755a590273d7d475266120f38f633c0a265b0097d1afca8463d5cae91",
+      "decodedRGBAIdentical": true,
+      "browserVisualStatus": "BROWSER_SCREENSHOT_IDENTICAL_AT_1X_AND_HALF",
+      "metadata": "Original PNG ancillary chunks preserved byte-for-byte or jpegtran -copy all",
+      "sourceColorMetadata": {}
+    }
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/rail/light-background.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/rail/light-background.png",
+    "sha256": "ae644cc71174bc0508a7a2cb1dfe928f781a33f67bfee3591c1fa79263db37fe"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/workbench-head-bg.jpg",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/workbench-head-bg.jpg",
+    "sha256": "a62dcc5521985cdc705950b35b8931a6d7968b7104c67718138628e7a69ee047"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/main-bg.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/main-bg.png",
+    "sha256": "6f50e6fca6c224d92fe9e130f45ee37b641d4662e777fe2a1a9daddbd05e9721"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/card-bg.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/card-bg.png",
+    "sha256": "58292cdd56f94604fc361218cc6274dba37f522d5e8237282c5ebcc6135b3190",
+    "bytes": 21213,
+    "transformation": {
+      "kind": "png-optimized",
+      "originalLocalPath": "src/portable-assets/assets/workbench/mastergo/card-bg.png",
+      "originalLocalSha256": "1c347e549b0c47b6c80c508668e7eba05bf585063ce7920f06579543a659bc0a",
+      "originalLocalBytes": 23801,
+      "decodedRGBASha256": "2688d72e1ca7a8aa9f95af907f8deef99c699b2bb58264c84e01725512991b35",
+      "decodedRGBAIdentical": true,
+      "browserVisualStatus": "BROWSER_SCREENSHOT_IDENTICAL_AT_1X_AND_HALF",
+      "metadata": "Original PNG ancillary chunks preserved byte-for-byte or jpegtran -copy all",
+      "sourceColorMetadata": {}
+    },
+    "deduplicatedSources": [
+      {
+        "originalPath": "src/portable-assets/assets/workbench/message-tile/summary-card-bg.png",
+        "source": "workspace-template/preview-app/src/components/message-tile-simple-light/assets/summary-card-bg.png",
+        "originalSha256": "1c347e549b0c47b6c80c508668e7eba05bf585063ce7920f06579543a659bc0a",
+        "originalBytes": 23801
+      }
+    ]
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/service-collab-bg.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/service-collab-bg.png",
+    "sha256": "d44141b7c73c530f20a87562c5d76b7c0992a009eeef339d92d038616ea60b90"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/service-finance-bg.webp",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/service-finance-bg.png",
+    "sha256": "e3c83324916c12f92a2675e3351fafa2b60560b4f0bb5c455b4f8bc8d2634523",
+    "previousRecordedSha256": "7cd38c85726d95d524f62f5f8b1d81b781f3bae25a1cff2f7418cc8da86ea095",
+    "bytes": 133436,
+    "transformation": {
+      "kind": {
+        "format": "WEBP",
+        "lossless": true,
+        "quality": 100,
+        "method": 6,
+        "exact": true
+      },
+      "originalLocalPath": "src/portable-assets/assets/workbench/mastergo/service-finance-bg.png",
+      "originalLocalSha256": "5c2297d4431ff7def0d7fe3375009f7a8d65b1d7f4e9115527d458fd5c5e465e",
+      "originalLocalBytes": 369927,
+      "decodedRGBASha256": "a5b6f65c33acff0e9476f02d400e2cd7b720269b5096f592a2c1a34d7be4f689",
+      "decodedRGBAIdentical": true,
+      "browserVisualStatus": "BROWSER_ALPHA_ROUNDING_MAX_2",
+      "metadata": {},
+      "sourceColorMetadata": {}
+    }
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/service-assets-bg.png",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/service-assets-bg.png",
+    "sha256": "6867f966dd82edb245569198b7a0482fba97c772d5546dee5da566a48e72317f"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/help-card-bg.webp",
+    "source": "workspace-template/preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/help-card-bg.png",
+    "sha256": "df46c2ea27e8c31aceb77dfd9573ea7f1b1afeb81b7a18a409c72fafc0e63149",
+    "bytes": 77870,
+    "transformation": {
+      "kind": {
+        "format": "WEBP",
+        "lossless": true,
+        "quality": 100,
+        "method": 6,
+        "exact": true
+      },
+      "originalLocalPath": "src/portable-assets/assets/workbench/mastergo/help-card-bg.png",
+      "originalLocalSha256": "a7d3d31d20e1a02aa6bd97e23953f4fe5c7cdbed1b757899b4551fc89cddb05f",
+      "originalLocalBytes": 305799,
+      "decodedRGBASha256": "d1191d3e2f059074f1747025845d91381454381dfc665a3b7621af6dc302a607",
+      "decodedRGBAIdentical": true,
+      "browserVisualStatus": "BROWSER_ALPHA_ROUNDING_MAX_2",
+      "metadata": {},
+      "sourceColorMetadata": {}
+    }
+  },
+  {
+    "path": "src/approval/assets/icon-view-flowchart.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-view-flowchart.svg",
+    "sha256": "aaef65601f25d11f4b803c33b697d03c1530e802da59f6cd1af69e11fbb41d80"
+  },
+  {
+    "path": "src/approval/assets/AI标识.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/AI标识.svg",
+    "sha256": "d92f47d541093b950b37b9b06bbc2ff2f20583171ff88a45330681d576e0021b"
+  },
+  {
+    "path": "src/approval/assets/icon-common-phrase.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-common-phrase.svg",
+    "sha256": "51a0128424e91181153b0c353eb187b55db9d49637acec2f03b9b051f39a916a"
+  },
+  {
+    "path": "src/approval/assets/icon-cloud-signature.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-cloud-signature.svg",
+    "sha256": "96df6a16cd6a2a1bee12c37fdeff437ee0eed8ee6fce1b6bc033c8d126cf3d1a"
+  },
+  {
+    "path": "src/approval/assets/icon-fold-arrow-expanded.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-fold-arrow-expanded.svg",
+    "sha256": "2497bab847884955ac237dae18b066b1c53dd8c8b8cdfe5b97044b8befd66365"
+  },
+  {
+    "path": "src/approval/assets/icon-fold-arrow-collapsed.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-fold-arrow-collapsed.svg",
+    "sha256": "82aaef810ec96e4db55239688adf3bdd04dfb09b7f1a2c412cc68808487fad93"
+  },
+  {
+    "path": "src/approval/assets/智能审核结果.png",
+    "source": "workspace-template/preview-app/src/components/approval/assets/智能审核结果.png",
+    "sha256": "1a24ac41b44f5ff1f795763858da118225fa35d21391b36785e0a09daf54a2ea",
+    "bytes": 80674,
+    "transformation": {
+      "kind": "png-optimized",
+      "originalLocalPath": "src/approval/assets/智能审核结果.png",
+      "originalLocalSha256": "7655515637ecb1eac8ec9c1f1dd47633f3248e2923d471e5a4939c82f60882aa",
+      "originalLocalBytes": 82684,
+      "decodedRGBASha256": "3c7ea1cdda41f9336947b823b091a6fee52d7417d4d4c90991f6d5ed05011f8b",
+      "decodedRGBAIdentical": true,
+      "browserVisualStatus": "BROWSER_SCREENSHOT_IDENTICAL_AT_1X_AND_HALF",
+      "metadata": "Original PNG ancillary chunks preserved byte-for-byte or jpegtran -copy all",
+      "sourceColorMetadata": {}
+    }
+  },
+  {
+    "path": "src/approval/assets/icon-pending-new.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-pending-new.svg",
+    "sha256": "d661c9e462550e08b66e79087ef165d26ebbd62a7665815d95651fc5235c48a4"
+  },
+  {
+    "path": "src/approval/assets/icon-pass-new.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-pass-new.svg",
+    "sha256": "b4db44aa0b0191d655ec4683d455f72a490d99d22cd7066be456aa560ae21f09"
+  },
+  {
+    "path": "src/approval/assets/icon-approval-attachment.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-approval-attachment.svg",
+    "sha256": "895429924e632554df7238d6f0308c8be65d4edc14239d5a1bdaa7fc40b48f86"
+  },
+  {
+    "path": "src/approval/assets/icon-approval-chat.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-approval-chat.svg",
+    "sha256": "7b235aa3265d83598bcede07a76fa6f0cfc4146b1365206207494ee85b0892d1"
+  },
+  {
+    "path": "src/approval/assets/icon-approval-comment.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-approval-comment.svg",
+    "sha256": "b5b08a8201bdd3e710fcab8ccdeb25ddd0e336a2705c029bff948298991e0b74"
+  },
+  {
+    "path": "src/approval/assets/工作流开始环节.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/工作流开始环节.svg",
+    "sha256": "a0375655be2f3af666fce2218e467259fe434fbc08731053373f80b44286cec3"
+  },
+  {
+    "path": "src/approval/assets/icon-approval-stage-new.svg",
+    "source": "workspace-template/preview-app/src/components/approval/assets/icon-approval-stage-new.svg",
+    "sha256": "2e6f0f8a9d7b5958b3079059ab9d94a2600cbc0b32e7a1554a5914063f0c9862"
+  },
+  {
+    "path": "src/approval/assets/demo-avatar-a.svg",
+    "source": "synthetic: 本包生成的合成头像",
+    "sha256": "3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025",
+    "license": "内置演示素材（合成，无第三方来源）",
+    "origin": "synthetic"
+  },
+  {
+    "path": "src/approval/assets/demo-avatar-b.svg",
+    "source": "synthetic: 本包生成的合成头像",
+    "sha256": "c839283fbbc8b5174e41d8d779a0c700a8647e7b8fa42d933a544acde2ea58ef",
+    "license": "内置演示素材（合成，无第三方来源）",
+    "origin": "synthetic"
+  },
+  {
+    "path": "src/approval/assets/demo-avatar-c.svg",
+    "source": "synthetic: 本包生成的合成头像",
+    "sha256": "b5fcf860fab6313beb89b156b4b6fb7dcd309a743fd681887721a918676d33fa",
+    "license": "内置演示素材（合成，无第三方来源）",
+    "origin": "synthetic"
+  },
+  {
+    "path": "src/approval/assets/demo-avatar-d.svg",
+    "source": "synthetic: 本包生成的合成头像",
+    "sha256": "b36ca9959c3ac97d0eb9be717a26d714fb6133f1c9fa07b1cef6118ecc97e40e",
+    "license": "内置演示素材（合成，无第三方来源）",
+    "origin": "synthetic"
+  },
+  {
+    "path": "src/portable-assets/assets/workbench/mastergo/service-human-bg.webp",
+    "source": "沿用本包既有本地素材；上游来源未补证，原始本地路径及摘要见 transformation。",
+    "sha256": "fbb5c53be50d4d7b4abaa2f0b9f8a746d6592e5785e7eb9bff5875365a47a922",
+    "bytes": 139606,
+    "transformation": {
+      "kind": {
+        "format": "WEBP",
+        "lossless": true,
+        "quality": 100,
+        "method": 6,
+        "exact": true
+      },
+      "originalLocalPath": "src/portable-assets/assets/workbench/mastergo/service-human-bg.png",
+      "originalLocalSha256": "612eac0e6bfe3e977dda4635f7042ae3c932c9342fa6f73c1839f71369cf7320",
+      "originalLocalBytes": 451174,
+      "decodedRGBASha256": "4fc0e5e1dfc50bea94d8c513d6199d7d48652abc6e9580dee6a0f9b808f9603f",
+      "decodedRGBAIdentical": true,
+      "browserVisualStatus": "BROWSER_ALPHA_ROUNDING_MAX_2",
+      "metadata": {
+        "exif": {
+          "sourceSHA256": "dc939ca5780fc2f873a6ab1c58b58f46861d0f281267ffe87143086afe3c36da",
+          "targetSHA256": "136a26a5fa0722453ba62c44a87b8c3462d91dfff4e5d28a64632648c31cd307",
+          "samePayload": true,
+          "normalization": "TIFF payload excluding optional Exif container prefix"
+        }
+      },
+      "sourceColorMetadata": {
+        "srgb": 0
+      }
+    }
+  }
+]

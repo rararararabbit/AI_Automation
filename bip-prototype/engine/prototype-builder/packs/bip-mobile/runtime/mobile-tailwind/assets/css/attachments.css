@@ -1,0 +1,13 @@
+/* 原页附件卡片与入口；只使用项目移动 Token，375px 下标题区 47px、入口区 46px。 */
+.mt-card.tma-attachments { --attachment-gap: var(--mui-space-gap-horizontal); position: relative; margin-top: calc(var(--attachment-gap) * 1.25); padding: 0; overflow: hidden; border-radius: var(--mui-radius-l); background: var(--mui-card-color-bg-card); }
+.tma-attachments-title { margin: 0; padding: calc(var(--attachment-gap) * 1.5) calc(var(--attachment-gap) * 1.5) calc(var(--attachment-gap) * 1.5) calc(var(--attachment-gap) * 2); color: var(--mui-color-text-secondary); font-size: var(--mui-font-size-6); font-weight: var(--mui-input-font-weight-content-input); line-height: calc(var(--attachment-gap) * 2.875); }
+.tma-attachments-add { display: flex; align-items: center; justify-content: center; gap: calc(var(--attachment-gap) * .625); width: 100%; min-width: 0; max-width: none; min-height: 0; padding: calc(var(--attachment-gap) * .375) calc(var(--attachment-gap) * 3.5) calc(var(--attachment-gap) * 3.375); border: 0; border-radius: 0; background: transparent; color: var(--mui-color-text); font-size: var(--mui-font-size-7); font-weight: var(--mui-input-font-weight-content-input); line-height: var(--mui-font-size-8); }
+.tma-attachments-add img { width: var(--mui-font-size-8); height: var(--mui-font-size-8); }
+.tma-attachments [hidden] { display: none !important; }
+.tma-attachments-list { margin: 0; padding-inline: calc(var(--attachment-gap) * 2); }
+.tma-attachments-file { display: flex; align-items: center; justify-content: space-between; min-width: 0; gap: var(--attachment-gap); font-size: var(--mui-font-size-6); }
+.tma-attachments-file a { min-width: 0; overflow-wrap: anywhere; color: var(--mui-color-info); }
+.tma-attachments-file .mt-button { flex: none; min-width: 0; padding-inline: var(--attachment-gap); }
+.tma-attachments-file svg { width: var(--mui-font-size-8); height: var(--mui-font-size-8); }
+.tma-attachments-empty { margin: 0; padding: 0 calc(var(--attachment-gap) * 2) calc(var(--attachment-gap) * 1.5); color: var(--mui-color-text-secondary); font-size: var(--mui-font-size-6); }
+.tma-attachments-sheet .mt-action-sheet-button-item-bold .mt-action-sheet-button-item-name { font-weight: var(--mui-input-font-weight-content-input); }

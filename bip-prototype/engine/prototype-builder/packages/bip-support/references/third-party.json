@@ -1,0 +1,92 @@
+{
+  "version": "1.0.0",
+  "note": "家族/开发侧第三方清单：随技能包分发但不进业务交付的素材（字体、上游元数据、移植子技能、流程图适配）与尚未打包终端的产物路径。BIP Web 自己的二进制已拆到 packs/bip-web/references/third-party.json，Mobile 打包时同样随所属制品走；design-research 能力制品自带表与许可已随该制品走（packages/design-research/references/third-party.json），本清单的 design-intelligence 前缀因此只剩它有意不分发的上游资料（stacks 示例表、phosphor 快照）与仓库期工具。third-party.mjs 的聚合校验会读齐安装内发现的每一份清单，逐条登记不会因为拆分而少检。licence 值只写文件或包内已声明的内容，未声明的一律 review=required，不得凭记忆填写。",
+  "groups": [
+    {
+      "id": "canvas-fonts",
+      "paths": [
+        "creative-studio/canvas/fonts/*.woff2"
+      ],
+      "licenceFiles": "creative-studio/canvas/fonts/*-OFL.txt",
+      "origin": "Google Fonts 分发的开源字体；以标准 WOFF2 容器完整保存原字形、字符映射、度量、名称与布局数据，保留每族原 OFL 正文；源字体与转换文件摘要见 creative-studio/canvas/font-catalog.json",
+      "licence": "SIL Open Font License 1.1",
+      "review": "not-required",
+      "usedFor": "creative-studio 画布与文档排版",
+      "inlinedInto": [
+        "不进入 PC/移动交付"
+      ]
+    },
+    {
+      "id": "phosphor-metadata",
+      "paths": [
+        "design-intelligence/data/phosphor-icons-upstream.json"
+      ],
+      "origin": "Phosphor Icons 上游图标元数据快照",
+      "licence": "文件内未声明（上游项目按 MIT 发布，需以其仓库 LICENSE 为准）",
+      "review": "required",
+      "usedFor": "图标推荐数据，不随交付分发图标本体",
+      "inlinedInto": [
+        "不进入交付"
+      ]
+    },
+    {
+      "id": "creative-studio",
+      "paths": [
+        "creative-studio/**"
+      ],
+      "origin": "外部移植子技能树（shadcn / slides / banner / brand / tokens / cip / logo / icon）",
+      "licence": "未声明",
+      "review": "required",
+      "usedFor": "视觉生成辅助能力",
+      "inlinedInto": [
+        "不进入交付；随技能包分发"
+      ]
+    },
+    {
+      "id": "ported-subskills",
+      "paths": [
+        "subskills/**"
+      ],
+      "origin": "9 个外部移植子技能：creative-brain、creative-brain-vscode、design-research-operator、metaui-web-guide、tinper-debug-process、ui-restore-guard、ui-structure-analyzer、ui-ue-governance、uxmaster-adversarial-review",
+      "licence": "未声明",
+      "review": "required",
+      "usedFor": "分析与治理辅助",
+      "inlinedInto": [
+        "不进入交付；随技能包分发"
+      ]
+    },
+    {
+      "id": "next-ai-drawio-adapter-source",
+      "paths": [
+        "diagram/upstream.lock.json",
+        "diagram/patches/**"
+      ],
+      "origin": "DayuanJiang/next-ai-draw-io commit 027cd88c9088ad5b2d6deff4641dc47ded06afd2；技能包只携带身份锁与本项目补丁，不携带上游应用本体",
+      "licence": "Apache License 2.0（上游根 LICENSE 声明；外部运行制品另带 LICENSE 与依赖清单）",
+      "review": "not-required",
+      "usedFor": "可选流程图、架构图编辑器 MCP 适配与同步屏障",
+      "inlinedInto": [
+        "不进入业务页面；适配锁与补丁随技能包分发，运行依赖位于外部固定目录"
+      ]
+    }
+  ],
+  "distribution": [
+    "creative-studio",
+    "subskills",
+    "design-intelligence",
+    "diagram"
+  ],
+  "coverage": {
+    "ownedPrefixes": [
+      "lib/",
+      "scripts/",
+      "browser/",
+      "office-input/",
+      "references/",
+      "README.md",
+      "yondesign-artefact.json",
+      "template-baseline.lock.json"
+    ],
+    "note": "以下路径是本仓库自己写并持有的文件，不需要第三方许可条目；template-baseline.lock.json 仅记录当前 BIP 适配器、构建器与模板文件的路径和摘要，不携带第三方素材。除此之外的随包文件都必须被上面某个许可组覆盖。"
+  }
+}

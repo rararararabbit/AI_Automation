@@ -1,0 +1,7 @@
+interface:
+  display_name: "生成BIP标准界面"
+  short_description: "确认线框后生成BIP标准页面"
+  default_prompt: "使用 $生成BIP标准界面 按需求确认 → 结构草图 → 方案产出 → 交互设计说明推进这份 AI Design/BIP 页面需求；结构草图默认用短篇 Markdown 页面线框，确认后直接生成 BIP HTML/运行态页面；先输出可视化正向、逆向、异常交互流程图，阶段1-2逐阶段确认，阶段3输出界面，阶段4针对 HTML 交互方案使用明确中文名称补充交互设计说明，不展示内部编号或设计策略追溯。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,12 @@
+{
+  "status": "resolved",
+  "scenario": "customer-demo",
+  "frame": "workbench",
+  "deliveryFormat": "single-html",
+  "sourceQuotes": ["用于客户演示，带工作台。"],
+  "assessment": {
+    "purpose": {"value": "customer-demo", "sourceQuotes": ["用于客户演示"]},
+    "frame": {"value": "workbench", "sourceQuotes": ["带工作台"]},
+    "deliveryFormat": {"value": null, "sourceQuotes": []}
+  }
+}

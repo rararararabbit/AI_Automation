@@ -1,0 +1,133 @@
+{
+  "selectedByUser": "验证可以以 <dev-home>/Downloads/9月3日优化yonstudio/ux-smart-builder 模板实验室移动端生产线效果为准",
+  "scope": "mobile only; PC remains paused with original ZIP baseline",
+  "sourceRoot": "<dev-home>/Downloads/9月3日优化yonstudio/ux-smart-builder",
+  "snapshotRoot": "<dev-home>/Documents/ChatGPT/smartbulider-tailwind 1.0/.parity/mobile-lab-baseline",
+  "snapshotKind": "selected source files; not a runnable workspace",
+  "sourceFingerprint": "abb99d5ff11d6bccb0856e1d9f0dafaa72a8ea5f7b02b26761fdf95f3b1d0bdf",
+  "labUrl": "http://127.0.0.1:3200/?preview=1&previewMode=template-lab&page=TinpermStandardListCard",
+  "runtimeUrl": "http://127.0.0.1:3200/mobile/index.html?tinpermRoute=%2Fstandard-list-card%2FStandardListCard",
+  "files": [
+    {
+      "path": "preview-app/mobile.index.html",
+      "bytes": 3246,
+      "sha256": "51ef2fa2244643a3959b8573aa0703b3cd4b422ad1b12920eaa98e5641285abf",
+      "inReferencePackage": "tinperm-mobile/workspace-template/preview-app/mobile.index.html"
+    },
+    {
+      "path": "preview-app/package-lock.json",
+      "bytes": 380930,
+      "sha256": "70157dd970f933ceeff58ce112ee293ebe36c80d32ee6e9ae5fbe90800f2fc1c"
+    },
+    {
+      "path": "preview-app/package.json",
+      "bytes": 2142,
+      "sha256": "b16c4b3ef636457cdba0602867429e5af990566ebb158c78cba691ce502837c4"
+    },
+    {
+      "path": "preview-app/src/generated/shared/MobilePreviewFrame.jsx",
+      "bytes": 2118,
+      "sha256": "95bc848096b76aaac32a22625e2c6b88ddc5b0bb98557a513e9b12fee0735019",
+      "inReferencePackage": "workspace-template/preview-app/src/generated/shared/MobilePreviewFrame.jsx"
+    },
+    {
+      "path": "preview-app/src/mobile/App.jsx",
+      "bytes": 375,
+      "sha256": "1819fb03e22d45672be6a7cee51fabf90325c1f6ce5fe980cc7902931e357873",
+      "inReferencePackage": "tinperm-mobile/workspace-template/preview-app/src/mobile/App.jsx"
+    },
+    {
+      "path": "preview-app/src/runtime/TinpermPreviewRouter.jsx",
+      "bytes": 5405,
+      "sha256": "b5b22c15a8c942b176d19b3985f69835700a194a5660cc53f99ac890b3380df7",
+      "inReferencePackage": "tinperm-mobile/workspace-template/preview-app/src/runtime/TinpermPreviewRouter.jsx"
+    },
+    {
+      "path": "preview-app/webpack.config.cjs",
+      "bytes": 12117,
+      "sha256": "b2610a4bd63e5432990cb6525281dab21367ecd94c6d7f9aed351adb5e63dc1f"
+    },
+    {
+      "path": "src/constants/StandardMobileExamples.ts",
+      "bytes": 9685,
+      "sha256": "50be26df6dafe0f4d1a0a575e985b3fe5ac67d401d7cd129a0e2dbc546a8dde7"
+    },
+    {
+      "path": "src/constants/UserMocks.ts",
+      "bytes": 3292,
+      "sha256": "629c1f03036c60637fcc06e2a84832f8ddb2c36a85bde59e35275a2bff9d1a19",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/constants/UserMocks.ts"
+    },
+    {
+      "path": "src/pages/standard-detail-edit/StandardDetailEdit.less",
+      "bytes": 830,
+      "sha256": "72fb6bde7f8a03dcde569b4878c6423333cdbb95d36319a9b26d997acaf5ff85",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/pages/standard-detail-edit/StandardDetailEdit.less"
+    },
+    {
+      "path": "src/pages/standard-detail-edit/StandardDetailEdit.tsx",
+      "bytes": 9177,
+      "sha256": "21cfbe38a1d9f48c64fada06f365194b1c7ed4cf2cf13ba41b5912e010cfb2b4",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/pages/standard-detail-edit/StandardDetailEdit.tsx"
+    },
+    {
+      "path": "src/pages/standard-detail-edit/StandardDetailEditStore.tsx",
+      "bytes": 1440,
+      "sha256": "155041ceb394ec4fbb746a9d73f95eb78180d1e4d43a77c22fb51ea35a271870",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/pages/standard-detail-edit/StandardDetailEditStore.tsx"
+    },
+    {
+      "path": "src/pages/standard-list-card/StandardListCard.less",
+      "bytes": 11509,
+      "sha256": "a8ecf10af4efcc986d1a1d24c0c592d2c1850c300afafe708889d62a403a493e"
+    },
+    {
+      "path": "src/pages/standard-list-card/StandardListCard.tsx",
+      "bytes": 23628,
+      "sha256": "bbbd269ccadbc01cba1930d630ac0bbbd00fd081d532bbfa889a86b3a6335b89"
+    },
+    {
+      "path": "src/pages/standard-list-card/StandardListCardStore.tsx",
+      "bytes": 1678,
+      "sha256": "ea4565442a016313b1ae2437e45aaabfe7c25fa4fe17615c2bbd1d6f6886bd44",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/pages/standard-list-card/StandardListCardStore.tsx"
+    },
+    {
+      "path": "src/pages/standard-workbench/StandardWorkbench.less",
+      "bytes": 1385,
+      "sha256": "7fbf74d9275d2ba7872ba1db2ef7030274b0fa1f4d314f32795b01f13f013d4e",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/pages/standard-workbench/StandardWorkbench.less"
+    },
+    {
+      "path": "src/pages/standard-workbench/StandardWorkbench.tsx",
+      "bytes": 2547,
+      "sha256": "55d2a27db23ed78f5b935eee443907b766bde1897f9a99c8504782b962a25001",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/pages/standard-workbench/StandardWorkbench.tsx"
+    },
+    {
+      "path": "src/shims/tinper-store/index.js",
+      "bytes": 2657,
+      "sha256": "7117bdf27dda6639c0697bb3d7cbddeca7c1e155246261e3ecf949c7c050c3ab",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/shims/tinper-store/index.js"
+    },
+    {
+      "path": "src/shims/tinperm/index.js",
+      "bytes": 6191,
+      "sha256": "b2c16fab427946927340a0b080049a3d2b15c2301deb9e7256a8da0cb282a662",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/shims/tinperm/index.js"
+    },
+    {
+      "path": "src/styles/global.less",
+      "bytes": 1438,
+      "sha256": "644e597afaf0edcaf6db60a920de17c71d6d86150206d08e6a148f7c7d9374eb",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/styles/global.less"
+    },
+    {
+      "path": "src/utils/index.ts",
+      "bytes": 2924,
+      "sha256": "bf8a91e411a0e6c16b483a88a4095a912061d08aa8f063095e830672d91e2a1f",
+      "inReferencePackage": "tinperm-mobile/workspace-template/src/utils/index.ts"
+    }
+  ],
+  "coverageNote": "inReferencePackage 记的是与随包只读参考 ZIP 内字节相同的副本相对路径（按 sha256 在整包内比对得出）。无该字段的文件只存在于本快照登记的修订中，不能改指参考包目录凑数。"
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "BIP模板路由"
+  short_description: "确认结构后选择BIP模板组件"
+  default_prompt: "使用 $bip-template-router 先输出结构草图：短篇 Markdown 页面线框；组件选型为可选兼容资源，只有用户明确要求时才补充 BIP MasterGo 模板与组件路由；默认不阻断线框确认后的 HTML 方案产出。"
+
+policy:
+  allow_implicit_invocation: true

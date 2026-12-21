@@ -1,0 +1,1447 @@
+{
+  "key": "StandardDashboardTinperTemplate",
+  "title": "看板组件示例 · 模拟数据",
+  "category": "1.5、数据看板模板",
+  "kind": "dashboard",
+  "layout": "content",
+  "dataset": "componentFacts",
+  "identity": "id",
+  "meta": {
+    "productLine": "bip",
+    "terminal": "pc-web",
+    "pageRole": "reference-template",
+    "previewAudience": "template-lab"
+  },
+  "groups": [],
+  "queryFields": [],
+  "tables": {},
+  "tabs": [],
+  "routes": {},
+  "requiredActions": [
+    "search",
+    "switch-tab",
+    "switch-card",
+    "drill",
+    "detail",
+    "definitions",
+    "thresholds",
+    "refresh",
+    "fullscreen",
+    "sort",
+    "paginate",
+    "local-action"
+  ],
+  "dashboard": {
+    "sources": {
+      "componentFacts": {
+        "id": "text",
+        "date": "date",
+        "month": "text",
+        "monthOrder": "number",
+        "org": "text",
+        "orgLabel": "text",
+        "channel": "text",
+        "channelLabel": "text",
+        "orders": "number",
+        "amount": "number",
+        "target": "number",
+        "completed": "number",
+        "pending": "number",
+        "visits": "number",
+        "opened": "number",
+        "activated": "number",
+        "retained": "number",
+        "status": "text",
+        "growth": "number"
+      },
+      "componentNotices": {
+        "id": "text",
+        "date": "date",
+        "org": "text",
+        "channel": "text",
+        "level": "text",
+        "title": "text",
+        "description": "text",
+        "time": "text",
+        "department": "text"
+      }
+    },
+    "filters": [
+      {
+        "key": "period",
+        "label": "统计期间",
+        "type": "dateRange",
+        "default": [
+          "2026-01-01",
+          "2026-06-30"
+        ],
+        "presets": [
+          {
+            "label": "上半年",
+            "value": [
+              "2026-01-01",
+              "2026-06-30"
+            ]
+          },
+          {
+            "label": "第一季度",
+            "value": [
+              "2026-01-01",
+              "2026-03-31"
+            ]
+          },
+          {
+            "label": "第二季度",
+            "value": [
+              "2026-04-01",
+              "2026-06-30"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "org",
+        "label": "组织",
+        "type": "organization",
+        "default": "",
+        "options": [
+          {
+            "value": "demoGroup",
+            "label": "示例集团"
+          },
+          {
+            "value": "east",
+            "label": "示例东区",
+            "parent": "demoGroup"
+          },
+          {
+            "value": "south",
+            "label": "示例南区",
+            "parent": "demoGroup"
+          },
+          {
+            "value": "west",
+            "label": "示例西区",
+            "parent": "demoGroup"
+          },
+          {
+            "value": "north",
+            "label": "示例北区",
+            "parent": "demoGroup"
+          }
+        ]
+      },
+      {
+        "key": "channel",
+        "label": "渠道",
+        "type": "select",
+        "default": "",
+        "options": [
+          {
+            "value": "online",
+            "label": "线上渠道"
+          },
+          {
+            "value": "offline",
+            "label": "线下渠道"
+          },
+          {
+            "value": "partner",
+            "label": "合作渠道"
+          }
+        ]
+      }
+    ],
+    "queries": [
+      {
+        "key": "summary",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "groupBy": [],
+        "metrics": [
+          {
+            "key": "amount",
+            "op": "sum",
+            "field": "amount"
+          },
+          {
+            "key": "target",
+            "op": "sum",
+            "field": "target"
+          },
+          {
+            "key": "orders",
+            "op": "sum",
+            "field": "orders"
+          },
+          {
+            "key": "completed",
+            "op": "sum",
+            "field": "completed"
+          },
+          {
+            "key": "pending",
+            "op": "sum",
+            "field": "pending"
+          },
+          {
+            "key": "visits",
+            "op": "sum",
+            "field": "visits"
+          },
+          {
+            "key": "opened",
+            "op": "sum",
+            "field": "opened"
+          },
+          {
+            "key": "activated",
+            "op": "sum",
+            "field": "activated"
+          },
+          {
+            "key": "retained",
+            "op": "sum",
+            "field": "retained"
+          }
+        ],
+        "calculate": [
+          {
+            "key": "rate",
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    "completed",
+                    "orders"
+                  ]
+                },
+                100
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "key": "monthly",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "groupBy": [
+          "month",
+          "monthOrder"
+        ],
+        "metrics": [
+          {
+            "key": "amount",
+            "op": "sum",
+            "field": "amount"
+          },
+          {
+            "key": "target",
+            "op": "sum",
+            "field": "target"
+          },
+          {
+            "key": "orders",
+            "op": "sum",
+            "field": "orders"
+          },
+          {
+            "key": "completed",
+            "op": "sum",
+            "field": "completed"
+          },
+          {
+            "key": "pending",
+            "op": "sum",
+            "field": "pending"
+          },
+          {
+            "key": "visits",
+            "op": "sum",
+            "field": "visits"
+          },
+          {
+            "key": "opened",
+            "op": "sum",
+            "field": "opened"
+          },
+          {
+            "key": "activated",
+            "op": "sum",
+            "field": "activated"
+          },
+          {
+            "key": "retained",
+            "op": "sum",
+            "field": "retained"
+          }
+        ],
+        "calculate": [
+          {
+            "key": "rate",
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    "completed",
+                    "orders"
+                  ]
+                },
+                100
+              ]
+            }
+          }
+        ],
+        "orderBy": [
+          {
+            "field": "monthOrder",
+            "direction": "asc"
+          }
+        ]
+      },
+      {
+        "key": "organizations",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "groupBy": [
+          "org",
+          "orgLabel"
+        ],
+        "metrics": [
+          {
+            "key": "amount",
+            "op": "sum",
+            "field": "amount"
+          },
+          {
+            "key": "target",
+            "op": "sum",
+            "field": "target"
+          },
+          {
+            "key": "orders",
+            "op": "sum",
+            "field": "orders"
+          },
+          {
+            "key": "completed",
+            "op": "sum",
+            "field": "completed"
+          },
+          {
+            "key": "pending",
+            "op": "sum",
+            "field": "pending"
+          },
+          {
+            "key": "visits",
+            "op": "sum",
+            "field": "visits"
+          },
+          {
+            "key": "opened",
+            "op": "sum",
+            "field": "opened"
+          },
+          {
+            "key": "activated",
+            "op": "sum",
+            "field": "activated"
+          },
+          {
+            "key": "retained",
+            "op": "sum",
+            "field": "retained"
+          }
+        ],
+        "calculate": [
+          {
+            "key": "rate",
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    "completed",
+                    "orders"
+                  ]
+                },
+                100
+              ]
+            }
+          }
+        ],
+        "orderBy": [
+          {
+            "field": "amount",
+            "direction": "desc"
+          }
+        ]
+      },
+      {
+        "key": "channels",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "groupBy": [
+          "channel",
+          "channelLabel"
+        ],
+        "metrics": [
+          {
+            "key": "amount",
+            "op": "sum",
+            "field": "amount"
+          },
+          {
+            "key": "target",
+            "op": "sum",
+            "field": "target"
+          },
+          {
+            "key": "orders",
+            "op": "sum",
+            "field": "orders"
+          },
+          {
+            "key": "completed",
+            "op": "sum",
+            "field": "completed"
+          },
+          {
+            "key": "pending",
+            "op": "sum",
+            "field": "pending"
+          },
+          {
+            "key": "visits",
+            "op": "sum",
+            "field": "visits"
+          },
+          {
+            "key": "opened",
+            "op": "sum",
+            "field": "opened"
+          },
+          {
+            "key": "activated",
+            "op": "sum",
+            "field": "activated"
+          },
+          {
+            "key": "retained",
+            "op": "sum",
+            "field": "retained"
+          }
+        ],
+        "calculate": [
+          {
+            "key": "rate",
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    "completed",
+                    "orders"
+                  ]
+                },
+                100
+              ]
+            }
+          }
+        ],
+        "orderBy": [
+          {
+            "field": "amount",
+            "direction": "desc"
+          }
+        ]
+      },
+      {
+        "key": "heatmap",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "groupBy": [
+          "orgLabel",
+          "month",
+          "monthOrder"
+        ],
+        "metrics": [
+          {
+            "key": "amount",
+            "op": "sum",
+            "field": "amount"
+          },
+          {
+            "key": "target",
+            "op": "sum",
+            "field": "target"
+          },
+          {
+            "key": "orders",
+            "op": "sum",
+            "field": "orders"
+          },
+          {
+            "key": "completed",
+            "op": "sum",
+            "field": "completed"
+          },
+          {
+            "key": "pending",
+            "op": "sum",
+            "field": "pending"
+          },
+          {
+            "key": "visits",
+            "op": "sum",
+            "field": "visits"
+          },
+          {
+            "key": "opened",
+            "op": "sum",
+            "field": "opened"
+          },
+          {
+            "key": "activated",
+            "op": "sum",
+            "field": "activated"
+          },
+          {
+            "key": "retained",
+            "op": "sum",
+            "field": "retained"
+          }
+        ],
+        "calculate": [
+          {
+            "key": "rate",
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    "completed",
+                    "orders"
+                  ]
+                },
+                100
+              ]
+            }
+          }
+        ],
+        "orderBy": [
+          {
+            "field": "monthOrder",
+            "direction": "asc"
+          }
+        ]
+      },
+      {
+        "key": "stacked",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "groupBy": [
+          "month",
+          "monthOrder"
+        ],
+        "metrics": [
+          {
+            "key": "amount",
+            "op": "sum",
+            "field": "amount"
+          },
+          {
+            "key": "target",
+            "op": "sum",
+            "field": "target"
+          },
+          {
+            "key": "orders",
+            "op": "sum",
+            "field": "orders"
+          },
+          {
+            "key": "completed",
+            "op": "sum",
+            "field": "completed"
+          },
+          {
+            "key": "pending",
+            "op": "sum",
+            "field": "pending"
+          },
+          {
+            "key": "visits",
+            "op": "sum",
+            "field": "visits"
+          },
+          {
+            "key": "opened",
+            "op": "sum",
+            "field": "opened"
+          },
+          {
+            "key": "activated",
+            "op": "sum",
+            "field": "activated"
+          },
+          {
+            "key": "retained",
+            "op": "sum",
+            "field": "retained"
+          },
+          {
+            "key": "online",
+            "op": "sum",
+            "field": "amount",
+            "where": [
+              {
+                "field": "channel",
+                "op": "eq",
+                "value": "online"
+              }
+            ]
+          },
+          {
+            "key": "offline",
+            "op": "sum",
+            "field": "amount",
+            "where": [
+              {
+                "field": "channel",
+                "op": "eq",
+                "value": "offline"
+              }
+            ]
+          },
+          {
+            "key": "partner",
+            "op": "sum",
+            "field": "amount",
+            "where": [
+              {
+                "field": "channel",
+                "op": "eq",
+                "value": "partner"
+              }
+            ]
+          }
+        ],
+        "calculate": [
+          {
+            "key": "rate",
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "op": "divide",
+                  "args": [
+                    "completed",
+                    "orders"
+                  ]
+                },
+                100
+              ]
+            }
+          }
+        ],
+        "orderBy": [
+          {
+            "field": "monthOrder",
+            "direction": "asc"
+          }
+        ]
+      },
+      {
+        "key": "details",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "select": [
+          "id",
+          "date",
+          "month",
+          "monthOrder",
+          "org",
+          "orgLabel",
+          "channel",
+          "channelLabel",
+          "orders",
+          "amount",
+          "target",
+          "completed",
+          "pending",
+          "visits",
+          "opened",
+          "activated",
+          "retained",
+          "status",
+          "growth"
+        ],
+        "orderBy": [
+          {
+            "field": "date",
+            "direction": "desc"
+          },
+          {
+            "field": "amount",
+            "direction": "desc"
+          }
+        ]
+      },
+      {
+        "key": "ledger",
+        "dataset": "componentFacts",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "select": [
+          "id",
+          "date",
+          "orgLabel",
+          "channelLabel",
+          "amount",
+          "orders",
+          "status"
+        ],
+        "orderBy": [
+          {
+            "field": "amount",
+            "direction": "desc"
+          }
+        ],
+        "limit": 4
+      },
+      {
+        "key": "notices",
+        "dataset": "componentNotices",
+        "filters": {
+          "period": "date",
+          "org": "org",
+          "channel": "channel"
+        },
+        "select": [
+          "id",
+          "date",
+          "org",
+          "channel",
+          "level",
+          "title",
+          "description",
+          "time",
+          "department"
+        ]
+      }
+    ],
+    "views": [
+      {
+        "key": "overview",
+        "title": "组件总览",
+        "blocks": [
+          {
+            "key": "kpi_amount",
+            "type": "metric",
+            "title": "指标卡 · 累计金额",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "summary",
+            "field": "amount",
+            "unit": "万元",
+            "precision": 1,
+            "scale": 10000,
+            "span": 1,
+            "tone": "blue",
+            "definition": "amount",
+            "sparkline": {
+              "query": "monthly",
+              "field": "amount",
+              "tone": "blue"
+            }
+          },
+          {
+            "key": "kpi_orders",
+            "type": "metric",
+            "title": "指标卡 · 业务总量",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "summary",
+            "field": "orders",
+            "unit": "笔",
+            "precision": 0,
+            "span": 1,
+            "tone": "cyan",
+            "sparkline": {
+              "query": "monthly",
+              "field": "orders",
+              "tone": "cyan"
+            }
+          },
+          {
+            "key": "kpi_rate",
+            "type": "metric",
+            "title": "环形指标 · 完成率",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "summary",
+            "field": "rate",
+            "unit": "%",
+            "precision": 1,
+            "span": 1,
+            "tone": "green",
+            "ring": true,
+            "definition": "rate",
+            "threshold": {
+              "key": "completion",
+              "direction": "below"
+            }
+          },
+          {
+            "key": "kpi_pending",
+            "type": "metric",
+            "title": "状态指标 · 待处理",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "summary",
+            "field": "pending",
+            "unit": "笔",
+            "precision": 0,
+            "span": 1,
+            "tone": "orange",
+            "support": {
+              "query": "summary",
+              "field": "completed",
+              "label": "已完成",
+              "unit": "笔",
+              "precision": 0
+            }
+          },
+          {
+            "key": "overview_line",
+            "type": "chart",
+            "title": "折线图 · 月度趋势",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "monthly",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "line",
+              "x": "month",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                },
+                {
+                  "field": "target",
+                  "label": "目标金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ],
+              "yLabel": "金额 / 万元"
+            }
+          },
+          {
+            "key": "overview_donut",
+            "type": "chart",
+            "title": "环形图 · 渠道分布",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "channels",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "donut",
+              "x": "channelLabel",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ]
+            }
+          },
+          {
+            "key": "overview_funnel",
+            "type": "funnel",
+            "title": "漏斗图 · 使用转化",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "span": 2,
+            "height": 320,
+            "labelField": "label",
+            "valueField": "value",
+            "precision": 0,
+            "steps": [
+              {
+                "label": "访问",
+                "query": "summary",
+                "field": "visits"
+              },
+              {
+                "label": "开通",
+                "query": "summary",
+                "field": "opened"
+              },
+              {
+                "label": "激活",
+                "query": "summary",
+                "field": "activated"
+              },
+              {
+                "label": "持续使用",
+                "query": "summary",
+                "field": "retained"
+              }
+            ]
+          },
+          {
+            "key": "overview_bar",
+            "type": "chart",
+            "title": "柱状图 · 组织对比",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "organizations",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "bar",
+              "x": "orgLabel",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ],
+              "yLabel": "金额 / 万元"
+            }
+          },
+          {
+            "key": "overview_summary",
+            "type": "summary",
+            "title": "摘要组件 · 当前筛选结果",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "span": 4,
+            "text": "当前共有 {orders} 业务，累计金额 {amount}，完成率 {rate}。切换页签可查看图表类型和业务组件。",
+            "bindings": {
+              "orders": {
+                "query": "summary",
+                "field": "orders",
+                "unit": "笔",
+                "precision": 0
+              },
+              "amount": {
+                "query": "summary",
+                "field": "amount",
+                "unit": "万元",
+                "precision": 1,
+                "scale": 10000
+              },
+              "rate": {
+                "query": "summary",
+                "field": "rate",
+                "unit": "%",
+                "precision": 1
+              }
+            },
+            "action": {
+              "type": "view",
+              "target": "business",
+              "label": "查看业务组件"
+            }
+          },
+          {
+            "key": "detail_table",
+            "type": "table",
+            "title": "数据表格 · 业务明细",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "details",
+            "span": 4,
+            "columns": [
+              {
+                "key": "id",
+                "label": "示例编号"
+              },
+              {
+                "key": "orgLabel",
+                "label": "组织",
+                "secondaryField": "channelLabel"
+              },
+              {
+                "key": "orders",
+                "label": "业务量",
+                "unit": "笔",
+                "precision": 0
+              },
+              {
+                "key": "amount",
+                "label": "金额",
+                "unit": "元",
+                "precision": 0
+              },
+              {
+                "key": "growth",
+                "label": "增幅",
+                "unit": "%",
+                "precision": 1,
+                "format": "growth"
+              },
+              {
+                "key": "status",
+                "label": "状态",
+                "format": "status"
+              }
+            ],
+            "pageSize": 5,
+            "action": {
+              "type": "detail",
+              "label": "查看详情"
+            }
+          }
+        ]
+      },
+      {
+        "key": "charts",
+        "title": "图表类型",
+        "blocks": [
+          {
+            "key": "chart_line",
+            "type": "chart",
+            "title": "折线图 · 趋势变化",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "monthly",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "line",
+              "x": "month",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                },
+                {
+                  "field": "target",
+                  "label": "目标金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ],
+              "yLabel": "金额 / 万元"
+            }
+          },
+          {
+            "key": "chart_area",
+            "type": "chart",
+            "title": "面积图 · 业务规模",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "monthly",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "area",
+              "x": "month",
+              "series": [
+                {
+                  "field": "orders",
+                  "label": "业务量",
+                  "unit": "笔",
+                  "precision": 0
+                }
+              ],
+              "yLabel": "业务量 / 笔"
+            }
+          },
+          {
+            "key": "chart_bar",
+            "type": "chart",
+            "title": "柱 / 条形图 · 组织排名",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "span": 2,
+            "height": 320,
+            "variants": [
+              {
+                "key": "horizontal",
+                "label": "条形",
+                "query": "organizations",
+                "chart": {
+                  "type": "bar",
+                  "x": "orgLabel",
+                  "series": [
+                    {
+                      "field": "amount",
+                      "label": "业务金额",
+                      "unit": "万元",
+                      "precision": 1,
+                      "scale": 10000
+                    }
+                  ],
+                  "horizontal": true,
+                  "yLabel": "金额 / 万元"
+                }
+              },
+              {
+                "key": "vertical",
+                "label": "柱形",
+                "query": "organizations",
+                "chart": {
+                  "type": "bar",
+                  "x": "orgLabel",
+                  "series": [
+                    {
+                      "field": "amount",
+                      "label": "业务金额",
+                      "unit": "万元",
+                      "precision": 1,
+                      "scale": 10000
+                    }
+                  ],
+                  "horizontal": false,
+                  "yLabel": "金额 / 万元"
+                }
+              }
+            ]
+          },
+          {
+            "key": "chart_stacked",
+            "type": "chart",
+            "title": "堆叠柱图 · 渠道构成",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "stacked",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "stacked",
+              "x": "month",
+              "series": [
+                {
+                  "field": "online",
+                  "label": "线上渠道",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                },
+                {
+                  "field": "offline",
+                  "label": "线下渠道",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                },
+                {
+                  "field": "partner",
+                  "label": "合作渠道",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ],
+              "yLabel": "金额 / 万元"
+            }
+          },
+          {
+            "key": "chart_combo",
+            "type": "chart",
+            "title": "组合图 · 金额与完成率",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "monthly",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "combo",
+              "x": "month",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000,
+                  "kind": "bar"
+                },
+                {
+                  "field": "rate",
+                  "label": "完成率",
+                  "unit": "%",
+                  "precision": 1,
+                  "kind": "line",
+                  "axis": 1
+                }
+              ],
+              "yLabel": "金额 / 万元",
+              "y2Label": "完成率 / %"
+            }
+          },
+          {
+            "key": "chart_pie",
+            "type": "chart",
+            "title": "饼图 · 渠道占比",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "channels",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "pie",
+              "x": "channelLabel",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ]
+            }
+          },
+          {
+            "key": "chart_donut",
+            "type": "chart",
+            "title": "环形图 · 组织占比",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "organizations",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "donut",
+              "x": "orgLabel",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ]
+            }
+          },
+          {
+            "key": "chart_scatter",
+            "type": "chart",
+            "title": "气泡散点图 · 规模与金额",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "organizations",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "scatter",
+              "x": "orders",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "元",
+                  "precision": 0
+                }
+              ],
+              "size": "completed",
+              "labelField": "orgLabel",
+              "xLabel": "业务量 / 笔",
+              "yLabel": "业务金额 / 元",
+              "scaleAxes": true
+            }
+          },
+          {
+            "key": "chart_pareto",
+            "type": "chart",
+            "title": "帕累托图 · 金额贡献",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "organizations",
+            "span": 2,
+            "height": 320,
+            "chart": {
+              "type": "pareto",
+              "x": "orgLabel",
+              "series": [
+                {
+                  "field": "amount",
+                  "label": "业务金额",
+                  "unit": "万元",
+                  "precision": 1,
+                  "scale": 10000
+                }
+              ],
+              "yLabel": "金额 / 万元"
+            }
+          }
+        ]
+      },
+      {
+        "key": "business",
+        "title": "业务组件",
+        "blocks": [
+          {
+            "key": "organization_cards",
+            "type": "organization",
+            "title": "组织组件 · 点击联动筛选",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "organizations",
+            "labelField": "orgLabel",
+            "valueField": "amount",
+            "unit": "万元",
+            "precision": 1,
+            "scale": 10000,
+            "span": 2,
+            "height": 320,
+            "action": {
+              "type": "filter",
+              "filter": "org",
+              "field": "org"
+            }
+          },
+          {
+            "key": "notice_list",
+            "type": "notice",
+            "title": "消息组件 · 待处理提醒",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "notices",
+            "span": 2,
+            "height": 320,
+            "columns": [
+              {
+                "key": "title",
+                "label": "提醒"
+              },
+              {
+                "key": "department",
+                "label": "组织"
+              }
+            ],
+            "action": {
+              "type": "local",
+              "label": "标记已处理"
+            }
+          },
+          {
+            "key": "heatmap_matrix",
+            "type": "heatmap",
+            "title": "热力图 · 组织与月份",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "heatmap",
+            "rowField": "orgLabel",
+            "columnField": "month",
+            "valueField": "amount",
+            "unit": "万元",
+            "precision": 1,
+            "scale": 10000,
+            "span": 4,
+            "height": 320,
+            "action": {
+              "type": "detail",
+              "label": "查看数值"
+            }
+          },
+          {
+            "key": "ledger_cards",
+            "type": "ledger",
+            "title": "台账组件 · 高金额记录",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "query": "ledger",
+            "span": 2,
+            "height": 350,
+            "columns": [
+              {
+                "key": "orgLabel",
+                "label": "组织"
+              },
+              {
+                "key": "orders",
+                "label": "业务量",
+                "unit": "笔",
+                "precision": 0
+              },
+              {
+                "key": "amount",
+                "label": "金额",
+                "unit": "元",
+                "precision": 0
+              }
+            ],
+            "action": {
+              "type": "detail",
+              "label": "查看详情"
+            }
+          },
+          {
+            "key": "component_guide",
+            "type": "text",
+            "title": "说明文本 · 组件索引",
+            "sourceQuote": "以原 dashboard 分支组件构建模拟数据看板，展示不同组件类型及对应交互。",
+            "span": 2,
+            "height": 350,
+            "text": "组件总览：指标卡、折线图、环形图、漏斗图、数据表格与摘要。图表类型：折线、面积、柱形、堆叠、组合、饼图、环形、散点和帕累托。业务组件：组织联动、热力图、消息提醒、台账与文本。所有数字均为虚构示例。点击组织可以联动筛选，表格支持排序、分页及详情。"
+          }
+        ]
+      }
+    ],
+    "initialView": "overview",
+    "definitions": [
+      {
+        "key": "amount",
+        "title": "累计金额",
+        "text": "按所选期间、组织及渠道汇总金额，卡片以万元显示，明细表以元显示。"
+      },
+      {
+        "key": "rate",
+        "title": "完成率",
+        "text": "已完成业务量除以业务总量，再乘以 100。无业务记录时显示暂无数据。"
+      }
+    ],
+    "thresholds": [
+      {
+        "key": "completion",
+        "label": "完成率关注线",
+        "default": 85,
+        "min": 50,
+        "max": 100,
+        "unit": "%"
+      }
+    ]
+  }
+}

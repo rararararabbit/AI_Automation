@@ -1,0 +1,171 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "source-e3fae78dd0618b38",
+      "title": "AI 自动化",
+      "kind": "requirement",
+      "tags": [
+        "pc"
+      ],
+      "note": "",
+      "summary": "运行日志详情为只读。 用于客户演示。 本次保留 BIP 工作台外壳，使用工作台外壳交付。 本次不生成业务流程图。 制作 AI 自动化工作台首页，页面标题为 AI 自动化工作台，首页展示欢迎语、当前用户、待办与预警指标、关注指标、快捷应用、服务入口、区域统计、运行趋势、日程、公告和帮助中心。 首页关注指标包括自动化流程总数、已发布流程数、草稿流程数、异常流程数和今日运行成功率。 首页快捷应用包括自动化流程和运行记录两个入口，分别打开自动化流程列表和运行记录列表。 首页服务入口包括流程治理服务和运行监控服务，流程治理服务提供采购高风险订单复核、员工任职自动分角色和库存低于安全库存自动补货入口，运行监控服务提供运行记录列表和失败运行日志入口。 首页的欢迎语、当前用户、待办与预警指标、今日运行成功率、区域统计、运行趋势、日程、公告和帮助中心均为演示数据。 制作自动化流程列表页，页面标题为自动化流程列表，字段有流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间和负责人，要能查询、高级查询和查看详情。 流程状态包括已发布、草稿、异常和运行中。 业务域包括采购管理、人力资源、库存管理、合同管理和考勤管理。 制作自动化流程详情页，页面标题为自动化流程详情，展示基本信息（流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间、负责人、流程说明）和自动化契约（运行身份、数据范围、触发对象、写操作数量、幂等键、仿真通过率、发布门禁结论）。 自动化流程详情页的页签包括节点清单、问题清单、仿真记录和版本与变更。 节点清单的列有节点序号、节点名称、节点类型、节点说明和需求依据。 问题清单的列有问题编号、问题类型、问题描述、影响范围和处理状态。 仿真记录的列有仿真批次、样例数据、断言结果、覆盖边界和耗时。 版本与变更的列有版本号、变更类型、变更说明、变更人和变更时间。 自动化流程详情页支持编辑，自动化流程编辑页支持修改流程基本信息、节点清单和问题清单，编辑支持增行、删行，保存后跳转到详情页。 制作运行记录列表页，页面标题为运行记录列表，字段有运行编号、所属流程、触发来源、运行状态、开始时间、耗时和运行身份，要能查询、高级查询和查看详情。 运行状态包括成功、失败和运行中。 运行日志详情页展示基本信息（运行编号、所属流程、触发来源、运行状态、开始时间、耗时、运行身份）和节点日志。 节点日志的列有节点序号、节点名称、节点类型、执行状态、耗时、输入摘要、输出摘要和错误信息。 初始8条自动化流程记录如下： - AF-2026-001，流程名称采购高风险订单复核，业务域采购管理，触发方式采购订单提交后，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人周敏。 - AF-2026-002，流程名称员工任职自动分角色，业务域人力资源，触发方式任职变更单审核通过后，流程状态已发布，运行次数128，成功率99.2%，最近运行时间2026-12-20 09:12，负责人林岚。 - AF-2026-003，流程名称员工离职权限回收，业务域人力资源，触发方式离职单生效后，流程状态已发布，运行次数64，成功率100%，最近运行时间2026-12-20 08:40，负责人林岚。 - AF-2026-004，流程名称合同到期提醒，业务域合同管理，触发方式每天 09:00，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人陈默。 - AF-2026-005，流程名称库存低于安全库存自动补货，业务域库存管理，触发方式库存变动，流程状态异常，运行次数212，成功率94.3%，最近运行时间2026-12-20 07:05，负责人陈默。 - AF-2026-006，流程名称试用期到期转正提醒，业务域人力资源，触发方式每天 08:00，流程状态已发",
+      "locator": "../requirements.md",
+      "checksum": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+      "checksumKind": "file-content",
+      "bytes": 5935
+    },
+    {
+      "id": "source-959138d7180dde6c",
+      "title": "ai-automation 生成规划",
+      "kind": "plan",
+      "tags": [
+        "pc"
+      ],
+      "note": "",
+      "summary": "{ \"version\": 1, \"name\": \"ai-automation\", \"terminal\": \"pc\", \"title\": \"AI 自动化\", \"requirement\": \"requirements.md\", \"frame\": \"workbench\", \"theme\": \"red\", \"entry\": \"AutomationHome\", \"semanticReview\": { \"status\": \"complete\", \"method\": \"agent\", \"reviewer\": \"agent:kimi-code\", \"findings\": [], \"rules\": [], \"unresolved\": [] }, \"businessFlowDiagram\": { \"choice\": \"skip\", \"sourceQuote\": \"本次不生成业务流程图\" }, \"shellScope\": { \"sourceQuote\": \"本次保留 BIP 工作台外壳，使用工作台外壳交付。\" }, \"requirementCoverage\": { \"unimplemented\": [], \"approximated\": [] }, \"requirementAttestation\": { \"delivered\": \"FULL\", \"reason\": \"六个页面、两条流程主线、首页指标与入口、明细页签与演示数据均按需求原文逐句登记并出包；语义与页面效果仍需人工与浏览器验收。\" }, \"usageIntent\": { \"status\": \"resolved\", \"scenario\": \"customer-demo\", \"frame\": \"workbench\", \"deliveryFormat\": \"single-html\", \"sourceQuotes\": [ \"用于客户演示\", \"本次保留 BIP 工作台外壳，使用工作台外壳交付\" ], \"assessment\": { \"purpose\": { \"value\": \"customer-demo\", \"sourceQuotes\": [ \"用于客户演示\" ] }, \"frame\": { \"value\": \"workbench\", \"sourceQuotes\": [ \"本次保留 BIP 工作台外壳，使用工作台外壳交付\" ] }, \"deliveryFormat\": { \"value\": null, \"sourceQuotes\": [] } } }, \"entities\": { \"automationHome\": { \"identity\": \"id\", \"fields\": [], \"records\": [] }, \"automationFlow\": { \"identity\": \"flowCode\", \"fields\": [ { \"key\": \"flowCode\", \"label\": \"流程编号\", \"type\": \"text\", \"display\": \"link\", \"linkTarget\": { \"entity\": \"automationFlow\", \"page\": \"AutomationFlowDetail\", \"relation\": \"same-record\", \"sourceQuote\": \"流程编号\" }, \"sourceQuote\": \"流程编号\" }, { \"key\": \"flowName\", \"label\": \"流程名称\", \"type\": \"text\", \"sourceQuote\": \"流程名称\" }, { \"key\": \"businessDomain\", \"label\": \"业务域\", \"type\": \"select\", \"options\": [ \"采购管理\", \"人力资源\", \"库存管理\"",
+      "locator": "../plan-authored.json",
+      "checksum": "39aea55f85667346d92eccee0f90e64f977b803ccabee2301fe21a37d3b62135",
+      "checksumKind": "file-content",
+      "bytes": 77162
+    },
+    {
+      "id": "source-aae604b461e18ccd",
+      "title": "AI 自动化 不可变需求快照",
+      "kind": "requirement-snapshot",
+      "tags": [],
+      "note": "",
+      "summary": "运行日志详情为只读。 用于客户演示。 本次保留 BIP 工作台外壳，使用工作台外壳交付。 本次不生成业务流程图。 制作 AI 自动化工作台首页，页面标题为 AI 自动化工作台，首页展示欢迎语、当前用户、待办与预警指标、关注指标、快捷应用、服务入口、区域统计、运行趋势、日程、公告和帮助中心。 首页关注指标包括自动化流程总数、已发布流程数、草稿流程数、异常流程数和今日运行成功率。 首页快捷应用包括自动化流程和运行记录两个入口，分别打开自动化流程列表和运行记录列表。 首页服务入口包括流程治理服务和运行监控服务，流程治理服务提供采购高风险订单复核、员工任职自动分角色和库存低于安全库存自动补货入口，运行监控服务提供运行记录列表和失败运行日志入口。 首页的欢迎语、当前用户、待办与预警指标、今日运行成功率、区域统计、运行趋势、日程、公告和帮助中心均为演示数据。 制作自动化流程列表页，页面标题为自动化流程列表，字段有流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间和负责人，要能查询、高级查询和查看详情。 流程状态包括已发布、草稿、异常和运行中。 业务域包括采购管理、人力资源、库存管理、合同管理和考勤管理。 制作自动化流程详情页，页面标题为自动化流程详情，展示基本信息（流程编号、流程名称、业务域、触发方式、流程状态、运行次数、成功率、最近运行时间、负责人、流程说明）和自动化契约（运行身份、数据范围、触发对象、写操作数量、幂等键、仿真通过率、发布门禁结论）。 自动化流程详情页的页签包括节点清单、问题清单、仿真记录和版本与变更。 节点清单的列有节点序号、节点名称、节点类型、节点说明和需求依据。 问题清单的列有问题编号、问题类型、问题描述、影响范围和处理状态。 仿真记录的列有仿真批次、样例数据、断言结果、覆盖边界和耗时。 版本与变更的列有版本号、变更类型、变更说明、变更人和变更时间。 自动化流程详情页支持编辑，自动化流程编辑页支持修改流程基本信息、节点清单和问题清单，编辑支持增行、删行，保存后跳转到详情页。 制作运行记录列表页，页面标题为运行记录列表，字段有运行编号、所属流程、触发来源、运行状态、开始时间、耗时和运行身份，要能查询、高级查询和查看详情。 运行状态包括成功、失败和运行中。 运行日志详情页展示基本信息（运行编号、所属流程、触发来源、运行状态、开始时间、耗时、运行身份）和节点日志。 节点日志的列有节点序号、节点名称、节点类型、执行状态、耗时、输入摘要、输出摘要和错误信息。 初始8条自动化流程记录如下： - AF-2026-001，流程名称采购高风险订单复核，业务域采购管理，触发方式采购订单提交后，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人周敏。 - AF-2026-002，流程名称员工任职自动分角色，业务域人力资源，触发方式任职变更单审核通过后，流程状态已发布，运行次数128，成功率99.2%，最近运行时间2026-12-20 09:12，负责人林岚。 - AF-2026-003，流程名称员工离职权限回收，业务域人力资源，触发方式离职单生效后，流程状态已发布，运行次数64，成功率100%，最近运行时间2026-12-20 08:40，负责人林岚。 - AF-2026-004，流程名称合同到期提醒，业务域合同管理，触发方式每天 09:00，流程状态草稿，运行次数0，成功率—，最近运行时间—，负责人陈默。 - AF-2026-005，流程名称库存低于安全库存自动补货，业务域库存管理，触发方式库存变动，流程状态异常，运行次数212，成功率94.3%，最近运行时间2026-12-20 07:05，负责人陈默。 - AF-2026-006，流程名称试用期到期转正提醒，业务域人力资源，触发方式每天 08:00，流程状态已发",
+      "locator": ".prototype-builder/run-2026-12-17T02-53-46-909Z-acd8c0/requirement.md",
+      "checksum": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+      "checksumKind": "file-content",
+      "bytes": 5935
+    },
+    {
+      "id": "source-3c67dc5a29efee92",
+      "title": "ai-automation 不可变规划快照",
+      "kind": "plan-snapshot",
+      "tags": [],
+      "note": "",
+      "summary": "{ \"version\": 1, \"name\": \"ai-automation\", \"terminal\": \"pc\", \"title\": \"AI 自动化\", \"requirement\": \"requirements.md\", \"frame\": \"workbench\", \"theme\": \"red\", \"entry\": \"AutomationHome\", \"semanticReview\": { \"status\": \"complete\", \"method\": \"agent\", \"reviewer\": \"agent:kimi-code\", \"findings\": [], \"rules\": [], \"unresolved\": [] }, \"businessFlowDiagram\": { \"choice\": \"skip\", \"sourceQuote\": \"本次不生成业务流程图\" }, \"shellScope\": { \"sourceQuote\": \"本次保留 BIP 工作台外壳，使用工作台外壳交付。\" }, \"requirementCoverage\": { \"unimplemented\": [], \"approximated\": [] }, \"requirementAttestation\": { \"delivered\": \"FULL\", \"reason\": \"六个页面、两条流程主线、首页指标与入口、明细页签与演示数据均按需求原文逐句登记并出包；语义与页面效果仍需人工与浏览器验收。\" }, \"usageIntent\": { \"status\": \"resolved\", \"scenario\": \"customer-demo\", \"frame\": \"workbench\", \"deliveryFormat\": \"single-html\", \"sourceQuotes\": [ \"用于客户演示\", \"本次保留 BIP 工作台外壳，使用工作台外壳交付\" ], \"assessment\": { \"purpose\": { \"value\": \"customer-demo\", \"sourceQuotes\": [ \"用于客户演示\" ] }, \"frame\": { \"value\": \"workbench\", \"sourceQuotes\": [ \"本次保留 BIP 工作台外壳，使用工作台外壳交付\" ] }, \"deliveryFormat\": { \"value\": null, \"sourceQuotes\": [] } } }, \"entities\": { \"automationHome\": { \"identity\": \"id\", \"fields\": [], \"records\": [] }, \"automationFlow\": { \"identity\": \"flowCode\", \"fields\": [ { \"key\": \"flowCode\", \"label\": \"流程编号\", \"type\": \"text\", \"display\": \"link\", \"linkTarget\": { \"entity\": \"automationFlow\", \"page\": \"AutomationFlowDetail\", \"relation\": \"same-record\", \"sourceQuote\": \"流程编号\" }, \"sourceQuote\": \"流程编号\" }, { \"key\": \"flowName\", \"label\": \"流程名称\", \"type\": \"text\", \"sourceQuote\": \"流程名称\" }, { \"key\": \"businessDomain\", \"label\": \"业务域\", \"type\": \"select\", \"options\": [ \"采购管理\", \"人力资源\", \"库存管理\"",
+      "locator": ".prototype-builder/run-2026-12-17T02-53-46-909Z-acd8c0/plan.json",
+      "checksum": "39aea55f85667346d92eccee0f90e64f977b803ccabee2301fe21a37d3b62135",
+      "checksumKind": "file-content",
+      "bytes": 77162
+    }
+  ],
+  "runs": [
+    {
+      "id": "run-2026-12-17T02-53-46-909Z-acd8c0",
+      "taskId": "ai-automation",
+      "title": "AI 自动化",
+      "status": "PASS",
+      "work": ".prototype-builder/run-2026-12-17T02-53-46-909Z-acd8c0",
+      "output": "../delivery",
+      "sources": [
+        "source-3c67dc5a29efee92",
+        "source-e3fae78dd0618b38",
+        "source-aae604b461e18ccd"
+      ],
+      "modes": [
+        "workbench",
+        "list",
+        "detail",
+        "edit"
+      ],
+      "components": [
+        "field-text",
+        "field-select",
+        "field-number",
+        "field-textarea",
+        "Workbench",
+        "DataTable",
+        "SearchForm",
+        "DataForm",
+        "EditTable"
+      ],
+      "pages": [
+        {
+          "id": "AutomationHome",
+          "title": "AI 自动化工作台",
+          "mode": "workbench",
+          "template": "StandardWorkbenchTinperTemplate"
+        },
+        {
+          "id": "AutomationFlowList",
+          "title": "自动化流程列表",
+          "mode": "list",
+          "template": "StandardListTinperTemplate"
+        },
+        {
+          "id": "AutomationFlowDetail",
+          "title": "自动化流程详情",
+          "mode": "detail",
+          "template": "DetailPageTinperTemplate"
+        },
+        {
+          "id": "AutomationFlowEdit",
+          "title": "自动化流程编辑",
+          "mode": "edit",
+          "template": "DetailPageTinperTemplateEdit"
+        },
+        {
+          "id": "AutomationRunList",
+          "title": "运行记录列表",
+          "mode": "list",
+          "template": "StandardListTinperTemplate"
+        },
+        {
+          "id": "RunLogDetail",
+          "title": "运行日志详情",
+          "mode": "detail",
+          "template": "DetailPageTinperTemplate"
+        }
+      ],
+      "issues": [],
+      "evidence": [
+        {
+          "id": "build",
+          "title": "实际构建与交付资源校验",
+          "file": ".prototype-builder/run-2026-12-17T02-53-46-909Z-acd8c0/verification.json",
+          "checksum": "dbb0c195f40628b9950d80a919975f2e702b84485b4284072e34a7666860b48d",
+          "status": "PASS"
+        }
+      ],
+      "sourceChecksums": {
+        "source-3c67dc5a29efee92": "39aea55f85667346d92eccee0f90e64f977b803ccabee2301fe21a37d3b62135",
+        "source-e3fae78dd0618b38": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+        "source-aae604b461e18ccd": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8"
+      },
+      "at": "2026-12-17T02:53:56.124Z"
+    }
+  ],
+  "rules": [],
+  "events": [
+    {
+      "at": "2026-12-17T02:53:46.932Z",
+      "action": "register-source",
+      "id": "source-e3fae78dd0618b38"
+    },
+    {
+      "at": "2026-12-17T02:53:46.953Z",
+      "action": "register-source",
+      "id": "source-959138d7180dde6c"
+    },
+    {
+      "at": "2026-12-17T02:53:46.976Z",
+      "action": "register-source",
+      "id": "source-aae604b461e18ccd"
+    },
+    {
+      "at": "2026-12-17T02:53:46.998Z",
+      "action": "register-source",
+      "id": "source-3c67dc5a29efee92"
+    },
+    {
+      "at": "2026-12-17T02:53:56.124Z",
+      "action": "record-run",
+      "id": "run-2026-12-17T02-53-46-909Z-acd8c0"
+    }
+  ]
+}

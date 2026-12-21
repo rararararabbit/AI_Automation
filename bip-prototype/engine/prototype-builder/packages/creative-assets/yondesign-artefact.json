@@ -1,0 +1,80 @@
+{
+  "schemaVersion": "yondesign.artefact/v1",
+  "id": "creative-assets",
+  "kind": "capability",
+  "version": "0.1.0",
+  "directory": "packages/creative-assets",
+  "fileBasis": "发行选集：scripts/distribution-policy.mjs 的 selectReleaseFiles（磁盘遍历 ∩ 发行策略 ∩ 具名成员资格，Git 只标身份；冻结时改吃外置库存文件），排除本清单自身与四条历史宿主原件",
+  "entryBudget": 2000,
+  "requires": {
+    "artefacts": []
+  },
+  "capability": {
+    "optional": true,
+    "provides": [
+      "creative-asset-planning",
+      "provider-readiness-audit",
+      "labelled-placeholder-authoring"
+    ],
+    "entrypoint": {
+      "program": "python3",
+      "script": "scripts/assets.py",
+      "staticArgs": [
+        "--json"
+      ]
+    },
+    "prerequisites": [
+      {
+        "name": "python3",
+        "kind": "program",
+        "detail": "只用标准库；计划、审计与占位图都只需要它。"
+      },
+      {
+        "name": "generation-service-credentials",
+        "kind": "service",
+        "detail": "远端生成分支需要（GEMINI_API_KEY 或 GOOGLE_API_KEY）：缺失只阻该分支，槽位保持 OPEN 并点名缺项。"
+      },
+      {
+        "name": "node-and-npm",
+        "kind": "program",
+        "detail": "组件拉取分支需要 npx：缺失同上，只阻该分支。"
+      },
+      {
+        "name": "network",
+        "kind": "network",
+        "detail": "两条远程分支需要；本能力自身永不联网，因此对该项只报未证实。"
+      }
+    ],
+    "dataBoundary": "data/data-boundary.json"
+  },
+  "fileCount": 5,
+  "totalBytes": 31983,
+  "contentDigest": "664ea31566f58f812a270d998432bc6754868d7a79e8b2a88b8cb3f91f12e377",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "caa520f61a64dd9f1b5a0ef3a6e3fc9a6e5bbc2ef620fe8b482214fa121659a0",
+      "bytes": 2176
+    },
+    {
+      "path": "data/data-boundary.json",
+      "sha256": "eada27f580844555731b459a19daec9c7039eb61fde9d3194641efdb4b7a711a",
+      "bytes": 3366
+    },
+    {
+      "path": "data/providers.json",
+      "sha256": "fa84aa7a5e202986b2cf7cfd1ae9c4eea9209850762cd7a1c88acf37df8e4cb1",
+      "bytes": 3971
+    },
+    {
+      "path": "references/third-party.json",
+      "sha256": "459a202938e76f04e2c947de8fb406b1bf41e1190e57babf914ec96fb4708da4",
+      "bytes": 3023
+    },
+    {
+      "path": "scripts/assets.py",
+      "sha256": "46504322b552ecf8da361b87b2e44d346d936fe041d62ce92f645671e7bfce6c",
+      "bytes": 19447
+    }
+  ]
+}

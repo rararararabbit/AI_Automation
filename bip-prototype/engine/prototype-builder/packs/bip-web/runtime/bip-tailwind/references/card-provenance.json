@@ -1,0 +1,42 @@
+{
+  "baselineArchiveSha256": "391b7ca6919a8dbb1f7de21234a9f8fe80e1f7d0a248b0d04c20fe14a281efec",
+  "files": {
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/Table.js": "f961d6541b0cfeaf36f6f8a2f89aa2d796e4942aecc812c24aa2f730a9d343bd",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/Table.css": "03c191b9e684619b9d5412143b49ddf61bebb1d7ea5da0c87bc76acd41a8ea5e",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/CardTable.js": "d47225c78165068df222237e67b85ae04783eb8fc99fd76a949de9b722a2df14",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/CardTableItem.js": "7b9c9a3b2aab2e006885328dae55a9898fbf0c7a4d8f12172f84415217b696cd",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/CardItem.css": "d1a519dc5061b5646d52b1c7f3b49753ce12d3c498d71bb5dca844ff51d94930",
+    "tne-tinpernextpro-fe/lib/components/DataTable/src/components/CardTableOperations.js": "3334d2b280f694318d1c8f8d352e3ca3b57e417214a4f830fbd4800bd284959f",
+    "@tinper/next-ui/es/wui-empty/src/Empty.js": "21f771950e378af4dc524ce1a4229bcea49301cb1655e40a9da6af1a9dcde04a",
+    "@tinper/next-ui/es/wui-empty/src/defaultEmpty.js": "65e3ce8ac4bfdbc7ccb9079c3a65292c47a85fbda1bb15307bc7f1f117e70926",
+    "@tinper/next-ui/es/wui-core/src/config/updatePrefix.js": "1a6c5f2e3006496339179cf37fca7db0a484694a7e1a36d6ee5180629b44c277",
+    "@tinper/next-ui/lib/wui-empty/src/Empty.css": "9a87075cbd6e309614230aa13e40d28a4ba3050d72cfb69004e6f904e4017286",
+    "@tinper/next-ui/lib/wui-core/index.css": "43e7ae94a1c5e528a7eea717845678b3e92d560c5d2679ba45da4d0daec137bc",
+    "@tinper/next-ui/lib/wui-core/iconfont.css": "07712b0bd906536953ad45321adb869adf3b4f9dd1030b6d491278c23bb83b44",
+    "@tinper/next-ui/lib/wui-tag/src/Tag.css": "520b5b5d4c3bf41e073d8ca3d43e275aa367d0a383f14de8a7b88bb44d32fd21",
+    "@tinper/next-ui/lib/wui-button/src/Button.css": "8620f8065bcabb55d8406450a87892caecac7a85d1227cae03e46552a99aeb5d",
+    "@tinper/next-ui/es/wui-empty/src/images/noData.png": "277788da3e41ea7d2930aaee873003fc1800d596d134473e6c0925604d5c826e",
+    "src/generated/StandardListTinperTemplate/index.jsx": "c824f990c0610abdac10552e2767aaeb40066841b005b2a804b35db844860628",
+    "src/generated/StandardListTinperTemplate/templateModel.js": "e8bd9d5eb6c08ab39b797513c988fa66a31035409a091d89f2f31a900ae08892",
+    "src/generated/StandardListTinperTemplate/templateColumns.jsx": "20b2f1e5df8d573368bfab020685764d11566bed6ab3228377c5f8a45b6347dc"
+  },
+  "scope": "标准列表家族、中文 LTR、普通规范业务记录的卡片字段及内置渲染器；不覆盖自定义函数渲染、外部主题变量和完整页面组合。",
+  "method": "原物化器真实生成采购/报销列配置，再对照候选元数据。CardItem、CardTable 和 CardTableOperations 原函数体在隔离环境中执行为元素描述；hooks/集合工具/叶组件为适配器。图片直接校验原依赖字节。",
+  "verified": [
+    "cardIndex/cardTitle 按原物化结果保留，不擅自补字段",
+    "基础模板与业务实例不同的角标/状态卡片范围",
+    "信息顺序、隐藏表格列、false 标题、零值和金额格式",
+    "原函数 rowKey 被当字段读取的 undefined 复选行为",
+    "卡片普通按钮与省略号菜单，正确动作且不激活表格行",
+    "卡片与表格不同的 disabled 处理",
+    "原图片位、空态 PNG 和描述",
+    "内置附件反馈使用正确字段"
+  ],
+  "limitations": [
+    "没有完整原 React 页面和受控选中状态链运行",
+    "复选缺陷仅在已声明普通规范记录条件下复现；跨模式异常键清理尚待完整运行",
+    "字体、图标、复选控件、菜单容器与滚动的物理表现未验收",
+    "宽度观察、四列和间距仅有源声明/计算输入对照",
+    "全部页面状态与像素仍未执行"
+  ]
+}

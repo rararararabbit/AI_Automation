@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "pcTemplates": {
+    "list": "StandardListTinperTemplate",
+    "detail": "DetailPageTinperTemplate",
+    "edit": "DetailPageTinperTemplateEdit",
+    "flow": "DetailPageFlowTinperTemplate",
+    "switch": "DetailPageLayoutSwitchTinperTemplate",
+    "tree-list": "ApiSupportPublish",
+    "workbench": "StandardWorkbenchTinperTemplate",
+    "dashboard": "StandardDashboardTinperTemplate"
+  },
+  "mobileModes": [
+    "mobile-list-card",
+    "mobile-detail-edit",
+    "mobile-detail-browse",
+    "mobile-detail-flow-browse"
+  ],
+  "layoutRecipes": {
+    "basic-horizontal-layout.v1": {
+      "relationship": "base",
+      "base": [
+        "basic-layout-shell"
+      ]
+    },
+    "basic-vertical-layout.v1": {
+      "relationship": "base",
+      "base": [
+        "basic-layout-shell"
+      ]
+    },
+    "standard-list-workspace.v1": {
+      "relationship": "base",
+      "base": [
+        "standard-list"
+      ]
+    },
+    "tree-list.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-list"
+      ],
+      "extends": [
+        "standard-list-workspace.v1"
+      ]
+    },
+    "detail-page-browse-template-tinper.v1": {
+      "relationship": "base",
+      "base": [
+        "standard-detail"
+      ]
+    },
+    "detail-with-assistant.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-detail"
+      ],
+      "extends": [
+        "detail-page-browse-template-tinper.v1"
+      ]
+    },
+    "record-workspace-left-list-detail.v1": {
+      "relationship": "composite",
+      "base": [
+        "standard-list",
+        "standard-detail"
+      ],
+      "extends": [
+        "standard-list-workspace.v1",
+        "detail-with-assistant.v1"
+      ]
+    },
+    "tree-detail-workspace.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-detail"
+      ],
+      "extends": [
+        "detail-page-browse-template-tinper.v1"
+      ]
+    },
+    "tree-edit-workspace.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-edit"
+      ],
+      "extends": [
+        "detail-page-browse-template-tinper.v1"
+      ]
+    },
+    "table-group-workspace.v1": {
+      "relationship": "composite",
+      "base": [
+        "standard-list"
+      ],
+      "extends": [
+        "standard-list-workspace.v1"
+      ]
+    },
+    "component-workspace.v1": {
+      "relationship": "composite",
+      "base": [
+        "basic-layout-shell"
+      ],
+      "extends": [
+        "basic-horizontal-layout.v1",
+        "basic-vertical-layout.v1"
+      ]
+    }
+  },
+  "primitives": [
+    "page-shell",
+    "workspace-frame",
+    "split",
+    "pane",
+    "stack",
+    "grid",
+    "tabs",
+    "scroll",
+    "overlay"
+  ],
+  "dashboard": {
+    "blocks": [
+      "metric",
+      "chart",
+      "table",
+      "heatmap",
+      "funnel",
+      "organization",
+      "ledger",
+      "notice",
+      "text",
+      "summary"
+    ],
+    "charts": [
+      "line",
+      "area",
+      "bar",
+      "stacked",
+      "combo",
+      "pie",
+      "donut",
+      "scatter",
+      "pareto"
+    ],
+    "actions": [
+      "search",
+      "switch-tab",
+      "switch-card",
+      "drill",
+      "detail",
+      "definitions",
+      "thresholds",
+      "refresh",
+      "fullscreen",
+      "export",
+      "sort",
+      "paginate",
+      "local-action"
+    ]
+  }
+}

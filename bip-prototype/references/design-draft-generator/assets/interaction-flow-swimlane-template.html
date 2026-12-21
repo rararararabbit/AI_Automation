@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>交互流程泳道图模板</title>
+  <style>
+    :root { --line:#2f3437; --lane:#d8dde3; --text:#1f2328; --muted:#5f6b7a; --node:#fff; --border:#b8c0cc; --note:#fff8c5; --note-border:#e5c84c; --accent:#2563eb; --danger:#d4380d; --bg:#f6f8fb; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); }
+    .page { width:1280px; margin:0 auto; padding:28px 32px 36px; box-sizing:border-box; }
+    h1 { margin:0 0 8px; font-size:24px; }
+    .subtitle,.footer { color:var(--muted); line-height:1.6; }
+    .subtitle { margin:0 0 18px; font-size:14px; }
+    .phase-strip { display:flex; gap:8px; margin:0 0 14px; }
+    .phase { flex:1; padding:10px 12px; background:#fff; border:1px solid #dfe4ea; border-radius:6px; color:#374151; font-size:12px; line-height:1.4; }
+    .phase strong { display:block; color:#1f2328; font-size:13px; margin-bottom:3px; }
+    .phase[data-confirmation="pending"] { background:#fff8c5; border-color:#e5c84c; }
+    .canvas { background:#fff; border:1px solid #dfe4ea; border-radius:8px; box-shadow:0 6px 18px rgba(31,35,40,.08); overflow:hidden; }
+    svg { display:block; width:100%; height:auto; }
+    .lane-title { font-size:17px; font-weight:700; fill:#1f2328; }
+    .node-title { font-size:14px; font-weight:650; fill:#1f2328; }
+    .node-text { font-size:12px; fill:#4b5563; }
+    .note-text { font-size:12px; fill:#594400; }
+    .small { font-size:11px; fill:#6b7280; }
+    .footer { margin-top:12px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>交互流程名称 - 纵向泳道图</h1>
+    <p class="subtitle">用于需求评审：说明用户、页面/业务系统与外部系统之间的主路径、异常路径和恢复线索。</p>
+    <section class="phase-strip" aria-label="业务阶段条">
+      <div class="phase" data-phase-id="PH-001" data-confirmation="pending" data-source-ref="替换为 PRD 业务流程"><strong>PH-001 定位事项</strong>识别入口和责任人</div>
+      <div class="phase" data-phase-id="PH-002" data-confirmation="pending" data-source-ref="替换为 PRD 页面流程"><strong>PH-002 确认结果</strong>确认关键结果和状态</div>
+      <div class="phase" data-phase-id="PH-003" data-confirmation="pending" data-source-ref="替换为 PRD 判断依据"><strong>PH-003 依据追溯</strong>比较数据并查看来源</div>
+      <div class="phase" data-phase-id="PH-004" data-confirmation="pending" data-source-ref="替换为 PRD 操作规则"><strong>PH-004 执行决策</strong>完成主动作或恢复动作</div>
+      <div class="phase" data-phase-id="PH-005" data-confirmation="pending" data-source-ref="替换为 PRD 下游范围"><strong>PH-005 后置承接</strong>回显成功或失败线索</div>
+    </section>
+    <section class="canvas" aria-label="交互流程纵向泳道图">
+      <svg viewBox="0 0 1216 760" role="img" aria-label="交互流程纵向泳道图">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--line)"/></marker>
+          <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--danger)"/></marker>
+        </defs>
+        <rect width="1216" height="760" fill="#fff"/>
+        <rect width="1216" height="58" fill="#f2f5f9"/>
+        <line x1="304" y1="0" x2="304" y2="760" stroke="var(--lane)" stroke-width="2"/>
+        <line x1="608" y1="0" x2="608" y2="760" stroke="var(--lane)" stroke-width="2"/>
+        <line x1="912" y1="0" x2="912" y2="760" stroke="var(--lane)" stroke-width="2"/>
+        <text x="152" y="36" text-anchor="middle" class="lane-title" id="LANE-001" data-lane="user" data-lane-type="role" data-confirmation="pending" data-source-ref="替换为角色/权限来源">业务用户</text>
+        <text x="456" y="36" text-anchor="middle" class="lane-title" id="LANE-002" data-lane="page" data-lane-type="page" data-confirmation="pending" data-source-ref="替换为页面范围来源">业务页面 / 系统</text>
+        <text x="760" y="36" text-anchor="middle" class="lane-title" id="LANE-003" data-lane="rule" data-lane-type="data-rule" data-confirmation="pending" data-source-ref="替换为数据/规则来源">规则 / 数据服务</text>
+        <text x="1064" y="36" text-anchor="middle" class="lane-title" id="LANE-004" data-lane="external" data-lane-type="workflow" data-confirmation="pending" data-source-ref="替换为流程/接口来源">流程 / 外部系统</text>
+
+        <circle cx="152" cy="92" r="11" fill="var(--line)" data-flow-id="S-START"/>
+        <path d="M152 103V126" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+        <g id="P-001" data-flow-id="P-001">
+          <rect x="60" y="126" width="184" height="58" rx="13" fill="var(--node)" stroke="var(--border)"/>
+          <text x="152" y="150" text-anchor="middle" class="node-title">用户输入 / 定位事项</text>
+          <text x="152" y="171" text-anchor="middle" class="node-text">替换为当前业务任务</text>
+        </g>
+        <path d="M152 184V224" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+        <g id="A-001" data-flow-id="A-001">
+          <rect x="358" y="224" width="196" height="64" rx="13" fill="var(--node)" stroke="var(--border)"/>
+          <text x="456" y="249" text-anchor="middle" class="node-title">系统处理 / 页面反馈</text>
+          <text x="456" y="270" text-anchor="middle" class="node-text">替换为可观察结果</text>
+        </g>
+        <path d="M554 256H670" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+        <g id="S-001" data-flow-id="S-001">
+          <rect x="670" y="224" width="180" height="64" rx="13" fill="var(--node)" stroke="var(--border)"/>
+          <text x="760" y="249" text-anchor="middle" class="node-title">规则判断 / 数据返回</text>
+          <text x="760" y="270" text-anchor="middle" class="node-text">标注来源和更新时间</text>
+        </g>
+        <path d="M850 256H970" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+        <g id="P-002" data-flow-id="P-002">
+          <rect x="970" y="224" width="184" height="64" rx="13" fill="var(--node)" stroke="var(--border)"/>
+          <text x="1062" y="249" text-anchor="middle" class="node-title">外部系统协同</text>
+          <text x="1062" y="270" text-anchor="middle" class="node-text">待接口证据确认</text>
+        </g>
+        <path d="M760 288V350" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+        <polygon points="760,350 842,408 760,466 678,408" fill="#fff" stroke="var(--border)" stroke-width="1.6" id="A-002" data-flow-id="A-002"/>
+        <text x="760" y="403" text-anchor="middle" class="node-title">是否满足条件</text>
+        <text x="760" y="424" text-anchor="middle" class="node-text">标注业务判断</text>
+        <path d="M678 408H554" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+        <text x="618" y="395" class="small">是</text>
+        <g id="S-002" data-flow-id="S-002">
+          <rect x="358" y="378" width="196" height="64" rx="13" fill="var(--node)" stroke="var(--border)"/>
+          <text x="456" y="403" text-anchor="middle" class="node-title">完成主流程</text>
+          <text x="456" y="424" text-anchor="middle" class="node-text">用户可继续或提交</text>
+        </g>
+        <path d="M842 408H970" stroke="var(--danger)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowRed)"/>
+        <text x="884" y="395" class="small">否 / 异常</text>
+        <g id="F-001" data-flow-id="F-001">
+          <rect x="930" y="378" width="222" height="76" rx="8" fill="#fff1f0" stroke="var(--danger)"/>
+          <text x="1041" y="404" text-anchor="middle" class="node-title" fill="#5c1d00">异常 / 证据缺口</text>
+          <text x="1041" y="425" text-anchor="middle" class="node-text" fill="#5c1d00">说明原因、影响和下一步</text>
+        </g>
+        <path d="M930 416H820V520H554" fill="none" stroke="var(--danger)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrowRed)"/>
+        <g id="A-003" data-flow-id="A-003">
+          <rect x="358" y="490" width="196" height="64" rx="13" fill="var(--note)" stroke="#e5c84c"/>
+          <text x="456" y="515" text-anchor="middle" class="node-title">补充 / 重试 / 返回</text>
+          <text x="456" y="536" text-anchor="middle" class="node-text">明确是否可恢复</text>
+        </g>
+        <path d="M456 554V620" stroke="var(--line)" stroke-width="2" marker-end="url(#arrow)"/>
+        <circle cx="456" cy="650" r="11" fill="var(--line)"/>
+        <circle cx="456" cy="650" r="18" fill="none" stroke="var(--line)" stroke-width="2"/>
+        <text x="152" y="710" text-anchor="middle" class="small">图例：普通步骤</text>
+        <text x="456" y="710" text-anchor="middle" class="small">判断与主路径</text>
+        <text x="760" y="710" text-anchor="middle" class="small">异常 / 证据缺口</text>
+        <text x="1064" y="710" text-anchor="middle" class="small">补充、重试或返回</text>
+      </svg>
+    </section>
+    <p class="footer">请替换标题、泳道、节点和说明；保留 P/A/S/F ID、正向/逆向/异常路径以及来源和待验证边界。</p>
+  </main>
+</body>
+</html>

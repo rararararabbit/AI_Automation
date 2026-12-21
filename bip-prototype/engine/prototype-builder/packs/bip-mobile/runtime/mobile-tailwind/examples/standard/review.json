@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "input": "ux-smartbuilder-tailwind/mobile-tailwind/examples/standard/requirements.md",
+  "purpose": "routing-only",
+  "semanticReview": "NOT_PERFORMED",
+  "inputSha256": "774d73ed25f7272becc6681a946e8281d3d123f12f2c43f72df158589790f773",
+  "blocked": false,
+  "pages": [
+    {
+      "input": "list-card",
+      "hit": "mobile-list-card",
+      "confidence": "high",
+      "routingConfidence": "high",
+      "semanticReview": "NOT_PERFORMED",
+      "blocked": false,
+      "redirect": "",
+      "candidates": [
+        {
+          "mode": "mobile-list-card",
+          "score": 11,
+          "evidence": {
+            "goal": [
+              "列表",
+              "查询",
+              "浏览"
+            ],
+            "structure": [
+              "卡片列表"
+            ],
+            "flow": []
+          }
+        },
+        {
+          "mode": "mobile-detail-edit",
+          "score": 3,
+          "evidence": {
+            "goal": [
+              "编辑"
+            ],
+            "structure": [],
+            "flow": []
+          }
+        },
+        {
+          "mode": "mobile-workbench",
+          "score": 0,
+          "evidence": {
+            "goal": [],
+            "structure": [],
+            "flow": []
+          }
+        }
+      ],
+      "evidence": [
+        "列表",
+        "查询",
+        "浏览",
+        "卡片列表"
+      ],
+      "status": {
+        "mode": "none",
+        "good": [],
+        "mapped": [],
+        "aliasHits": [],
+        "nonStandard": [],
+        "standardSet": [
+          "开立",
+          "审批中",
+          "已驳回",
+          "已审核",
+          "已取消"
+        ],
+        "exemption": "",
+        "machine": "references/voucher-status-machine.json"
+      }
+    },
+    {
+      "input": "detail-edit",
+      "hit": "mobile-detail-edit",
+      "confidence": "high",
+      "routingConfidence": "high",
+      "semanticReview": "NOT_PERFORMED",
+      "blocked": false,
+      "redirect": "",
+      "candidates": [
+        {
+          "mode": "mobile-detail-edit",
+          "score": 20,
+          "evidence": {
+            "goal": [
+              "详情",
+              "编辑",
+              "表单",
+              "单据详情"
+            ],
+            "structure": [
+              "必填",
+              "附件",
+              "日期选择"
+            ],
+            "flow": [
+              "保存",
+              "取消"
+            ]
+          }
+        },
+        {
+          "mode": "mobile-workbench",
+          "score": 0,
+          "evidence": {
+            "goal": [],
+            "structure": [],
+            "flow": []
+          }
+        },
+        {
+          "mode": "mobile-list-card",
+          "score": 0,
+          "evidence": {
+            "goal": [],
+            "structure": [],
+            "flow": []
+          }
+        }
+      ],
+      "evidence": [
+        "详情",
+        "编辑",
+        "表单",
+        "单据详情",
+        "必填",
+        "附件",
+        "日期选择",
+        "保存",
+        "取消"
+      ],
+      "status": {
+        "mode": "none",
+        "good": [],
+        "mapped": [],
+        "aliasHits": [],
+        "nonStandard": [],
+        "standardSet": [
+          "开立",
+          "审批中",
+          "已驳回",
+          "已审核",
+          "已取消"
+        ],
+        "exemption": "",
+        "machine": "references/voucher-status-machine.json"
+      }
+    }
+  ],
+  "reason": "",
+  "requirementFile": "requirements.md"
+}

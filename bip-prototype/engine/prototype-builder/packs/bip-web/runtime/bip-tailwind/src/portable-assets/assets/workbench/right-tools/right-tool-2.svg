@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="22px" height="22px" viewBox="0 0 22 22" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>帮助 (1)</title>
+    <defs>
+        <linearGradient x1="40.2002424%" y1="0%" x2="40.2002424%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FFC95C" offset="0%"></stop>
+            <stop stop-color="#FFA433" offset="100%"></stop>
+        </linearGradient>
+        <path d="M9,18 C4.02943725,18 0,13.9705627 0,9 C0,4.02943725 4.02943725,0 9,0 C13.9705627,0 18,4.02943725 18,9 C17.9888452,13.9659349 13.9659349,17.9888452 9,18 Z M7.84,14.724999 L9.63930436,14.724999 L9.63930436,13 L7.84,13 L7.84,14.724999 Z M9.09616879,3.00424602 C7.10414966,3.00424602 5.2,3.99315707 5.2,6.5546455 L6.9312151,6.5546455 C6.90651081,6.07847537 7.07895493,5.61349335 7.40685706,5.27211436 C7.7347592,4.93073538 8.18827307,4.7440324 8.65775632,4.75714307 C9.3663206,4.75714307 10.3842975,5.02667353 10.3842975,6.10574441 C10.3842975,7.09465546 10.0739501,7.27402609 9.14477742,7.99340669 C8.27938843,8.49607126 7.76586122,9.45001375 7.81645307,10.4609391 L7.81645307,11 L9.58692901,11 C9.58692901,9.38661343 10.6937102,9.20249757 11.5789481,7.89850161 C12.0017847,7.27924715 12.218907,6.53913832 12.1987082,5.78591427 C12.0925862,4.15105998 10.7071716,2.90935174 9.09616879,3.00519508 L9.09616879,3.00424602 Z" id="path-2"></path>
+        <filter x="-19.4%" y="-13.9%" width="138.9%" height="138.9%" filterUnits="objectBoundingBox" id="filter-3">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0.955417578   0 0 0 0 0.748163606   0 0 0 0 0.361600017  0 0 0 0.346031883 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <path d="M9.09616879,3.00424602 C7.10414966,3.00424602 5.2,3.99315707 5.2,6.5546455 L6.9312151,6.5546455 C6.90651081,6.07847537 7.07895493,5.61349335 7.40685706,5.27211436 C7.7347592,4.93073538 8.18827307,4.7440324 8.65775632,4.75714307 C9.3663206,4.75714307 10.3842975,5.02667353 10.3842975,6.10574441 C10.3842975,7.09465546 10.0739501,7.27402609 9.14477742,7.99340669 C8.27938843,8.49607126 7.76586122,9.45001375 7.81645307,10.4609391 L7.81326661,11.9259838 L9.58374255,11.9259838 C9.58374255,11.7416393 9.60137826,10.6499704 9.62829532,10.4991423 C9.83695689,9.32991927 10.7948569,9.05350385 11.5789481,7.89850161 C12.0017847,7.27924715 12.218907,6.53913832 12.1987082,5.78591427 C12.0925862,4.15105998 10.7071716,2.90935174 9.09616879,3.00519508 L9.09616879,3.00424602 Z M7.8433941,14.724999 L9.64269846,14.724999 L9.64269846,13 L7.8433941,13 L7.8433941,14.724999 Z" id="path-4"></path>
+        <filter x="-71.4%" y="-34.1%" width="242.9%" height="185.3%" filterUnits="objectBoundingBox" id="filter-5">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0.552111087   0 0 0 0 0.339034972   0 0 0 0 0.018986298  0 0 0 0.5 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+    </defs>
+    <g id="数智区应用栏样式调整" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="场景/列表/常规" transform="translate(-1413, -162)">
+            <g id="编组-48" transform="translate(1408, 73)">
+                <g id="帮助-(1)" transform="translate(7, 90)">
+                    <g id="形状">
+                        <use fill="black" fill-opacity="1" filter="url(#filter-3)" xlink:href="#path-2"></use>
+                        <use fill="url(#linearGradient-1)" fill-rule="evenodd" xlink:href="#path-2"></use>
+                    </g>
+                    <g id="形状结合">
+                        <use fill="black" fill-opacity="1" filter="url(#filter-5)" xlink:href="#path-4"></use>
+                        <use fill="#FFFFFF" fill-rule="evenodd" xlink:href="#path-4"></use>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

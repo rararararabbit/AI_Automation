@@ -1,0 +1,249 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "name": "Button",
+      "priority": "P0",
+      "source": ".wui-button",
+      "classes": "yd-button / yd-primary / yd-secondary",
+      "implementation": "src/components.mjs",
+      "contract": "原生 button，type=button；主按钮白字，hover 与 disabled 态"
+    },
+    {
+      "name": "ButtonGroup",
+      "priority": "P0",
+      "source": ".wui-btn-group",
+      "classes": "inline-flex items-center gap-2",
+      "implementation": "src/components.mjs",
+      "contract": "同一动作组，不拆分语义"
+    },
+    {
+      "name": "Tag",
+      "priority": "P0",
+      "source": ".wui-tag",
+      "classes": "yd-tag",
+      "implementation": "src/components.mjs",
+      "contract": "状态文字与颜色一起展示"
+    },
+    {
+      "name": "Empty",
+      "priority": "P0",
+      "source": ".wui-empty",
+      "classes": "bip-table-empty",
+      "implementation": "src/js/components/source-list.js + src/js/components/datatable.js + src/css/app.css",
+      "contract": "表格无数据或搜索无结果时显示组件库 noData 插图并横纵居中；同时隐藏小计、合计和分页区域"
+    },
+    {
+      "name": "Icon",
+      "priority": "P0",
+      "source": ".uf",
+      "classes": ".h-4.w-4 + SVG symbol",
+      "implementation": "src/components.mjs",
+      "contract": "24 viewBox，1.5 stroke，aria-label 或装饰隐藏"
+    },
+    {
+      "name": "Input",
+      "priority": "P0",
+      "source": ".wui-input",
+      "classes": "yd-input",
+      "implementation": "src/components.mjs",
+      "contract": "label/aria-label 关联，readonly/disabled 原生语义"
+    },
+    {
+      "name": "Checkbox",
+      "priority": "P0",
+      "source": ".wui-checkbox",
+      "classes": "accent-primary",
+      "implementation": "src/components.mjs",
+      "contract": "原生 input type=checkbox，indeterminate 由选择模型维护"
+    },
+    {
+      "name": "Radio",
+      "priority": "P0",
+      "source": ".wui-radio",
+      "classes": "accent-primary",
+      "implementation": "src/components.mjs",
+      "contract": "同 name 原生排他选择"
+    },
+    {
+      "name": "Tabs",
+      "priority": "P1",
+      "source": ".wui-tabs",
+      "classes": "yd-tab",
+      "implementation": "src/js/components/tabs.js",
+      "contract": "tablist/tab/tabpanel；键盘方向键切换"
+    },
+    {
+      "name": "Collapse",
+      "priority": "P1",
+      "source": ".wui-collapse",
+      "classes": "yd-group-title",
+      "implementation": "src/js/components/collapse.js",
+      "contract": "aria-controls 指向面板；展开状态同步"
+    },
+    {
+      "name": "Dropdown",
+      "priority": "P1",
+      "source": ".wui-dropdown",
+      "classes": "z-overlay border border-line bg-surface shadow-md",
+      "implementation": "src/js/components/dropdown.js",
+      "contract": "原生 popover 顶层承载，统一视口定位并处理边界翻转，点击外部/Escape 收起"
+    },
+    {
+      "name": "Modal",
+      "priority": "P1",
+      "source": ".wui-modal",
+      "classes": "yd-modal",
+      "implementation": "src/js/components/modal.js",
+      "contract": "原生 dialog，左取消右确定，焦点归还"
+    },
+    {
+      "name": "Message",
+      "priority": "P1",
+      "source": ".wui-message",
+      "classes": "yd-message",
+      "implementation": "src/js/components/message.js",
+      "contract": "白底卡片顶部提醒"
+    },
+    {
+      "name": "InlineAlert",
+      "priority": "P1",
+      "source": ".wui-alert",
+      "classes": "bip-inline-alert",
+      "implementation": "src/js/components/inline-alert.js",
+      "contract": "正文顶部常驻平面提示：info/warning/error/success；默认不可关闭；明确需求可关闭后内容上移；不替代Message"
+    },
+    {
+      "name": "Switch",
+      "priority": "P1",
+      "source": ".wui-switch",
+      "classes": "yd-switch",
+      "implementation": "src/js/components/switch.js",
+      "contract": "role=switch 与 aria-checked 同步"
+    },
+    {
+      "name": "Pagination",
+      "priority": "P1",
+      "source": ".wui-pagination",
+      "classes": "flex items-center gap-2",
+      "implementation": "src/js/components/pagination.js",
+      "contract": "边界禁用，大小改变回第一页"
+    },
+    {
+      "name": "Tree",
+      "priority": "P1",
+      "source": ".wui-tree",
+      "classes": "yd-tree-item",
+      "implementation": "src/js/components/tree.js",
+      "contract": "搜索编码和名称、展开、选中回调"
+    },
+    {
+      "name": "Menu",
+      "priority": "P1",
+      "source": ".wui-menu",
+      "classes": "flex / grid + yd-tree-item",
+      "implementation": "src/js/components/menu.js",
+      "contract": "当前项 aria-current；菜单边界只作用于本容器"
+    },
+    {
+      "name": "DataTable",
+      "priority": "P2",
+      "source": ".as-table/.wui-table",
+      "classes": "yd-table",
+      "implementation": "src/js/components/datatable.js",
+      "contract": "行 id 稳定，排序、筛选、定位、锁定、分页、汇总、选择"
+    },
+    {
+      "name": "SearchForm",
+      "priority": "P2",
+      "source": ".as-search-form",
+      "classes": "flex flex-wrap gap-4",
+      "implementation": "src/js/components/searchform.js",
+      "contract": "字段由 queryFields 驱动，方案和条件共用结果模型"
+    },
+    {
+      "name": "DataForm",
+      "priority": "P2",
+      "source": ".as-data-form",
+      "classes": "yd-form-grid / yd-field",
+      "implementation": "src/js/components/dataform.js",
+      "contract": "横向标签，分组、必填、数值、错误就近"
+    },
+    {
+      "name": "EditTable",
+      "priority": "P2",
+      "source": ".as-edit-table",
+      "classes": "yd-table / yd-input",
+      "implementation": "src/js/components/edittable.js",
+      "contract": "每个 tab 独立行集、增删插入、单元格校验"
+    },
+    {
+      "name": "BipAdvancedSearchPanel",
+      "priority": "P2",
+      "source": "shared.BipAdvancedSearchPanel",
+      "classes": "bg-surface border-b border-line",
+      "implementation": "src/js/components/advanced-search.js",
+      "contract": "首版 E01 降级，只展示与展开"
+    },
+    {
+      "name": "BipSearchSchemeEditor",
+      "priority": "P2",
+      "source": "shared.BipSearchSchemeEditor",
+      "classes": "yd-modal / yd-input",
+      "implementation": "src/js/components/search-scheme-editor.js",
+      "contract": "普通方案保存、切换、删除；复杂编辑按 E01"
+    },
+    {
+      "name": "ConfigProvider",
+      "priority": "context",
+      "source": "@tinper/next-ui",
+      "classes": "body font-sans + semantic tokens",
+      "implementation": "tokens.json",
+      "contract": "无需运行时转译，上下文沉淀到 token 和 model"
+    },
+    {
+      "name": "WorkbenchLauncher",
+      "priority": "P1",
+      "source": "Workbench app menu",
+      "classes": "wb-appLauncher / wb-launcherApp / yd-input",
+      "implementation": "src/workbench-components.mjs + src/js/components/source-workbench.js",
+      "contract": "只列出当前工作台提供的快捷应用和交付页；搜索结果通过工作台页签打开"
+    },
+    {
+      "name": "WorkbenchSceneMenu",
+      "priority": "P1",
+      "source": "Workbench left navigation",
+      "classes": "wb-rail / wb-railMenuSection / wb-railMenuItem",
+      "implementation": "src/workbench-components.mjs + src/js/components/source-workbench.js",
+      "contract": "场景分组可折叠、可搜索；仅导航到当前交付包页面"
+    },
+    {
+      "name": "WorkbenchProfileCenter",
+      "priority": "P1",
+      "source": "Workbench profile menu",
+      "classes": "wb-profileCenter / yd-button",
+      "implementation": "src/workbench-components.mjs + src/js/components/source-workbench.js",
+      "contract": "读取 workbenchHome.profile；未配置的个人入口给出提示"
+    },
+    {
+      "name": "WorkbenchFrameTabs",
+      "priority": "P1",
+      "source": "Workbench tab bar",
+      "classes": "wb-tabs / wb-tabItem / yd-tab",
+      "implementation": "src/workbench-components.mjs + src/js/components/source-workbench.js",
+      "contract": "工作台页签可激活、关闭、从列表切换、收起和全屏"
+    }
+  ],
+  "shared": {
+    "CompatibleDataTable": "DataTable",
+    "AuditInfoBar": "src/components.mjs#audit",
+    "BusinessAssistantPanel": "src/components.mjs#assistant",
+    "BusinessAssistantCard": "src/js/app.js#renderIdentity",
+    "ResponsiveActionToolbar": "scripts/render.mjs#toolbar",
+    "DetailPageTitleBar": "scripts/render.mjs#header",
+    "OverallRefreshButton": "src/components.mjs#iconButton",
+    "approval": "src/js/app.js#record-submit",
+    "templateActionRuntime": "src/js/app.js",
+    "useWorkbenchFrameTabs": "src/js/components/workbench.js"
+  }
+}

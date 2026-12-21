@@ -1,0 +1,2014 @@
+{
+  "schemaVersion": "yondesign.artefact/v1",
+  "id": "bip-web",
+  "kind": "pack",
+  "version": "0.1.0",
+  "directory": "packs/bip-web",
+  "fileBasis": "发行选集：scripts/distribution-policy.mjs 的 selectReleaseFiles（磁盘遍历 ∩ 发行策略 ∩ 具名成员资格，Git 只标身份；冻结时改吃外置库存文件），排除本清单自身与四条历史宿主原件",
+  "entryBudget": 2000,
+  "fileCount": 400,
+  "totalBytes": 5958094,
+  "contentDigest": "d874bc332f0341feeb0a91dbe977d0e55b9ddb83fbb22bd9cdef50e9482ed237",
+  "files": [
+    {
+      "path": "commands/serve.mjs",
+      "sha256": "688d1d119c4c5c99663a78c9c4df85f140d9b5c624d78eae83c952b1cca74130",
+      "bytes": 1849
+    },
+    {
+      "path": "lib/legacy.mjs",
+      "sha256": "6bfc752bc622ffa70626546993bf5ddc84f90f4a325499abd6508f00a32e35e3",
+      "bytes": 1379
+    },
+    {
+      "path": "references/third-party.json",
+      "sha256": "a708093cc3444326b950f517aef609c2d8982ef1f3c3c9f4714797732bdb4d14",
+      "bytes": 6027
+    },
+    {
+      "path": "runtime/bip-tailwind/CORRECTION.md",
+      "sha256": "3328c276f75d0694db89c93c614076e5384bd1e07ac40357937f00a30850482c",
+      "bytes": 2044
+    },
+    {
+      "path": "runtime/bip-tailwind/CREATIVE_HANDOFF.md",
+      "sha256": "7ba83200f303218552eee4d6f09aab3b3a9d412f032de45ffb135d0bcaae3b9d",
+      "bytes": 4464
+    },
+    {
+      "path": "runtime/bip-tailwind/EXCEPTIONS.md",
+      "sha256": "0aba10c3a2563fc56ef8f54177bb34f602ba73edbc87d90d8dd029699b61c7d6",
+      "bytes": 5628
+    },
+    {
+      "path": "runtime/bip-tailwind/INSTANCE-CONTRACT.md",
+      "sha256": "736a5615fd1acbd110b83ae05072f7c9856b80fb2209480f7b3b1a5e70937e31",
+      "bytes": 43849
+    },
+    {
+      "path": "runtime/bip-tailwind/INTERACTION_MATRIX.md",
+      "sha256": "41c89f14214b350d701518937838bed3d6fb118bfb497d30abf5d978e7c32376",
+      "bytes": 8140
+    },
+    {
+      "path": "runtime/bip-tailwind/SPEC.md",
+      "sha256": "5a0823616ac6bf3825d705d957bd738ec29b583beb2cd88e957bfe93be500e3c",
+      "bytes": 32215
+    },
+    {
+      "path": "runtime/bip-tailwind/assets/css/app.css",
+      "sha256": "b6fd5ba5bd2f8a66edb2d06f179e1a3d44eaacc0e107cad174e2f8ca26271d35",
+      "bytes": 32564
+    },
+    {
+      "path": "runtime/bip-tailwind/assets/css/compiled-source.json",
+      "sha256": "fa9632ae35d12e322cac401c82c32661571d01c6548c3dd881d271b25cec4419",
+      "bytes": 17721
+    },
+    {
+      "path": "runtime/bip-tailwind/assets/css/tailwind.css",
+      "sha256": "09b9a6fe00d9633895458288d7f93052fb66ca97408bbdf99522846edcbcfb05",
+      "bytes": 300127
+    },
+    {
+      "path": "runtime/bip-tailwind/assets/css/tokens.css",
+      "sha256": "4c808e705938706a05ce3319718b3031bbbcb66b05ad60c94634b803dd882ec7",
+      "bytes": 149999
+    },
+    {
+      "path": "runtime/bip-tailwind/assets/img/icon-glyphs.json",
+      "sha256": "9a5c31ef35ba1cea6d3554e4bbdd938a6806d1b72dfe6be8c486ece8c4b457fd",
+      "bytes": 920
+    },
+    {
+      "path": "runtime/bip-tailwind/assets/img/icons.svg",
+      "sha256": "d0ee2f73634e04aaf74539baab325bcf9ab2c29c79a320cd4d8fd0737b8db076",
+      "bytes": 21161
+    },
+    {
+      "path": "runtime/bip-tailwind/component-map.json",
+      "sha256": "a5adbb5954e1e26762b9a906b44d0b522c2bb05ec67f1596a2031fd196e9eed7",
+      "bytes": 8828
+    },
+    {
+      "path": "runtime/bip-tailwind/data/mock.json",
+      "sha256": "3670289a1b9279bc06d0423e7de1e20d1b05547562e37df1bcc8657f9061d7c2",
+      "bytes": 138092
+    },
+    {
+      "path": "runtime/bip-tailwind/layouts/content.html",
+      "sha256": "4707a9decb280a23a80a9c605f009150c8cc7098c44e19996b372a0cfde063a5",
+      "bytes": 78
+    },
+    {
+      "path": "runtime/bip-tailwind/layouts/detail.html",
+      "sha256": "468aee78d958271cb7bbf761752e5d2ce68799cde5c2d2e2e4d589584a19f53a",
+      "bytes": 137
+    },
+    {
+      "path": "runtime/bip-tailwind/layouts/frame.html",
+      "sha256": "78d064638a6452c75277a243bd297aac5396ced9bc2337f6f3738b9b44301e49",
+      "bytes": 804
+    },
+    {
+      "path": "runtime/bip-tailwind/layouts/split.html",
+      "sha256": "624e87a3c033f083e0900c8814258de67cc6c0a122e0c82314fa2c8ce2b7388d",
+      "bytes": 152
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/00-index.md",
+      "sha256": "ffc562e7ee4c8c932848bb0153a61dff4b2f45b5666483eef547a30d2643ce7b",
+      "bytes": 3632
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/10-global-ui-ue.md",
+      "sha256": "82250fe298d5416a7dc928fc11729e19e04222da7b47fa2dd5574f9aa486286a",
+      "bytes": 3542
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/20-list-page.md",
+      "sha256": "5741e4ee537c777fabed94be89018831aba5e8acecbf4c9abb1fb320cb3ec200",
+      "bytes": 3233
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/21-detail-edit-page.md",
+      "sha256": "48c786234f7818eb5ecd472a919e814edbc250a7f457f0f097f0aa640e2c23c2",
+      "bytes": 2726
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/22-workbench-shell.md",
+      "sha256": "047443aca7d6ff5b31a82bd39e65aa13cceb68ec8844fac62bdf2ab6e00faada",
+      "bytes": 4289
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/23-workbench-home.md",
+      "sha256": "cd66fae4186764186bfaff1a761422c4409ee5bcb22d32f124edb0e68bed65c2",
+      "bytes": 3390
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/24-left-tree-right-table.md",
+      "sha256": "a9ce8f7e961960dd049366de6b182149ccd47e7d02d0489657fe58fc0717b1bc",
+      "bytes": 5503
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/25-data-dashboard.md",
+      "sha256": "2afd49ae506ae6b18b21c1481a662b0d4c82cc54b60690210920328b7d41bdb0",
+      "bytes": 6569
+    },
+    {
+      "path": "runtime/bip-tailwind/ref/26-modal-forms.md",
+      "sha256": "86bf0f23b74e563a6c57a01f739e3c2be132c475f1699fcd2aacacfbd3c9277c",
+      "bytes": 11142
+    },
+    {
+      "path": "runtime/bip-tailwind/references/adapters/detail-edit-provenance.json",
+      "sha256": "16f36c6a06c73d0f8e125f0168966d7d8d217c7847e34b7cc84cae1dca5968b3",
+      "bytes": 261
+    },
+    {
+      "path": "runtime/bip-tailwind/references/adapters/detail-edit.mjs",
+      "sha256": "aede32986d703b5a5e719c548253daec9b407403cb3ad9aff8c7997a24c5744a",
+      "bytes": 9734
+    },
+    {
+      "path": "runtime/bip-tailwind/references/adapters/provenance.json",
+      "sha256": "c221f9569174c5fad9f6cae625d5cb569847216d9c261196a6cd5d2617bd0845",
+      "bytes": 332
+    },
+    {
+      "path": "runtime/bip-tailwind/references/adapters/standard-list.mjs",
+      "sha256": "751353fc4d3d857ec0311aee2c1999a981f963ba8c2f179df5f3c9fcba3de02d",
+      "bytes": 20225
+    },
+    {
+      "path": "runtime/bip-tailwind/references/card-provenance.json",
+      "sha256": "128279482ad2f21d9b2a9dfc99267b3810c7cdb47cd638225081387ccf7a7ffe",
+      "bytes": 3856
+    },
+    {
+      "path": "runtime/bip-tailwind/references/find-lifecycle-provenance.json",
+      "sha256": "933d5b764eb937d78083a3a225fc68250d6d6b4608144e9e4cbf5cbe525fc161",
+      "bytes": 2816
+    },
+    {
+      "path": "runtime/bip-tailwind/references/list-dataflow-provenance.json",
+      "sha256": "74ec3660dfeb075801e78be4efb34799e78016fc7434a549402fd02fb26ac523",
+      "bytes": 2536
+    },
+    {
+      "path": "runtime/bip-tailwind/references/row-action-provenance.json",
+      "sha256": "baa3c2d55ff3ea632f88c9e24156728a85a907d26ef3c04ac9b5666fd27eb7de",
+      "bytes": 3773
+    },
+    {
+      "path": "runtime/bip-tailwind/references/scheme-editor-provenance.json",
+      "sha256": "01acfd2c3ef8949e1d6dd86272cdb5ca5ed5e9ffd1b787a9dae26a31b520c91c",
+      "bytes": 3475
+    },
+    {
+      "path": "runtime/bip-tailwind/references/table-state-provenance.json",
+      "sha256": "51235132c2c77e802c5a864f6a882ab56b92d57116a7e5966dbbbc94eadfb5f4",
+      "bytes": 906
+    },
+    {
+      "path": "runtime/bip-tailwind/references/template-actions-provenance.json",
+      "sha256": "70c8e7fbcb9e2c9ed8123091b38add8ed28c14345c59a4bb39f9c337ca3dc136",
+      "bytes": 395
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/action-registry.mjs",
+      "sha256": "f22406844d01b476ae07835c1b1bd581ab459c23c721cd8208738e4e161a0045",
+      "bytes": 12871
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/build-approval.mjs",
+      "sha256": "56e2729e42bf01aef8b3d9007e4694b0d3aaf4cf55b2ad9bb23061cffdfdc276",
+      "bytes": 1134
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/build-dependencies.mjs",
+      "sha256": "4c2a1d7f7cbdfa95fe2e4dbd68fc46fc6780ced66ab05f56adf939fe22a775fc",
+      "bytes": 3264
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/build-inputs.mjs",
+      "sha256": "bcd96ca9f374271cf813a58fb5142b3f5ea857a646b6b2bd6022df38294008cf",
+      "bytes": 874
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/build-tokens.mjs",
+      "sha256": "2e6ebbd11e5525d8dc336470d421b2404602710839465602c974b2bc06544b92",
+      "bytes": 4136
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/build-workbench.mjs",
+      "sha256": "347ff859ece44c7c8a75c8c1c788b472bd5c24417a9ac73e4a249cee9405a799",
+      "bytes": 486
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/build.mjs",
+      "sha256": "dfade87aa600c3be8b2b941b0cd892af9690674e5ba6d317b6569849e2030eb9",
+      "bytes": 39758
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/business-instance.mjs",
+      "sha256": "c2d8d098106c521aae79d00594fbe1e3eb11b4ad5daa0564d44eb25b90caa800",
+      "bytes": 145670
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/composition.mjs",
+      "sha256": "4bf7b08c085ad849f70a8f14020a69cee534443e7603b3472084d066efb8c13b",
+      "bytes": 29856
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/dashboard-instance.mjs",
+      "sha256": "a5d6b4eb6842b732a108b2bac06372b5901bdcb8c6f82a50aa869f323b0ea651",
+      "bytes": 29848
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/delivery-host.mjs",
+      "sha256": "cbd65f8f165d7f8959ad5b266a5322f97e454ad84eec6248b9e791e8fbb5199f",
+      "bytes": 6795
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/edit-fixture-input.mjs",
+      "sha256": "b904d9777548b0f49d1c3a974c2e783c75743bfc1af6ed46e12c5be445ad00b1",
+      "bytes": 7708
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/fixture-input.mjs",
+      "sha256": "b2c303a5639460160cc6c0b63e3b7c515a33752fbdb692ebc337e8094b66e80c",
+      "bytes": 6218
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/output-directory.mjs",
+      "sha256": "98639e8a0a78beffef16ddf276295f079a28af9136a6d64ad0e0d621b564f80f",
+      "bytes": 3661
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/paths.mjs",
+      "sha256": "3916e0b845e3927feffcdc5d68fd79f9609fef87f402e5fe9d9376d2fe229b0d",
+      "bytes": 689
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/pre-build-checklist.mjs",
+      "sha256": "5794c0296de864e85506edd1bb52949183d9f1f1db5e7410c72e0c83e6aeebe3",
+      "bytes": 9566
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/product.mjs",
+      "sha256": "d68e7b4dacfbd60d6311117cf15bc4e804a133d2e3c6e1ce6c23ac213c88f668",
+      "bytes": 3796
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/render.mjs",
+      "sha256": "dffe96ca058189778aa9a11bf2dd41cd3b06ee765bfb55d30d2b7c714759f988",
+      "bytes": 10666
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/resolve-requirement-doc.mjs",
+      "sha256": "5f69c6a62615d2af19016fa18ceb3d60fcabf429cf59c61879b27340bc4adc1f",
+      "bytes": 4809
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/template-reference-model.mjs",
+      "sha256": "081fffde690058ef1f60520900ce85647341effef401e0e1b1cf291afda299d1",
+      "bytes": 15997
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/tree-list.mjs",
+      "sha256": "4ed83ed2c3db5bc9d3932c0696737800cb0c33ebd1edba2b58abed317ee2f081",
+      "bytes": 13182
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/tree-record.mjs",
+      "sha256": "94dd131f00eb6ed4e0aa6a733f435e8e6a4e10e0d6bbe5979ffc5f1fa0ab5dc7",
+      "bytes": 7406
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/validation-pipeline.py",
+      "sha256": "e155d1589214cdfa9889b592c3b329ea226e3d5944bd12e4019887b9eb5e2c91",
+      "bytes": 1493
+    },
+    {
+      "path": "runtime/bip-tailwind/scripts/workbench-instance.mjs",
+      "sha256": "206363a30ca794a70a3425894fbaf9d8a7ef6de7c48bca78d693f0e2d7c2476d",
+      "bytes": 13500
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/BipAdvancedSearchPanel.spec.md",
+      "sha256": "e6d03c1d7ee4317366ad5c2aa95b82672fee9e27b71e9ec4a0d9d927cefaf117",
+      "bytes": 540
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/BipSearchSchemeEditor.spec.md",
+      "sha256": "7ef344f5ebfd0c423f7db113b9729d158f9674d9a5bd829b1e79b64eb74002b7",
+      "bytes": 550
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Button.spec.md",
+      "sha256": "dc0f91a916c0f287ba2bbaa177a1e32cc3b9782dd09d9aab21d55542fdd92bc6",
+      "bytes": 755
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/ButtonGroup.spec.md",
+      "sha256": "651be287eaa8b5a3dd88d0f692803321bfc8718b57ff72443ac156ff731bc6bb",
+      "bytes": 479
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Checkbox.spec.md",
+      "sha256": "ede8888de7269f4cfb1106e7682c16921b53bde7b240520d3685c2f0f453440a",
+      "bytes": 487
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Collapse.spec.md",
+      "sha256": "4a69a3e6c75a90a49f713ecb91eb8f13506a117a449e035a9e549749d99a1ec3",
+      "bytes": 481
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/ConfigProvider.spec.md",
+      "sha256": "b301d7627b5c7ba0be0ef3c8979ed537dbea5e4a5523e331429e59e9c207cd90",
+      "bytes": 506
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/DataForm.spec.md",
+      "sha256": "ff66237f04106d1bf9c166315fbd28689d04f8a29117309a9c8f1f1bdf0bf2a1",
+      "bytes": 497
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/DataTable.spec.md",
+      "sha256": "f2dab11bdebd62ae0a48662744ff07b55b34e75f7862b1bfb298c6f966e985c8",
+      "bytes": 973
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Dropdown.spec.md",
+      "sha256": "211134fc5bb400414ff2e7b07778123f37aad4c14cc0ff7d48f51738833ec0bf",
+      "bytes": 947
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/EditTable.spec.md",
+      "sha256": "12341231c048dbb713bb21092d9093090534b946da913da11304d1366f27eecd",
+      "bytes": 499
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Empty.spec.md",
+      "sha256": "9764b3bb1c1115e24191e63daa465c51b7aa04b23611e341e34302fa3c980a6c",
+      "bytes": 1361
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Icon.spec.md",
+      "sha256": "0258d904e88a5b6520afc17ac3359b6976e63f3c1d7b0875dc938da65d538ecf",
+      "bytes": 464
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Input.spec.md",
+      "sha256": "b52e9dc83528bcdb4dc050d9d046399d6fa65e99c727dddaa180a01a3fb83ed5",
+      "bytes": 464
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Menu.spec.md",
+      "sha256": "829934efbc116201f93f42ab6b504079703d48726cc51dc6cd68b60df1710f5b",
+      "bytes": 488
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Message.spec.md",
+      "sha256": "2ff7393ae95c9d5db5d29ee766386c45fa65a3c49aba0c59ce60a3434c8806e0",
+      "bytes": 838
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Modal.spec.md",
+      "sha256": "77334c26ea8f62f86ae512482e738c2f876cc4d136fe779ea0e81047296c20ab",
+      "bytes": 1572
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Pagination.spec.md",
+      "sha256": "d25344426dda4c84eb29c9378a82dfc81d23dee252846987f67402e9680206c4",
+      "bytes": 490
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Radio.spec.md",
+      "sha256": "02921f4e8024ccb8342a8a92572490e0f9647b70c32da6bc2a929b17f791aee9",
+      "bytes": 441
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/SearchForm.spec.md",
+      "sha256": "345316b08440e5857d765f97da2d48e65ff9b0904a9bdb44cd4e600c56e6e396",
+      "bytes": 512
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Switch.spec.md",
+      "sha256": "e9ec33856331646cc95a708b569dfe59ed93f74911fcfc976e73f95399a65b6d",
+      "bytes": 456
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Tabs.spec.md",
+      "sha256": "e8f34f236bf69c86982f4ba077d5483653830cbde1d3427a59e0ad286461aa3d",
+      "bytes": 454
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Tag.spec.md",
+      "sha256": "3dd25528c5b786a58ddb672a80afaab92eb9125a679a9db8f28db781f0a16a4d",
+      "bytes": 433
+    },
+    {
+      "path": "runtime/bip-tailwind/specs/Tree.spec.md",
+      "sha256": "330b06cf58ffb70a0c875e395008a6a655413b3fd7fd3cd444871990d886a032",
+      "bytes": 4381
+    },
+    {
+      "path": "runtime/bip-tailwind/src/ai-mark.svg",
+      "sha256": "d92f47d541093b950b37b9b06bbc2ff2f20583171ff88a45330681d576e0021b",
+      "bytes": 1340
+    },
+    {
+      "path": "runtime/bip-tailwind/src/api-components.mjs",
+      "sha256": "87a1df5f003cd7196c0e8a2825ee3d7c14f68e749d23651a42eefbced381015d",
+      "bytes": 5021
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets.json",
+      "sha256": "5f21ada946fa0cd60bcd213782576f596adb732a20dcb7ac251f06a385ec9ac5",
+      "bytes": 503
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/demo-avatar-a.svg",
+      "sha256": "c964db3167069ae4c9c92be667cb1e6dd3938e3560ef0aab5c4f1af99b4ef395",
+      "bytes": 591
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/demo-avatar-b.svg",
+      "sha256": "dedf2de676b564025dc5c3f45b94a5f1fb97d40938760690964254ad06387cb1",
+      "bytes": 591
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/demo-avatar-c.svg",
+      "sha256": "3ef1187d4accbfcfe67032ec0a24dea10dde6031c947d5b3296e16a2909ab310",
+      "bytes": 591
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/demo-avatar-d.svg",
+      "sha256": "714a2ecec83bab88824bd9b4c5ad9ff6966e65ef62ebac28bd979c2e4e009d6b",
+      "bytes": 591
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-approval-attachment.svg",
+      "sha256": "895429924e632554df7238d6f0308c8be65d4edc14239d5a1bdaa7fc40b48f86",
+      "bytes": 1081
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-approval-chat.svg",
+      "sha256": "7b235aa3265d83598bcede07a76fa6f0cfc4146b1365206207494ee85b0892d1",
+      "bytes": 880
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-approval-comment.svg",
+      "sha256": "b5b08a8201bdd3e710fcab8ccdeb25ddd0e336a2705c029bff948298991e0b74",
+      "bytes": 3720
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-approval-stage-new.svg",
+      "sha256": "2e6f0f8a9d7b5958b3079059ab9d94a2600cbc0b32e7a1554a5914063f0c9862",
+      "bytes": 7197
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-cloud-signature.svg",
+      "sha256": "96df6a16cd6a2a1bee12c37fdeff437ee0eed8ee6fce1b6bc033c8d126cf3d1a",
+      "bytes": 1343
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-common-phrase.svg",
+      "sha256": "51a0128424e91181153b0c353eb187b55db9d49637acec2f03b9b051f39a916a",
+      "bytes": 1488
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-fold-arrow-collapsed.svg",
+      "sha256": "82aaef810ec96e4db55239688adf3bdd04dfb09b7f1a2c412cc68808487fad93",
+      "bytes": 958
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-fold-arrow-expanded.svg",
+      "sha256": "2497bab847884955ac237dae18b066b1c53dd8c8b8cdfe5b97044b8befd66365",
+      "bytes": 914
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-pass-new.svg",
+      "sha256": "b4db44aa0b0191d655ec4683d455f72a490d99d22cd7066be456aa560ae21f09",
+      "bytes": 564
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-pending-new.svg",
+      "sha256": "d661c9e462550e08b66e79087ef165d26ebbd62a7665815d95651fc5235c48a4",
+      "bytes": 436
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/icon-view-flowchart.svg",
+      "sha256": "aaef65601f25d11f4b803c33b697d03c1530e802da59f6cd1af69e11fbb41d80",
+      "bytes": 1144
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/工作流开始环节.svg",
+      "sha256": "b57e5b9f5409aa284b7f0d7674bf5e10a4dd5c08df52ad24bb3aee23b8ea3607",
+      "bytes": 1565
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/assets/智能审核结果.png",
+      "sha256": "1a24ac41b44f5ff1f795763858da118225fa35d21391b36785e0a09daf54a2ea",
+      "bytes": 80674
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/controls.css",
+      "sha256": "a612317cb8eeb7804bf13035ed8e264f644c3dd239553e1c10c235779e241adf",
+      "bytes": 1104
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/flowchart-modal.css",
+      "sha256": "233ed355f5770834d434a963b08fbb9b6b2672d73392cea5b8fe50804f731dfb",
+      "bytes": 1360
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/flowchart.css",
+      "sha256": "fdd512ac8e70b5438123a741765c90e5f9ab069ce806c7e5507f4d7ee7d4dc26",
+      "bytes": 5265
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/flowchart.html",
+      "sha256": "2b3fc8cb0f35902c159ef93e7246af35f7c0a9185e4903170869672d43857cf3",
+      "bytes": 10328
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/index.html",
+      "sha256": "51aff38d7ddef57431c3b2e9a8ad8b60d129b5177809e9a2733b9dee54579a0e",
+      "bytes": 95057
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/工作流普通环节-已挂起.svg",
+      "sha256": "f88013909606b06970c899b8bbed99d5098eb4b7eb5f85826fa45583d33f4254",
+      "bytes": 16082
+    },
+    {
+      "path": "runtime/bip-tailwind/src/approval/工作流普通环节.svg",
+      "sha256": "4ecffa61d135f7927f00187e1721a6df5d326c9b9e4f5f7b334b60def2c9b38f",
+      "bytes": 16082
+    },
+    {
+      "path": "runtime/bip-tailwind/src/assistant-components.mjs",
+      "sha256": "9879ce1b384596b2ec9e48a30c54f6ae291d0010b9197cd375ae7d63605706c3",
+      "bytes": 5820
+    },
+    {
+      "path": "runtime/bip-tailwind/src/card-empty.png",
+      "sha256": "277788da3e41ea7d2930aaee873003fc1800d596d134473e6c0925604d5c826e",
+      "bytes": 3540
+    },
+    {
+      "path": "runtime/bip-tailwind/src/components.mjs",
+      "sha256": "78ab3eac0ba4027925de92a942d371c37a441e15125817bbf458c5e69a547518",
+      "bytes": 6314
+    },
+    {
+      "path": "runtime/bip-tailwind/src/configurable-dashboard.mjs",
+      "sha256": "396804d1e95959b5ecc3c2ec556485e963ae5b13961e518b9d772be82682c6b4",
+      "bytes": 7805
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/api-components.css",
+      "sha256": "6eb12e6a789cdf31bd8196d171bcfaf0491fde2cff9dbc5a8a6194b0a783e5da",
+      "bytes": 5860
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/app.css",
+      "sha256": "ceec673b515cf6d4cc740338148884908794b03feb254074404080edf411096d",
+      "bytes": 69468
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/card-components.css",
+      "sha256": "7b395550ec98aa4f33ac3eb9cf56e451a746c8afa9be1ed2dba6e751c4a4d0fc",
+      "bytes": 7633
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/composition.css",
+      "sha256": "8dada7aac57bdf007a7b4c528dc082f216494b5e4bdc04d043d9bebeb1f7e9e5",
+      "bytes": 8990
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/configurable-dashboard.css",
+      "sha256": "ac6ec8d587dbbd2340bbb8c6fa869dceafc31091a8d3c44bb4f5d40db6bf8139",
+      "bytes": 25607
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/dashboard.css",
+      "sha256": "88ef5d278a7253c59d1cc19e7355b7eceeae9cf2bda50fafb1b0d045a692d324",
+      "bytes": 4650
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/date-range.css",
+      "sha256": "e4f34f9f2b01095eaaaf56f1f0582a764f36b54ea217488a35a4bf42e3795c90",
+      "bytes": 6130
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/detail-components.css",
+      "sha256": "19cae134260753b3ffd61880f039cf6470673bb081aef63cbf9e40d26f90f319",
+      "bytes": 42714
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/document-controls.css",
+      "sha256": "b18672560b4ec910c771a7afbab66a1a37ee0c1a452077ed0514e343eb3c4d6b",
+      "bytes": 29361
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/flow-components.css",
+      "sha256": "3bd58cbc1c74825b8e67e776319ab24db21adfa1669c89f5b1f0d0d3c392b386",
+      "bytes": 4949
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/group-components.css",
+      "sha256": "33719ad1523109f01cdcbb844bb12bd8e2c2bae488f80c3337edde7ab42c79f1",
+      "bytes": 3419
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/inline-alerts.css",
+      "sha256": "e90580a51dba34c33ec9a3d0582aa7ecc05c7e715055063ca55a7894cd971ee6",
+      "bytes": 2086
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/input.css",
+      "sha256": "6107e2cd5872d5cc6e069a021a7a89806a5bf33156275e1170313882987b22d4",
+      "bytes": 4153
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/list-components.css",
+      "sha256": "a823579a83dc8801577c81ebf072c9bf07b510d7e6e9fd66d3e38e29726fc861",
+      "bytes": 44583
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/record-components.css",
+      "sha256": "6b344f81e97a9adb0308b6eef2ddae5bdd57735a0633ea5aca5d6f2dbf2b4ab0",
+      "bytes": 11333
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/scheme-editor.css",
+      "sha256": "a49c9496a59b676d636066a47502264dff7c37254214b1671a21a28801c6a606",
+      "bytes": 44499
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/scheme-panel.css",
+      "sha256": "40543e37be3ea5fb8a81bc04d8f6d91980256c595ba81a20917dbd4d8280b631",
+      "bytes": 3538
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/scheme-save-dialog.css",
+      "sha256": "c42230c82673fc1158c6bcf81a6206a2b689c684b6e733d476eec02aba699fbb",
+      "bytes": 2985
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/switch-components.css",
+      "sha256": "e338f9e4ae43259c24945c7edaee257678fcb7c674165779a52e057f7045688e",
+      "bytes": 2164
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/table-popovers.css",
+      "sha256": "5ea57265d13863083a63bd646970d40d4da93aa13cfc0b3237d5662ebece652e",
+      "bytes": 12755
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/theme-compat.css",
+      "sha256": "6907cf9ff93e5907fbb275847b6e75b7281f51f09673fd161ad338a551e68fad",
+      "bytes": 6964
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/tree-components.css",
+      "sha256": "c4d1bb84d2defd367de1be91e9ff959799b8a023edb0074a3c21f52e0bd31d91",
+      "bytes": 12655
+    },
+    {
+      "path": "runtime/bip-tailwind/src/css/workbench-components.css",
+      "sha256": "f9ec7221573c9a18cf695175baed6e0fc2ac7ad577cc4e5e4a06dec0dd1b3b7c",
+      "bytes": 83154
+    },
+    {
+      "path": "runtime/bip-tailwind/src/dashboard-components.mjs",
+      "sha256": "29d7603c6480edb1404a9b4abea1a4c7df292ad7696ea5df54b10463c2572969",
+      "bytes": 2998
+    },
+    {
+      "path": "runtime/bip-tailwind/src/dashboard-toolbar-icons.mjs",
+      "sha256": "569ff4e043d2cba79a40757a0b86bbc32a66219f4439841eaca629f1b4f48eb5",
+      "bytes": 8905
+    },
+    {
+      "path": "runtime/bip-tailwind/src/demo-identities.json",
+      "sha256": "d03066cf7bc17ff92ce6d527b4652a18f539332792f8dca22d3037e0bc06ec23",
+      "bytes": 923
+    },
+    {
+      "path": "runtime/bip-tailwind/src/detail-components.mjs",
+      "sha256": "1524ed99269654f47ee8d1db5042ecf6acbd83171f41eb0be4d0b0b6732bc6a6",
+      "bytes": 12421
+    },
+    {
+      "path": "runtime/bip-tailwind/src/flow-components.mjs",
+      "sha256": "523c7d9e3ffc81299e6db0468b323bf762ae9dfcbb0d18e28c5520c5afe26ed7",
+      "bytes": 5876
+    },
+    {
+      "path": "runtime/bip-tailwind/src/group-components.mjs",
+      "sha256": "26b469c9297cc97cf9759962645e693045737e8c9de5957a7c6d404254bc6942",
+      "bytes": 2048
+    },
+    {
+      "path": "runtime/bip-tailwind/src/icon-glyphs.json",
+      "sha256": "a0ea67b4f24f4165bbb64b4e0b0501a683269da43ba6aa3d263a492e5da44a95",
+      "bytes": 1285
+    },
+    {
+      "path": "runtime/bip-tailwind/src/icons.svg",
+      "sha256": "1d6fcd2b9e8290677325e9222728051a9d09b501bb4b3c30b6fc4e32a2f93590",
+      "bytes": 23315
+    },
+    {
+      "path": "runtime/bip-tailwind/src/inline-alert-components.mjs",
+      "sha256": "183076305a8b58b88b0f3ea4331ac11f8f44b3210e90c943b7d9c774940eefa9",
+      "bytes": 1787
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/app.js",
+      "sha256": "32d2cb70ba5acdc8470492f453021ed25dc70cca3d4d3c6ceb1cea8b71985336",
+      "bytes": 96057
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/advanced-search.js",
+      "sha256": "deba163c00da1f5f1704d6b3c8113cac7ae8d50f4a697a6647dbfa3b166217b3",
+      "bytes": 47945
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/collapse.js",
+      "sha256": "d5dd4eb7216ca8e09a45e283c632eba03e9059e4446a7da1d4a53d728bcbc72c",
+      "bytes": 258
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/column-resize.js",
+      "sha256": "e8729114ad6fb804a5eef51ff5a12e4c26e6e7810b9b8ac3acf124e90b6f98e8",
+      "bytes": 5614
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/dashboard-query.js",
+      "sha256": "5ebeb2429174c9806fef8ac3347e989e8ac3b375392fdc408084d20081a9bcf4",
+      "bytes": 4823
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/dashboard-tabs.js",
+      "sha256": "e0fc714096e734f52618871db49b6c45f04d87a8ac53c839afc9dfca707516b0",
+      "bytes": 2039
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/dashboard.js",
+      "sha256": "91d2415a64ac865f4803a64ecf02b6305c5bd201632cc3f4f84c36395c89ba76",
+      "bytes": 26628
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/dataform.js",
+      "sha256": "4dbd1f28ca0a400446431616969afe1e5e6129df68167aa1d1330cffb01727b2",
+      "bytes": 13550
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/datatable.js",
+      "sha256": "543d05a673ba42dead9b0c7331d0a851d522758dec80fb384b8aa215e805e5b8",
+      "bytes": 25141
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/date-range.js",
+      "sha256": "bc9a3b7192464ebf69c7924e1de5519420f7107a2abf5cb13c27cb19657c7ba0",
+      "bytes": 12961
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/document-fields.js",
+      "sha256": "2951a1ffb7a05a58929fb88c5012a07dff30e9562bac399d7761ec6ac4cc748f",
+      "bytes": 22936
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/document-reference.js",
+      "sha256": "f06228b5a13c4862c9d48a772ce16a7fe1dbae580e739c5ebda0cd66cc9d3393",
+      "bytes": 38949
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/document-support.js",
+      "sha256": "dd246248cf511c3c948b667f6b472e9db221bbd23a7a93a333c698adcdc003bc",
+      "bytes": 4635
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/document-temporal.js",
+      "sha256": "0ad2a52d1acff6beb3ba9e5b04d932f2e997d0f98a71dabad9882e5c0640742a",
+      "bytes": 33325
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/dropdown.js",
+      "sha256": "6d249bc5440bb6cd1493c113f6815a083e4d256424c88b09716fcd4a8da53280",
+      "bytes": 3563
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/edittable.js",
+      "sha256": "8a88c79d3051cf836f3fcaf0bee295260d113fd86b08c24e915ac5b32f664ba8",
+      "bytes": 14459
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/fidelity-scheme-adapter.js",
+      "sha256": "26ba6cfd5acc9a36815f04b4ca5130d9c9296bf4e9a9ff5006298487607b1658",
+      "bytes": 1357
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/inline-alert.js",
+      "sha256": "dfd56b1e4a3ac27911ab6495584f19dbb61938f1dd5935e1af3758ceee2c5175",
+      "bytes": 405
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/layout.js",
+      "sha256": "3319931df4b7d943ce2f4e5dcf44d139c046bb9fb640b24070212a7b75a38c0d",
+      "bytes": 3049
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/list-detail-cards.js",
+      "sha256": "02260485aca441bcdb6cba02a6c477e9e9154ff7c388734cc8687093856fcb16",
+      "bytes": 28188
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/menu.js",
+      "sha256": "96e41c79cf506318249896281095abe3fca8e909801c1d2ce7cb55f47dd6b127",
+      "bytes": 313
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/message.js",
+      "sha256": "fde1889fcf4b210c2613c7f4ddc634cf9d06f57de492d70c91fd36b425feb7b2",
+      "bytes": 3506
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/modal.js",
+      "sha256": "afd738ded34d14a5d54778b66e7a2fdfb20da74d4583ba5b56d26e1fa978b176",
+      "bytes": 27104
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/native-cards.js",
+      "sha256": "96cb38bef0ee4d0460798649c1c028a6416018f2615e2b2d25ffe15a20a82a66",
+      "bytes": 9010
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/pagination.js",
+      "sha256": "51a47ea388429d958939b565e7e504f4005c48dc161107447aac4a93f5847a5d",
+      "bytes": 662
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/popover.js",
+      "sha256": "4c378e1a4b45eee4890ce5916c557763b76b750f986ada3827530bac1eca2545",
+      "bytes": 2090
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/row-actions.js",
+      "sha256": "b0c417e75d42ff05f5e077cea3e3ca41c2c669597d61b06e832a7d706b464404",
+      "bytes": 12239
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/scheme-editor-shell.js",
+      "sha256": "f8d76b01457eb1a3cd762567d71c7ca1c01682c961559c9b2586dbd4d9fad4ff",
+      "bytes": 4891
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/scheme-panel.js",
+      "sha256": "bc022ee856b8a9bfa87afd0bdfddca44397cc001074129e4c9bc8c9d831671fd",
+      "bytes": 53599
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/search-scheme-editor.js",
+      "sha256": "98d9c34fde80e603914b9dc1aa5c003b093c7a3ebac737515a9847659e1b6170",
+      "bytes": 14644
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/searchform.js",
+      "sha256": "a576845ff3d0824ed9d0dc957cdfcc79e2741adbcf633111865e0db2a471dbc0",
+      "bytes": 24028
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/select.js",
+      "sha256": "41f4e4cac331eb5ad15c62172c2ef7061dbd5dfe7b4ad4da2dff342d0359141a",
+      "bytes": 25665
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-api.js",
+      "sha256": "d2752faa573a37f501c898ae36198c52d79505d9444a63545e8a03d19cc29852",
+      "bytes": 3767
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-dashboard.js",
+      "sha256": "01e0b3dacab3ad45b426f5458f483d45365d461f78e99b6e22eb27577efe3893",
+      "bytes": 9850
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-detail.js",
+      "sha256": "602dce8e462a0206af85602df34debb97aee564608e77161a5cb2b7f91bab304",
+      "bytes": 12469
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-flow.js",
+      "sha256": "39e7ce900c987723b382dea3776575603a731e009700bea48f292e721165eb00",
+      "bytes": 2200
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-group.js",
+      "sha256": "3fffd442828f32fbfb4d40e45c4b9f036444070695f96c055d5de0ebc25d570e",
+      "bytes": 5933
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-list.js",
+      "sha256": "b9c3e197786d6244d0544060df0f559fa0669be883a97e3d77c571d8a81f3676",
+      "bytes": 49251
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-records.js",
+      "sha256": "6656ad7371754b516bcb03a16a6c131b2f334ff64e9fe320c32c09c732e77f63",
+      "bytes": 11860
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-switch.js",
+      "sha256": "412d12584b7bcf1a35f29db351cc2bb8722c86c464cec72befacb3c189af688c",
+      "bytes": 2052
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-tree.js",
+      "sha256": "d65d3d86448bb6929beb7138914b35db0e4bde2a40e6e34d5866c8ebda28eda7",
+      "bytes": 10193
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/source-workbench.js",
+      "sha256": "35e6a40d930f34f35b5168e213a5c37c5d0404f10b8e0601d298458aefd0317c",
+      "bytes": 102737
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/standard-edit.js",
+      "sha256": "a8692c179d46d590c5f23b39fdf643267f1881c16e63ce78ce51e18391c4c411",
+      "bytes": 7704
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/switch.js",
+      "sha256": "27307633e4f0d22a6f1b39b2c296993da9e4be181426e634e02ad7d55a2a42d9",
+      "bytes": 245
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/table-popovers.js",
+      "sha256": "283d239b16cb302ff4ed9732e5e18307bb1e87b2de57c04d15461bd970070bdf",
+      "bytes": 20701
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/tabs.js",
+      "sha256": "97e78e7cd970525fef02331a15fc05d3c531b21853832cefe6d1afcf3a60dc82",
+      "bytes": 5660
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/tree-node-actions.js",
+      "sha256": "b6fb4e9ac4e48510889b9a89003161ae6647fdc7f6469b675e6a37f0d41cc87d",
+      "bytes": 26304
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/tree-record.js",
+      "sha256": "24c0f850524f312ebfd041c1479c6bb0c7c42a4d7d8daaced8b1987f19d633e0",
+      "bytes": 16688
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/tree.js",
+      "sha256": "7a1e8fe804969b46ff8c976cb7eea83478a0430e4a94623ca48eace6ad5e755d",
+      "bytes": 1772
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/workbench-menu-data.js",
+      "sha256": "5cf43187cf565d914f773779fe75ef1b365a6e56af8f632b3ce924fbd5d5b3d9",
+      "bytes": 77707
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/components/workbench.js",
+      "sha256": "afd51c966533a9f65f1a060e5203f1188564393ec5f50d9c325c39609217065c",
+      "bytes": 2662
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/composition.js",
+      "sha256": "038df5a81d2c16a6c2f07fadb9b26183865c7147fbb4c3748fb6ab1bb9fd3cb6",
+      "bytes": 23513
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/column-filter.js",
+      "sha256": "e6ddc605237233bef91ee3dc3623ef97228e0bf129f63a93d1bf00bc680f15d9",
+      "bytes": 4091
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/column-settings.js",
+      "sha256": "342eb605a0da0c218a784fbf48a95eca33f26921d01d44c3226681b1679136ca",
+      "bytes": 4242
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/dashboard-charts.js",
+      "sha256": "bea55fca2f0a4377fcc641a68814b1431c9e5080d03953fd8e095368a56270b2",
+      "bytes": 15365
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/dashboard-content.js",
+      "sha256": "bba1c66908af256cb7ec19fae2479ac2090440018d2d252104dd8987d994f1d1",
+      "bytes": 14415
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/dashboard-data.js",
+      "sha256": "36cee78050d227c0f352e33d7aaf1489fa6de7a7a40666c87922a3605455c7c1",
+      "bytes": 11948
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/delegate.js",
+      "sha256": "4cda4a648e619841f50e649ea3d3667fd06ffe1f7d9f566c6ebb36d578fc7f50",
+      "bytes": 21151
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/find-state.js",
+      "sha256": "38484f6be485e53b644c60580dbef32b2bfde590d5b0d2c5d6bc68dd1bf6f97a",
+      "bytes": 2711
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/lifecycle.js",
+      "sha256": "0e0d3fff2c0ebf629e22d5a9ab172269e9c3d50dc0154c6343a7f48e692e2768",
+      "bytes": 6025
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/list-state.js",
+      "sha256": "20d85d9eebdfacedbcd136c1ec2ad1552884a09908eac70ff3a9416303124eb3",
+      "bytes": 3702
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/offline-image.js",
+      "sha256": "bfaae54c6462c88c6d31c4f4c006f2e9fa1c5db43bd9121813bcf33b96cb9c4c",
+      "bytes": 7735
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/template-actions.js",
+      "sha256": "071f40470f47014f4927796d49c7b1042585642522da68a0ad84160a2b1d628b",
+      "bytes": 6608
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/theme.js",
+      "sha256": "7345b7726fa4f1140e6305616a446aa70597a6f68782356f0b6fb2d47f4c17c7",
+      "bytes": 1391
+    },
+    {
+      "path": "runtime/bip-tailwind/src/js/core/tree-record-tree.js",
+      "sha256": "7628144ecd87fe7c56f4d406834fd6beaff379c93f2d027955c1f1f2b9f2e6dc",
+      "bytes": 1602
+    },
+    {
+      "path": "runtime/bip-tailwind/src/keyboard.svg",
+      "sha256": "e34d47c1b8d38cbd1f277df52fd8a0a9ea75e2dc8c917eba228e8429713711d2",
+      "bytes": 4465
+    },
+    {
+      "path": "runtime/bip-tailwind/src/list-components.mjs",
+      "sha256": "458295ba1094e876ca7458ee957322d7ba9ccc1b92704847dece3d292f5af624",
+      "bytes": 16461
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/add.svg",
+      "sha256": "0ff752e4e74c4db115d69b3e9e78b62329f4c0d30caef72a6674277ad57bd1e3",
+      "bytes": 285
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/enter-detail.svg",
+      "sha256": "72c9b2ab52f5bc58d1041276efde37de09580de5702adf59b622ca56eeb525aa",
+      "bytes": 336
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/filter.svg",
+      "sha256": "05e646bf9cd2088eb2b2b44c9f940191666eb878b2c44f6041e9dedabc5ca5ef",
+      "bytes": 835
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/maximize.svg",
+      "sha256": "ec2489f2639175fb6f6cd1ccdc38e44624ec5289df98e7862c2b3f71e4b4b445",
+      "bytes": 1234
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/card-header-icons/refresh.svg",
+      "sha256": "dfbe447786a54cac60116e487e0645be417b1590f69e646ad072c60390ca68b9",
+      "bytes": 724
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/云平台CPC@4x.png",
+      "sha256": "ceb4db19b880110bdf5ea3db08a46314a6bca09b408676c001beaae2aabc66c0",
+      "bytes": 2694
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/人力云HCC@4x.png",
+      "sha256": "b5deeb2ae9eda02401352ae72d095a9813515d6835e76cbe5b44c107d2d76fcb",
+      "bytes": 2945
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/企业自定义default@4x.png",
+      "sha256": "2d05fd9dafc174977be9b26ca5b4c1c4f32f1b1911535970d2b59f1f5fd3a17b",
+      "bytes": 4868
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/供应链云SCC@4x.png",
+      "sha256": "b028d231fb77474bbb49a7905ca31ad616e09304c63fcddbf70dfd37ab037ac3",
+      "bytes": 4173
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/制造云MFC@4x.png",
+      "sha256": "5fc0e861dc8fa11b6970983b275ffa0b30d70b1b250c6e32b411a76c8bae7da1",
+      "bytes": 3935
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/协同云SCCC@4x.png",
+      "sha256": "f982186095dc19563a70346416749cf397525b3f0f81f8967b74901f20609e66",
+      "bytes": 3240
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/友工程YE@4x.png",
+      "sha256": "f1df383ada02e1873eefa636e4c8291f51eca64bc167fb9486805a1b38ddab6f",
+      "bytes": 4067
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/展开.svg",
+      "sha256": "5f97a5c8f2cda96fe71eaddeec873b617fea1dbe0d9e86bba2ddeebc6e7df043",
+      "bytes": 1307
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/常用@4x.png",
+      "sha256": "215ecba3a9c72625c018ee35e58986e3d7949b59e5ec64e33224d73b67d53b57",
+      "bytes": 3999
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/应用平台APP@4x.png",
+      "sha256": "ceeba6a606b70309eebedf1386b41b832d54a72803fb32ddfb6a938d9d7811b9",
+      "bytes": 2963
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/搜索@4x.png",
+      "sha256": "7977c42c73c00a7c1d41916658dc94269a42c1639c1e3e030d2f5109f388b60c",
+      "bytes": 3821
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/收起.svg",
+      "sha256": "a5bef1df20eea5014bf46c093ee818589c78ecfee50dafb6b43c6b9e34f03af1",
+      "bytes": 1307
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/研发云RDC@4x.png",
+      "sha256": "8b614568c3d6853b22e5b21819a528cef8a0e55112c6d31f95144bed62911dca",
+      "bytes": 2974
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/营销云MCC@4x.png",
+      "sha256": "8beacf3682c82ddbcebdf2ab9e86d9f1e068d258455f35c83109fe67a794de75",
+      "bytes": 3989
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/财务云FCC@4x.png",
+      "sha256": "ef99495a01f0f6819a45e887ac98e8ce0404a5d2ce06b018896876f2924c0bd3",
+      "bytes": 1102
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/资产云ACC@4x.png",
+      "sha256": "2fde75c2f88de35eda75797fb0c8cb8e7dc32618fab28957ebad2b75d43db788",
+      "bytes": 4531
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/采购云PCC@4x.png",
+      "sha256": "f21a6b7d990b7fab2e6dbb24ca261ee7747fe1a433c2b4e533cdd48813b0da61",
+      "bytes": 3466
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/domain-menu/项目云PMCC@4x.png",
+      "sha256": "312a369e50f2f54b8ea641a6f3efda4b2a5e278ec332b2df9533468d5c5ba6f1",
+      "bytes": 3418
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/frame/document-frame-background.jpg",
+      "sha256": "eb680a1dc4278d359b38df45bdcf4f2e5d0d547075cc0825e6e494f3d6d6457b",
+      "bytes": 345302
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/card-bg.png",
+      "sha256": "58292cdd56f94604fc361218cc6274dba37f522d5e8237282c5ebcc6135b3190",
+      "bytes": 21213
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/help-card-bg.webp",
+      "sha256": "df46c2ea27e8c31aceb77dfd9573ea7f1b1afeb81b7a18a409c72fafc0e63149",
+      "bytes": 77870
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/main-bg.png",
+      "sha256": "6f50e6fca6c224d92fe9e130f45ee37b641d4662e777fe2a1a9daddbd05e9721",
+      "bytes": 154002
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/topbar/bip-logo.png",
+      "sha256": "a6e1dd777cc517eec6271ab2aed94cc6071706f44758c8fa2cabf90b73dc606e",
+      "bytes": 2984
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/topbar/logo-menu-mark.svg",
+      "sha256": "1ec8489a7bd55a101e53ca7aec2e03e655ec2a2e10f86054f0ea08f3d890de20",
+      "bytes": 8533
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/mastergo/workbench-head-bg.jpg",
+      "sha256": "a62dcc5521985cdc705950b35b8931a6d7968b7104c67718138628e7a69ee047",
+      "bytes": 12550
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/reference-avatar.jpg",
+      "sha256": "3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025",
+      "bytes": 1857
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/工作通知-圆角.svg",
+      "sha256": "a74f6bf9d7fd0c286523a97355b9cc5f7abc8b8dc81acc6c89f6e173d5ccae30",
+      "bytes": 1114
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/待办任务-圆角.svg",
+      "sha256": "a4c972e58897ee4cff727cbc361eeba06fc95eeb55b0206e2c37ec437ab0d62f",
+      "bytes": 814
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/message-tile/预警通知-圆角.svg",
+      "sha256": "cc299681dbcf4f4fbd4e25e974fc4e2debde6d9574de65a7e9213e8e576f050a",
+      "bytes": 1028
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/my-common.svg",
+      "sha256": "f14b64448e37b9e76dbd666dc4e61340e3c796d43d5606e3463c34c279b72784",
+      "bytes": 1485
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/account-management.svg",
+      "sha256": "e480c694c2eb6dfaed87af7f923b3ce4eb897b54db60ad252e5bc505b128158e",
+      "bytes": 3628
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/change-business-date.svg",
+      "sha256": "e7d115af3a00b470c7d7f2c0edb8b7782e8e3983acce39b2ecd442781d4f6a22",
+      "bytes": 4894
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/default-business-unit.svg",
+      "sha256": "2f1e5eaba42453cf7ee05678a6f1f6e75ecce943289009ed7171d75c3020992b",
+      "bytes": 3031
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/feature-guide.svg",
+      "sha256": "6f94c009e41416e13d7b3a81e3c8c17612bc93ce3915c1194f4d9f1ad3f91c55",
+      "bytes": 3268
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/information.svg",
+      "sha256": "44724315b4789b0ec3e2680d1ccf2163b8b8b4bc226bdebfaf1cd2037f9e5254",
+      "bytes": 12209
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/interface-personalization.svg",
+      "sha256": "60ecbda0b16de6b291b667eb270e74c1ae944c587e118e1b8fa4e4e5ac7830f5",
+      "bytes": 3136
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/my-language.svg",
+      "sha256": "906476fa962019b3d11c2578a049ac0819fcbb36a0a6fa9ee938a724185e1f5d",
+      "bytes": 2687
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/my-preferences.svg",
+      "sha256": "0ebdca6977c6f98969da826033a52b23bfc9603fa729d24980b18838e8690473",
+      "bytes": 3844
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/privacy-policy.svg",
+      "sha256": "e37f32c8447653d5eadb3eeca191514d2c6f13ea40654606de2d0f8dbaf9dfc4",
+      "bytes": 4543
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/start-recording.svg",
+      "sha256": "1c3b9d2056c22a026be3e90161823cc987b6bed6990e5b319effe8ab5d081244",
+      "bytes": 3531
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/theme-color-settings.svg",
+      "sha256": "efc6f75a399a1996ee9e28d1122bdab839e221091c8117f5fdac2e4f279abb20",
+      "bytes": 4025
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/personal-center/user-community.svg",
+      "sha256": "2e7b8dea68be3a0c208425759421b5b93e6efeae8b0e1770ae9bf292a1c509ab",
+      "bytes": 3572
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/rail-service-icon.png",
+      "sha256": "362c161835a0be047bf8926391dbc20678f988081feb2984df44332147f4bb0b",
+      "bytes": 1204
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/rail/light-background.png",
+      "sha256": "ae644cc71174bc0508a7a2cb1dfe928f781a33f67bfee3591c1fa79263db37fe",
+      "bytes": 38072
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-1.svg",
+      "sha256": "f6bd661e78f65cc103088ab7f8f654c74eb7bab6f5f9ac260441c014f6c2423c",
+      "bytes": 5119
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-2.svg",
+      "sha256": "5628392120bb8248791b552f5ecd5969a9fb91be9bea5568ce43dba978fe0458",
+      "bytes": 4281
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-3.svg",
+      "sha256": "9431d61bc5db9b378ae944246de80004368770e4b343c16289368ff06267a989",
+      "bytes": 3985
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-4.svg",
+      "sha256": "695865c49001f0082d9d29204146f94b492fb5cd3dcfbef1c5a057b1989667b8",
+      "bytes": 4461
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/right-tools/right-tool-5.png",
+      "sha256": "c07e7c036057da277d98c27194d5dc0d255e6ad816403129033c68a8746e1da1",
+      "bytes": 3366
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/analysis.png",
+      "sha256": "6ef7e0f1d1348b676b0d0901d0a533f33fc01992204f583fbdcc08f7ec594e08",
+      "bytes": 867
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/code.png",
+      "sha256": "573f05f7ca73d83c19c923570230b013ba62efa509891dad28f15ed22725110f",
+      "bytes": 778
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/document.png",
+      "sha256": "9330be377defb51f60526f32bd6d7c54115d7606b6a77f1764410749eb2c7eb5",
+      "bytes": 643
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/integration.png",
+      "sha256": "fa179cc91f57baf7200e075cd7e540f241052e89c3b04ea18143a15f7fec59ee",
+      "bytes": 834
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/kanban.png",
+      "sha256": "01ce8960cbd5bdc93f36057f8ac29250cddfc6d656e381f11f66949e230759a7",
+      "bytes": 792
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/scene-menu/paas.png",
+      "sha256": "95241a151339743d1027860c8497db0203a31a8a7ba99a4bf7c5db66d0ba8c15",
+      "bytes": 911
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/tab-actions/collapse.svg",
+      "sha256": "3bce2b7fb53f252a5c69038aca3a7611e8b42f0d0cd8d55a69fd823ca6d94159",
+      "bytes": 805
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/tab-actions/fullscreen.svg",
+      "sha256": "852bbf66806d4099bd9a66bbb1c631960c459bab9c84a929e96124a8494c6bb6",
+      "bytes": 1530
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/tab-actions/query-expand.svg",
+      "sha256": "75745f36bac02a5f0a7f8283aeb2911e897ac305ac72f024f0e03d027e6c2b3e",
+      "bytes": 773
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/top-tools/date.svg",
+      "sha256": "c8f02059694a18d57768b1f513abc66e1f0e8457aa6f2ae2a37b6af2e886671c",
+      "bytes": 1495
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/top-tools/help.svg",
+      "sha256": "aab5d52754d485a00ae99c11413bc273ad1418edcc01c0670c4e439c5fc6dbe9",
+      "bytes": 1480
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/top-tools/support.svg",
+      "sha256": "a605f82114962ec36cba2c0f7f1cd30327a4eab8761f969f9f1847b68b4c7638",
+      "bytes": 1954
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a1.svg",
+      "sha256": "6c413b7ff8adee03065546d9cc0405545afca9fccee25c34ba411dd9d31b724f",
+      "bytes": 2228
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a2.svg",
+      "sha256": "84759fd20e3e270cdbb107bfd0e7973d884bc4f24b71c84aaf786ea9b128c306",
+      "bytes": 2228
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a3.svg",
+      "sha256": "787060a098942daab6e9e4bcaffb1bf5c01cf6edf26a4eb2d20dec46ef92dc42",
+      "bytes": 2228
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_a4.svg",
+      "sha256": "c6935b69282bec100a8319730039f2cc49fe9ccd92b15524312b9a4afb78e137",
+      "bytes": 2228
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b1.svg",
+      "sha256": "07ad9b263e6c4389a52c6190b6347db3abf2001f2eef42d0c15a7865fd15a970",
+      "bytes": 696
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b2.svg",
+      "sha256": "e2e9f19176b9303f703533a7ecc75a04644e344e96fb3aae2142f207a9167cc4",
+      "bytes": 696
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b3.svg",
+      "sha256": "f3117e46c5ccbeb8e4cc28047a6e40f2174f34e39859767d86e3eca1919c9ce4",
+      "bytes": 696
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_b4.svg",
+      "sha256": "e6d5c220c5e89dbde2c95476a0acce1103eeb61d205b31f315f59916eaa065be",
+      "bytes": 696
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c1.svg",
+      "sha256": "3453fb8aa271fcac60fef4029914fa3de84a781355f639e28a29835607aaa5fd",
+      "bytes": 2140
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c2.svg",
+      "sha256": "d93569505d9d996e525d7aa75935f594f1ecc68874333d8ed4920073e3eb1270",
+      "bytes": 2177
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c3.svg",
+      "sha256": "3913bbeb8ffcd634712d5472abbfaa657dc97bc14776a0c29ef1d43e4f16ea1f",
+      "bytes": 2177
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_c4.svg",
+      "sha256": "6fae880b529e7278d7cae08775200e7747ca8b14b931f173fbbeba97244dc3f4",
+      "bytes": 2177
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d1.svg",
+      "sha256": "53dadb376f8bfd4959c359f1bac8e471e73669e7dd5fb2409de9c90b21f9cc25",
+      "bytes": 5106
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d2.svg",
+      "sha256": "15ad4c073f933facaa578c14ef8d253698df757b8c8554f595f2d1c42d0d05b6",
+      "bytes": 5106
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d3.svg",
+      "sha256": "6da73583078e483140355c881616ad73a3ffa5cdb6e5ba678824d5d14a32800f",
+      "bytes": 5106
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/assets/workbench/ty/ty_d4.svg",
+      "sha256": "90eea591956bc51bb2402081b4f1bdd80a27131aa6bf641c17df5c1ad27cc100",
+      "bytes": 5106
+    },
+    {
+      "path": "runtime/bip-tailwind/src/portable-assets/provenance.json",
+      "sha256": "67436ae8c4c0cbe17a580798ee86c908f305cbb55bd2e45926dcc7c94297cf63",
+      "bytes": 26187
+    },
+    {
+      "path": "runtime/bip-tailwind/src/query-controls.svg",
+      "sha256": "75a4949875b62d2a3fbfb61a82292886baa7e53d7d7165fdbbfcc793ad16a2c9",
+      "bytes": 3632
+    },
+    {
+      "path": "runtime/bip-tailwind/src/record-components.mjs",
+      "sha256": "6788da6abc972a970f8bcea3e4cb4e0d5b0fecaf4912c34313df5866fef766e8",
+      "bytes": 8171
+    },
+    {
+      "path": "runtime/bip-tailwind/src/return-arrow.png",
+      "sha256": "d73d8e0d209c9409ad8c9395d2c0b33afecc60e93e36f44770f03638e59d3c66",
+      "bytes": 393
+    },
+    {
+      "path": "runtime/bip-tailwind/src/scheme-editor-custom.svg",
+      "sha256": "0d8a53a29fe524ada6db6742f5787a6921d541f36d5acd4becd7147205725a67",
+      "bytes": 1751
+    },
+    {
+      "path": "runtime/bip-tailwind/src/scheme-editor.json",
+      "sha256": "047afefee64d850990776c54afbaedccced777bb9112284862ec9a5ae181cfb1",
+      "bytes": 40116
+    },
+    {
+      "path": "runtime/bip-tailwind/src/standard-icons.mjs",
+      "sha256": "86ab8d8ee04bd650c10158c253c415d16989879d4b218a5a90fc9d6488f34a68",
+      "bytes": 1235
+    },
+    {
+      "path": "runtime/bip-tailwind/src/standard-icons.sources.json",
+      "sha256": "a16651e69279127e20cc9e710535d251c93fe21466447ea22eccf012ced59ab6",
+      "bytes": 3086
+    },
+    {
+      "path": "runtime/bip-tailwind/src/switch-components.mjs",
+      "sha256": "197973b43b3987bb735f8afac82fd2a035ea30d3e16d696899ff5e96dcdc777d",
+      "bytes": 4614
+    },
+    {
+      "path": "runtime/bip-tailwind/src/tree-components.mjs",
+      "sha256": "4962444ae906eed46ecf50cb47138dcb028b972684531c8f13199f6b05b5e144",
+      "bytes": 7489
+    },
+    {
+      "path": "runtime/bip-tailwind/src/workbench-components.mjs",
+      "sha256": "dc1ed1c09331b231c77f5fc0010936b6dc27cdeb1c373e5e07403e58e9c3ee99",
+      "bytes": 40582
+    },
+    {
+      "path": "runtime/bip-tailwind/src/workbench/assets.json",
+      "sha256": "01a2fad4c9bf71be2617378978ed8878fc20b72e04bb9e29f8d2d35b0badf46a",
+      "bytes": 23329
+    },
+    {
+      "path": "runtime/bip-tailwind/src/workbench/data.json",
+      "sha256": "8ad9da0de97c270be1b730121165e0c44df3536cd0231cd5e1364417b819a2c0",
+      "bytes": 14756
+    },
+    {
+      "path": "runtime/bip-tailwind/src/workbench/icons.svg",
+      "sha256": "fb8041735c47cf60c3f0f6bc5b5846891d1bd83060fdc4e0f147044b19c7f402",
+      "bytes": 10245
+    },
+    {
+      "path": "runtime/bip-tailwind/src/workbench/launcher-controls.html",
+      "sha256": "afcb50ce4efc35d80d7b6b560afcb8423ef6b890cf7522f4c991c4287157d98a",
+      "bytes": 3050
+    },
+    {
+      "path": "runtime/bip-tailwind/src/workbench/reference-source.json",
+      "sha256": "cc79afd8c910c11406e7597cbb2f1dacebda5e62d71d460111c6fbc685427ff6",
+      "bytes": 2362
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/ApiSupportPublish/index.html",
+      "sha256": "615c2041c0f454f926f7b3fb2c04e3525938259f9571387c399988ae3f937316",
+      "bytes": 224
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/ApiSupportPublish/model.json",
+      "sha256": "55118cffb04c2080bf41d15a932ab0e469c8b05a94014c58e18ce194cc525f93",
+      "bytes": 2139
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DepartmentTreeDetailTinperTemplate/index.html",
+      "sha256": "adf9ddb3d50ccbddac7eeca6c2707d3c29e068fd027f5f4fa3b00a41f062b305",
+      "bytes": 241
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DepartmentTreeDetailTinperTemplate/model.json",
+      "sha256": "e295b91c1f36eca7ac87f2a721e131b6af5a3a2b4b0703c4103e4912c0a2353c",
+      "bytes": 5573
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageFlowTinperTemplate/index.html",
+      "sha256": "6c6e199361c5edd91dbba3cf7414fe375779ab8b2787fa65bd27d5f8f904f377",
+      "bytes": 235
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageFlowTinperTemplate/model.json",
+      "sha256": "7064720cb9b7646e8476b19ea4e1a19b0a6d944d8bc5374344b4ea6e46a3265a",
+      "bytes": 7460
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageLayoutSwitchTinperTemplate/index.html",
+      "sha256": "887d9692f974bc07e04e8b8bc91cf27895011672948286ba244455b919e75653",
+      "bytes": 243
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageLayoutSwitchTinperTemplate/model.json",
+      "sha256": "033d68aa6eee97bacdfcf7ad06d6a0067a8d199e93c847b3744a6a29df1ee89f",
+      "bytes": 10482
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageTinperTemplate/index.html",
+      "sha256": "6f725a55042abc19f4d49d5f8fc50ef100b4bf0f32a23c81ca4f6b308ef6126e",
+      "bytes": 231
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageTinperTemplate/model.json",
+      "sha256": "5cf81ed1757bbebccf16c3d3cc1ac37744ebdfc2b5ecadb9890152b7d2f3ceeb",
+      "bytes": 11315
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageTinperTemplateEdit/index.html",
+      "sha256": "a677e4c06d6b2c883d6463ccffc39728d2c92fdec214a64fe591a2c9520540bd",
+      "bytes": 235
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DetailPageTinperTemplateEdit/model.json",
+      "sha256": "6aa1bca541aaa10254e3b7d5cc89d356f58eaa3607f4ca6a864ffbecdf04734b",
+      "bytes": 10202
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DocumentPreviewFrame/index.html",
+      "sha256": "78be8f86dba0ef6ba0a9c12913456cd1fe76e054815cdaa046232c7c67996a3a",
+      "bytes": 227
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/DocumentPreviewFrame/model.json",
+      "sha256": "362b9dc19538f16d29b9853dce3693414ecf5780914a5c81730424ac86e211e1",
+      "bytes": 778
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/EnterpriseRiskPanoramaTemplate/model.json",
+      "sha256": "470834545013f23e216ddcdb9839190f70a1cc4426e8b3ff03ee00f016004188",
+      "bytes": 1158
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/FinancialComprehensiveOverviewTemplate/model.json",
+      "sha256": "50d8d76002d5734bbb9953d72867a18fdef60203095c7ef6b7e7d7cf63f3c4bd",
+      "bytes": 1168
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/OrganizationRiskListReportTemplate/model.json",
+      "sha256": "c952f76f91a0bcc5c44f574e38bf25dee8d6f8bd6a3c227107134c72365968ae",
+      "bytes": 1169
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/OverDebtRiskOverviewTemplate/index.html",
+      "sha256": "a69b40e5eab8b0385271b996ab9c547c09deb41c41b6e35f7122ac031dc8ce37",
+      "bytes": 132
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/OverDebtRiskOverviewTemplate/model.json",
+      "sha256": "ca73e28221fd7b07528f4ae5cf1b43f1c0f5897e7d921f474d95182e68f8c7c1",
+      "bytes": 1142
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/PurchaseOrderLeftListDetailDryRun/index.html",
+      "sha256": "65e67ca37099e70d8278d70ab136de0ef7ab3b4211523f536fbc2b6e43df107e",
+      "bytes": 240
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/PurchaseOrderLeftListDetailDryRun/model.json",
+      "sha256": "e3a492df2ea664e14ef9444e89bfe2dfc4a0a58269e98b588fb2ccfec3373585",
+      "bytes": 5867
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/PurchaseRiskAnalysisDashboard/model.json",
+      "sha256": "a9d77f98a4107c0cfcaaaf35a5f640606d70b83328cc4445c5a07e89599611d4",
+      "bytes": 1167
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/SalesOrderLeftListDetailDryRun/index.html",
+      "sha256": "6f1a6ca9883b839eb2c9acd9202c65d1f876964ba62526aa0bbc46dbd17dd86f",
+      "bytes": 237
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/SalesOrderLeftListDetailDryRun/model.json",
+      "sha256": "ce0112bdd822c237470843da252ce7335dfab0991ae778575aa4783e91588682",
+      "bytes": 5804
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/StandardDashboardTinperTemplate/index.html",
+      "sha256": "78db73fc08139851d7389e05a16e5086cff621f50968888ac5a1e3c3d9300120",
+      "bytes": 12
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/StandardDashboardTinperTemplate/model.json",
+      "sha256": "17a0253cb6f5f91db3c1e71fb815b7435fe3221496559a2bbe74a09100238bfd",
+      "bytes": 862
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/StandardListTinperTemplate/index.html",
+      "sha256": "148ef95293d2aa639aa881d6ceb5b8b0f3a5cca2d34c20ef430bc0453069cca5",
+      "bytes": 233
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/StandardListTinperTemplate/model.json",
+      "sha256": "d578d40450bf95014697a10ee992beea354554aaf1e4bd1debd2abac3f42ea94",
+      "bytes": 10984
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/StandardWorkbenchTinperTemplate/index.html",
+      "sha256": "3a5a64f9118f45a9cfbff23811ad04a1bcb5e407added1f93ef333377a6ee18e",
+      "bytes": 238
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/StandardWorkbenchTinperTemplate/model.json",
+      "sha256": "7bd779cbf6af202759d142e3b1c6af94772e8a42b9271bd8a2cb9710739bf88e",
+      "bytes": 1155
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/TableGroupLayoutTinperTemplate/index.html",
+      "sha256": "1ae12b94bff11a4067688b638e7ea8dd16065eb759e3f895cafab13cfe1b7379",
+      "bytes": 237
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/TableGroupLayoutTinperTemplate/model.json",
+      "sha256": "a37a6701ba70c27ce7377298d53e188bf4f398206cf9623cb59353dd73a34f8f",
+      "bytes": 4369
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/TinperAgenticEChartsShowcase/model.json",
+      "sha256": "ed9e5c769ec93c97ff425f8870a51dd2bbb91c3ff205ef509bce0898a8365619",
+      "bytes": 1166
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/TreeListRecipePilot/index.html",
+      "sha256": "0a25d6dacbdc4be236f79a5e676f895c2616dc21102b299c0bd23ec8eb4e8b4c",
+      "bytes": 226
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/TreeListRecipePilot/model.json",
+      "sha256": "78b8b714b924c06e24156ccb6819cd6982fd7b21e441a9b5f2af5510b186090d",
+      "bytes": 6333
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/WorkbenchPreviewFrame/index.html",
+      "sha256": "1c1185b7528289c229057815ca841f848160371ec4b929633275575e10f59a90",
+      "bytes": 228
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/WorkbenchPreviewFrame/model.json",
+      "sha256": "c3465cbbf88532467fae7856e7122c49cdd3eaee0ed81c4c6016e28911970efb",
+      "bytes": 815
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/manifest.json",
+      "sha256": "5299dc4cc91340c8d358dceb08cf9838e57ea4710b20539254511cb1d56f31ec",
+      "bytes": 3958
+    },
+    {
+      "path": "runtime/bip-tailwind/templates/source-metadata.json",
+      "sha256": "eec90cf535377c5f7a4da5e60a19fd3ba94550159cba2ae79df05c774e3ea6a5",
+      "bytes": 15204
+    },
+    {
+      "path": "runtime/bip-tailwind/tokens.json",
+      "sha256": "23b83123e8bec872b296ba2bbead56f09490707e4e384281cd3f20083843cad8",
+      "bytes": 26072
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/echarts/LICENSE",
+      "sha256": "634293835b43a6dd2094fa39182a3d9a6b9ca43b7fdb9ac354e8037af2a3093a",
+      "bytes": 11990
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/echarts/NOTICE",
+      "sha256": "d491d358344f842685c1b1585970999db65fe30ecf7ef3867af8814f4016c016",
+      "bytes": 168
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/echarts/echarts.min.js.br",
+      "sha256": "adc24e3aa20c7649e04bde00b8f2ea1d9ba0bdf5a4a77eb30f3573ca20b8161c",
+      "bytes": 298704
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/echarts/provenance.json",
+      "sha256": "2cd93c66a3f1c99ebba843618224f1a7b2c78183ab78b7b3608e2f0d71ba2470",
+      "bytes": 972
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-next.css.br",
+      "sha256": "7fef0b1dd5059731745217071bdc55405151fd12545784a9f1a09b0878e10a1e",
+      "bytes": 86216
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/325886893e81e8a0ada3b26872aecf92.woff",
+      "sha256": "de81f52567cee3ef30a2c4bc8b20cde9f6aedf449f11b394c1205598b38c691d",
+      "bytes": 58312
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/69736aa55fcd5b800bfd4e8f8d7911a2.woff2",
+      "sha256": "31842abf0034f3afe0e836681f3a491d3d0f1a324b89f6a39d8ad0f4155164fc",
+      "bytes": 48864
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/787.min.js",
+      "sha256": "963f3086956b7978b5e87f0acfa836200e42adab50b97b540d8eaa9b47cd052f",
+      "bytes": 10695
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/LICENSE-MOMENT",
+      "sha256": "8f38f320bbf5eb84c08e08676f7ee1d2204ebe5797f6a090d077329cf212fca3",
+      "bytes": 1075
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/LICENSE-REACT",
+      "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85",
+      "bytes": 1086
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/TINPER-NEXT-LICENSE",
+      "sha256": "b8a12701f0ad666f33f482798ece4ed183b0da094bac978f99950f82c074851c",
+      "bytes": 1078
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/db4725ae7ab757b519f887e829050d2f.ttf",
+      "sha256": "868bf0220990fd9f2bffd535988ed3a4c23efa8fa29e21bfeb96a54bdd73a9bf",
+      "bytes": 99600
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/flip-horizontal.b86da6e0.svg",
+      "sha256": "61d02a509f6b2faa56cc83586666dfabc6dc17127aebe8f73a2ce231f2188cba",
+      "bytes": 1632
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/flip-vertical.1b78af72.svg",
+      "sha256": "1bbe2921c7af55632f288170144ab71ddbe26a5ad8257c51bdea580f0a30f708",
+      "bytes": 1597
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/fullscreen.9500e2ac.svg",
+      "sha256": "d32dccfec7d1dea5486c728bca68c63d73ccf785f012167420d0ab49a4c9ee59",
+      "bytes": 519
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/loading.45d3ff76.svg",
+      "sha256": "db0be921481c97c1315665c9e09c029c9ce76d29f20885b1ebe8466be148eef1",
+      "bytes": 3124
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/next-ltr.9dcb7256.svg",
+      "sha256": "652273ad77178b8aa630c9f8497119344850abc9dd49bfb667557e2d39ab492a",
+      "bytes": 623
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/next-rtl.97c80788.svg",
+      "sha256": "dda58fe976fcbc869157a6a0ff16c082a02fb5678c13176468e19adadfd79c8f",
+      "bytes": 631
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/noCollect.e7fec289.png",
+      "sha256": "0f8a812f67c87baedf673c23d399c4be15a22ceb58d90c5fbd85421c05073240",
+      "bytes": 3256
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/noDataEasy.66abec2a.png",
+      "sha256": "7f1c15c2673c0fd24a76c349bc9d944c51d8054f41fd34343bec681805e68a12",
+      "bytes": 1457
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/noNetwork.dbce3279.png",
+      "sha256": "2dc0404d7c111098334ac2ddc2b216ef6fc5312008911e9b3cac88a908050a3f",
+      "bytes": 4237
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/noSearch.62f5ebc0.png",
+      "sha256": "be1de080738a19a80464c05b6c24c872ab692f94f47011ad6b644058d6f31925",
+      "bytes": 3683
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/noVisualizeData.210a79fd.png",
+      "sha256": "18dde1fe3711d08e39bbd36a1dc86bbe2121b8ea2524e950e5457e3055c87318",
+      "bytes": 3040
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/notFound.5318b9ff.png",
+      "sha256": "3de357786f650f44436c821303cfbaf5b38219a4c4b9ef17e0f3e1ceb7eafb22",
+      "bytes": 4220
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/play.4753bfb0.svg",
+      "sha256": "aae899b43339ac5ac8856799fdc6c8d4e988c2f87812e0a983aec9ce0eeb12eb",
+      "bytes": 539
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/reset.44d75077.svg",
+      "sha256": "1454d8819847e3e7b5111bbc07c0816373ef03d9d8944b75c81031caa6353b3f",
+      "bytes": 1979
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/rotate-left.2413bd22.svg",
+      "sha256": "d472807572217891b2717deacd6d1c55a922fb0d6fd75cd2c2cc86aeecfb9c14",
+      "bytes": 925
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/rotate-right.2b3c2d14.svg",
+      "sha256": "dc43eed1382ec0de40df191c1edb3f13dbb76a44f66386629f695c5843e55cff",
+      "bytes": 1087
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/zoom-in.a9cf788f.svg",
+      "sha256": "aee8b3fe2a448be0a7a50c1c41fefb923dea4fb68cb2b078994f3d531b2a4cad",
+      "bytes": 1759
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/images/zoom-out.0757bb69.svg",
+      "sha256": "76d530325946c5c6d3ef2eb7b5eca2ce3e08d8668ab59d9e716c7ed42a718289",
+      "bytes": 1311
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/moment-with-locales.min.js",
+      "sha256": "69ad644b0ab4b3c39486a909655430e53a3436ef05b207b127e74da669d97325",
+      "bytes": 375055
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/provenance.md",
+      "sha256": "afb5e0eb21b31cfd00fb4524da055b0cf0e92a30b443d7f61989e5545491abca",
+      "bytes": 615
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/react-dom.production.min.js",
+      "sha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d",
+      "bytes": 131835
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/react.production.min.js",
+      "sha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd",
+      "bytes": 10751
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/tinper-search-form.css",
+      "sha256": "84693d5133fdeba8a7d009e6286b6e13e4f8e3fed41234029a10c0b8f3a3eccb",
+      "bytes": 3389
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/tinper-search-form.min.js",
+      "sha256": "a17f30b770c2d0cd34b15c71e1bee37dda3bb79341eae41ac9217975c9133db4",
+      "bytes": 442715
+    },
+    {
+      "path": "runtime/bip-tailwind/vendor/tinper-query/tinper-search-form.min.js.LICENSE.txt",
+      "sha256": "58f67de9e27d5af140e186a434cc601ccfafd48a620ba9465bac7563a28c0fbf",
+      "bytes": 376
+    },
+    {
+      "path": "runtime/resolve-support.mjs",
+      "sha256": "c0d71fc8b77c67a33ab47a86bcb4c7decdc1dd5641a5248ee91ad8963d790f9a",
+      "bytes": 3091
+    },
+    {
+      "path": "runtime/scripts/check-pc-manifest.py",
+      "sha256": "515a50414caec3be7702281f7ba6ebb77693e584f5cdab45ea949cf684e06ece",
+      "bytes": 1880
+    },
+    {
+      "path": "runtime/scripts/check-svg-offline.py",
+      "sha256": "416545a1663baf04087559afc35caa89973678629d71f152d2f4d10ef1f2c43c",
+      "bytes": 5567
+    },
+    {
+      "path": "runtime/scripts/refresh-workbench-gallery.mjs",
+      "sha256": "e4439bf8433e793e3ab11c51bdda8e7cd553f4cd432ec7c3da3f01cf90f6327a",
+      "bytes": 6575
+    },
+    {
+      "path": "runtime/verify.sh",
+      "sha256": "989d4f87de424f630d6a94a0c5a20208cc91e5bcf5f019218169e212fc07018c",
+      "bytes": 13241
+    },
+    {
+      "path": "yondesign-pack.json",
+      "sha256": "e4565a2fb1e592a755d87b10538ae575458ff1abcfcdb21190efbe2e47860f22",
+      "bytes": 1458
+    }
+  ]
+}

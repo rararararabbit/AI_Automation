@@ -1,0 +1,159 @@
+{
+  "version": "1.4.0",
+  "description": "内容边界规则：中文姓名、IM 账号、个人主目录、内部源与邮箱、客户项目名、远程安装。加规则不改代码。",
+  "scopes": {
+    "delivery": "构建出的交付目录：命中即 FAIL",
+    "package": "技能包自身（会随包分发）：命中记 WARN",
+    "repo": "仓库内容（含刻意保留的证据面）：命中记 WARN"
+  },
+  "skipExtensions": [
+    ".woff2",
+    ".woff",
+    ".ttf",
+    ".otf",
+    ".eot",
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".ico",
+    ".zip",
+    ".pdf",
+    ".node",
+    ".wasm"
+  ],
+  "maxBytes": 4194304,
+  "rules": [
+    {
+      "id": "known-personal-name",
+      "pattern": "王洁|张智旻|傅江云|协同晓飞|刘玉",
+      "severity": "high",
+      "scopes": [
+        "delivery",
+        "package",
+        "repo"
+      ],
+      "note": "真实同事姓名与花名；演示素材必须使用合成值"
+    },
+    {
+      "id": "im-account-id",
+      "pattern": "wxid_[A-Za-z0-9_]{6,}",
+      "severity": "high",
+      "scopes": [
+        "delivery",
+        "package",
+        "repo"
+      ],
+      "note": "微信等 IM 账号标识，常出现在本机下载路径里"
+    },
+    {
+      "id": "personal-home-path",
+      "pattern": "/Users/[A-Za-z0-9._-]{2,}/|C:\\\\Users\\\\[A-Za-z0-9._-]{2,}\\\\",
+      "severity": "medium",
+      "scopes": [
+        "delivery",
+        "package"
+      ],
+      "excludePaths": [
+        "generated/",
+        "design-intelligence/data/stacks/",
+        "tests/"
+      ],
+      "note": "个人主目录绝对路径；交付与技能包内不应出现。历史上靠逐个文件加排除来静音（-history/PARITY/VERIFICATION/baseline.json…），那正是\"一例一补丁\"：文件被静音后，路径继续随包分发。现改为把内容里的开发机路径登记为 <dev-home>，排除项只留非分发内容（generated/）、上游示例数据（design-intelligence/data/stacks/）与测试夹具。"
+    },
+    {
+      "id": "internal-package-source",
+      "pattern": "repo\\.yyrd\\.com|artifactory",
+      "severity": "medium",
+      "scopes": [
+        "delivery",
+        "package",
+        "repo"
+      ],
+      "excludePaths": [
+        "package-lock.json",
+        "npmrc"
+      ],
+      "note": "内部包源与制品库域名；lockfile 命中属仓库级既有事实"
+    },
+    {
+      "id": "employee-email",
+      "pattern": "[A-Za-z0-9._%+-]+@yonyou\\.com",
+      "severity": "high",
+      "scopes": [
+        "delivery",
+        "package",
+        "repo"
+      ],
+      "note": "员工邮箱"
+    },
+    {
+      "id": "customer-project-name",
+      "pattern": "\\btbea[a-z]*\\b|\\btbea-supplier-registration\\b|supplier-registration",
+      "severity": "high",
+      "scopes": [
+        "delivery",
+        "package",
+        "repo"
+      ],
+      "note": "已知客户项目标识；用词边界避免 heartbeat 之类的英文词误命中"
+    },
+    {
+      "id": "labelled-phone-number",
+      "pattern": "(电话|手机|联系方式|mobile|phone|contact)[^\\n]{0,16}1[3-9][0-9]{9}",
+      "severity": "high",
+      "scopes": [
+        "delivery",
+        "package",
+        "repo"
+      ],
+      "note": "带上下文标签的手机号，避免把时间戳与哈希误判为号码"
+    },
+    {
+      "id": "remote-code-install",
+      "pattern": "(curl|wget)[^\\n|]*\\|\\s*(ba)?sh|^\\s*(sudo\\s+)?git clone |^\\s*(sudo\\s+)?(pip3?|npm|yarn|pnpm|brew)\\s+(install|add)\\s|(subprocess|os\\.system|execSync|spawnSync)\\([^;\\n]*(pip3? install|npm i(nstall)?|curl )",
+      "severity": "high",
+      "scopes": [
+        "delivery",
+        "package"
+      ],
+      "excludePaths": [
+        "content-rules.json",
+        "content-scan.mjs"
+      ],
+      "note": "脚本自行下载执行远程代码即命中；文档与错误提示里给人类的安装指引不算（规则只扫代码文件）",
+      "includePaths": [
+        "*.sh",
+        "*.py",
+        "*.mjs",
+        "*.js",
+        "*.cjs",
+        "*.bash",
+        "*.zsh"
+      ]
+    },
+    {
+      "id": "overseas-service-endpoint",
+      "pattern": "generativelanguage\\.googleapis\\.com|google-genai|api\\.openai\\.com",
+      "severity": "medium",
+      "scopes": [
+        "delivery",
+        "package"
+      ],
+      "note": "境外服务调用点：必须能被 YONDESIGN_OFFLINE=1 显式禁用，且缺失时报告 DISABLED",
+      "includePaths": [
+        "*.py",
+        "*.mjs",
+        "*.js",
+        "*.cjs",
+        "*.sh"
+      ]
+    }
+  ],
+  "globalExclude": [
+    "references/content-rules.json",
+    "scripts/content-scan.mjs",
+    "src/demo-identities.json"
+  ]
+}

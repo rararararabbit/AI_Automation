@@ -1,0 +1,4 @@
+interface:
+  display_name: "原型构建师"
+  short_description: "从需求生成 PC 与移动原生标准页面，支持 Tailwind 布局组合与项目经验复用"
+  default_prompt: "使用 $prototype-builder 的正式 prepare → review → produce → deliver 流程；不支持的左树右表单先给出“切换为标准左树右表 / 切换为左表右卡 / 不同意，停止构建”三选，等待真实答复；本包不能控制未进入技能的宿主手写 HTML 或独立 Chrome 权限请求，不称这些宿主问题已修好；智能交付当前无右侧预览时在本会话给出经验证的模板实验室入口，保留 PC 与移动案例，业务页面的端类型按原需求。"

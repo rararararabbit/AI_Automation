@@ -1,0 +1,28 @@
+{
+  "status": "resolved",
+  "scenario": "customer-demo",
+  "frame": "workbench",
+  "deliveryFormat": "single-html",
+  "sourceQuotes": [
+    "用于客户演示",
+    "本次保留 BIP 工作台外壳，使用工作台外壳交付"
+  ],
+  "assessment": {
+    "purpose": {
+      "value": "customer-demo",
+      "sourceQuotes": [
+        "用于客户演示"
+      ]
+    },
+    "frame": {
+      "value": "workbench",
+      "sourceQuotes": [
+        "本次保留 BIP 工作台外壳，使用工作台外壳交付"
+      ]
+    },
+    "deliveryFormat": {
+      "value": null,
+      "sourceQuotes": []
+    }
+  }
+}

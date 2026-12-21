@@ -1,0 +1,7 @@
+display_name: BIP 原型生成
+version: 1.0.0
+category: write
+risk_level: medium
+side_effect_level: internal
+tool_access:
+  tools: []

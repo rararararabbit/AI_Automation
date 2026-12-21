@@ -1,0 +1,13 @@
+{
+  "baselineArchiveSha256": "391b7ca6919a8dbb1f7de21234a9f8fe80e1f7d0a248b0d04c20fe14a281efec",
+  "package": "@tinper/next-ui",
+  "files": {
+    "hooks/useFilter.js": "181247e717814ac375215080d1136b83d7ea5f90ad127496a8c68976d979f848",
+    "lib/filterColumn.js": "e87d525aa0722af9645d5c480dfd8e18033f9dadf117e0fa5b1f3f316f905a5b",
+    "lib/singleFind.js": "53237cdbfad27634e82afb8c5fdef1fcd28f52fcf1eee7e6c0d051094c17ae99",
+    "ColumnManager.js": "05ba1b55c0e8d8cf3dbd45752062255a040c92477957b2df97a509c28801cf38",
+    "hooks/useSelect.js": "14ebb84f066ba80e103d4ff3499372e08636efa2934a0b42207ac1ee77ed436c",
+    "lib/i18n.js": "e8bd6ec3c0845fbbc4d5c9885a33375cfcac9411212f6e129415ca9a525089d7"
+  },
+  "scope": "原依赖中的扁平基础值筛选、列显隐/冻结/应用与草稿状态、未冻结区域重排和定位文本回调。完整 React 组合、实际拖拽手势与像素仍未验证。"
+}

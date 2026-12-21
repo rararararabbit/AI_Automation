@@ -1,0 +1,42 @@
+{
+  "capturedAt": "2026-11-17",
+  "url": "https://c1.yonyoucloud.com/mdf-node/meta/voucherlist/voucher_orderlist?domainKey=udinghuo&vouchertype=scmorder&serviceCode=ybm_orderfollowing",
+  "stylesheet": "https://static-dc-core1.yonyoucloud.com/static/ucf/iuap-ap-fileservicemobileui-fe/15.21.65/styles.css",
+  "source375": {
+    "cardHeight": 93,
+    "titleHeight": 47,
+    "titleFont": 14,
+    "titleLineHeight": 23,
+    "titlePadding": [
+      12,
+      12,
+      12,
+      16
+    ],
+    "entryPadding": [
+      3,
+      28,
+      27,
+      28
+    ],
+    "entryFont": 15,
+    "entryLineHeight": 16,
+    "iconSize": 16,
+    "iconGap": 5,
+    "radius": 12
+  },
+  "actions": [
+    "拍摄图片",
+    "选择图片",
+    "iCloud 文件",
+    "取消"
+  ],
+  "assets": [
+    {
+      "path": "src/img/attachments/add.png",
+      "source": "原页 .coo-empty-add-icon 的内嵌 PNG",
+      "sha256": "c97f9ade79de10d5d7626bf0005a0452839962dcffff35658f0ef8f16e687681"
+    }
+  ],
+  "scope": "空附件区域及选择方式菜单按原页采集；本地选择后的文件名称列表复用项目 mt-list，未进行线上上传或已上传附件状态的像素验收。"
+}

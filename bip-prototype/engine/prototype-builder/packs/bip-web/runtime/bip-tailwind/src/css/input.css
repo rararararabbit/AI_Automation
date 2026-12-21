@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply m-0 bg-page font-sans text-base text-ink; }
+  button, input, select, textarea { font: inherit; }
+  button, a, input, select, textarea, summary { @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2; }
+  button:disabled { @apply cursor-not-allowed opacity-50; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .yd-button { @apply inline-flex h-control shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-sm border border-line bg-surface px-3 text-sm text-ink hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50; min-width:60px; width:auto; }
+  .yd-primary { @apply border-primary bg-primary text-inverse hover:border-primary-hover hover:bg-primary-hover; }
+  .yd-secondary { @apply border-muted bg-muted text-secondary hover:bg-hover; }
+  .yd-icon-button { @apply inline-flex h-control w-8 shrink-0 items-center justify-center rounded-sm text-secondary hover:bg-muted; }
+  .yd-input { @apply h-control w-full min-w-0 rounded-sm border border-line bg-surface px-2 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:bg-muted disabled:text-disabled; }
+  .yd-tag { @apply inline-flex items-center whitespace-nowrap rounded-xs border border-line bg-muted px-1 text-xs leading-5; }
+  .yd-tag[data-tone="success"] { @apply border-success bg-surface text-success; }
+  .yd-tag[data-tone="warning"] { @apply border-warning bg-surface text-warning; }
+  .yd-tag[data-tone="danger"] { @apply border-danger bg-surface text-danger; }
+  .yd-tag[data-tone="info"] { @apply border-link bg-surface text-link; }
+  .yd-link { @apply cursor-pointer text-link hover:underline; }
+  .yd-panel { @apply min-w-0 bg-surface; }
+  .yd-title { @apply flex min-h-12 flex-wrap items-center justify-between gap-2 border-b border-line bg-surface px-4 py-2; }
+  .yd-group-title { @apply flex min-h-10 cursor-pointer items-center gap-2 border-b border-subtle px-4 text-base font-semibold; }
+  .yd-toolbar { @apply flex min-h-12 flex-wrap items-center gap-2 border-b border-subtle bg-surface px-4 py-2; }
+  .yd-tab { @apply h-10 shrink-0 border-b-2 border-transparent px-4 text-sm text-secondary hover:text-primary; }
+  .yd-tab[aria-selected="true"] { @apply border-primary text-primary; }
+  .yd-table { @apply w-full border-collapse whitespace-nowrap text-table; }
+  .yd-table th { @apply h-table-head border-b border-line bg-table-head px-3 text-left font-medium text-secondary; }
+  .yd-table td { @apply h-table-row border-b border-subtle px-3; }
+  .yd-table tbody tr:hover { @apply bg-table-hover; }
+  .yd-table tbody tr[aria-selected="true"] { @apply bg-selected; }
+  .yd-table tfoot { @apply bg-muted font-medium; }
+  .yd-table td[data-number], .yd-table th[data-number] { @apply text-right tabular-nums; }
+  .yd-table td[data-select], .yd-table th[data-select] { @apply text-center; }
+  .yd-field { @apply grid min-w-0 grid-cols-[100px_minmax(0,1fr)] items-start gap-2 text-sm; }
+  .yd-field > span:first-child { @apply pt-1 text-right text-secondary; }
+  .yd-form-grid { @apply grid grid-cols-1 gap-x-4 gap-y-3 p-4 md:grid-cols-2 xl:grid-cols-3; }
+  .yd-error { @apply mt-1 text-xs text-danger; }
+  .yd-modal { @apply w-[560px] max-w-[calc(100vw-32px)] rounded-sm border border-line bg-surface p-0 text-ink shadow-lg; }
+  .yd-modal::backdrop { background: var(--yd-overlay); }
+  .yd-message { @apply fixed left-1/2 top-4 z-message flex -translate-x-1/2 items-center gap-2 rounded-sm border border-subtle bg-surface px-4 py-3 shadow-md; }
+  .yd-tree-item { @apply flex min-h-8 w-full items-center gap-1 rounded-xs px-2 text-left text-sm hover:bg-muted; }
+  .yd-tree-item[aria-current="true"] { @apply bg-selected text-link; }
+  .yd-switch { @apply relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-line p-0.5; }
+  .yd-switch::before { @apply h-4 w-4 rounded-full bg-surface; content: ''; }
+  .yd-switch[aria-checked="true"] { @apply bg-primary; }
+  .yd-switch[aria-checked="true"]::before { transform: translateX(16px); }
+}

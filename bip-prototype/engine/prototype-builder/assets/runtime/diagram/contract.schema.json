@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "yondesign-diagram-contract-v1",
+  "title": "YonDesign diagram sidecar contracts",
+  "type": "object",
+  "required": ["schemaVersion", "kind"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "enum": ["request", "bindings", "source-manifest", "export-manifest", "validation-report", "navigation"] }
+  },
+  "additionalProperties": true
+}

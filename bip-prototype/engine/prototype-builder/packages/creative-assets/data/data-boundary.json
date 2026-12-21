@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "yondesign.capability-data-boundary/v1",
+  "capability": "creative-assets",
+  "note": "这个能力刻意不做什么，以及为什么。它把「创意素材」这件事拆成可核对的三段：槽位计划、外部前置的本机实测、明确标注的占位图。真正的生成动作全部留在包外——凭据、pip 包、npm 拉取、图库下载任何一项缺失时，槽位保持 OPEN 并说出缺什么，而不是产出一份看起来像结果的静态图。",
+  "notShipped": [
+    {
+      "paths": [],
+      "affects": ["gemini-cip", "shadcn-registry", "pexels-library 三个 provider 的实际执行"],
+      "reason": "external-prerequisites-not-carried",
+      "detail": "生成服务凭据、google-genai／Pillow 等 pip 包、npx＋npm 注册表拉取、图库远端下载都不随能力包分发，也不在本能力里被调用。开发挂载里那些脚本读的是同一个环境变量名与同一批命令，本包只登记它们需要什么。",
+      "recordedIn": "data/providers.json"
+    },
+    {
+      "paths": [],
+      "affects": ["任何带真实创意产出的交付"],
+      "reason": "static-placeholder-is-not-a-result",
+      "detail": "占位图带 data-placeholder=\"true\"、可见 PLACEHOLDER 字样与 generated=false；把它当生成结果交付是本能力明确拒绝的用法。",
+      "recordedIn": "data/providers.json#local-svg-placeholder"
+    }
+  ],
+  "shipped": {
+    "engine": ["scripts/assets.py"],
+    "engineNote": "只用 Python 标准库（argparse/json/hashlib/importlib/os/re/shutil/pathlib/datetime/urllib.parse）：不装 pip 包、不联网、不执行任何子进程。",
+    "data": ["data/providers.json（四个 provider 的前置登记）", "data/data-boundary.json"],
+    "answers": ["这台机器上每个 provider 缺什么（实测，不是声明）", "一份槽位清单能否被执行、执行到哪一步、由谁执行", "为 .svg 槽位写出标注清楚的占位图与其清单"],
+    "refuses": ["输入文件不存在（INPUT_NOT_FOUND）", "未登记的 provider（PROVIDER_UNDECLARED）", "越界路径／重复槽位（SLOT_INVALID／SLOT_DUPLICATE／SLOT_DUPLICATE_TARGET）", "要求把占位图当生成结果（PLACEHOLDER_NOT_RESULT）", "随包登记表丢失（DATA_UNAVAILABLE）"]
+  },
+  "notCovered": [
+    "不联网、不调用远程生成服务、不执行 npx，因此任何远程结果都不由本能力产生",
+    "不携带字体、图库、组件源码或任何第三方素材；挂载里的素材 URL 与组件代码都不在本包内",
+    "不判定素材好不好看，也不判定许可是否已获授权：许可评审记录不在包内，相关项一律 NOT_PROVEN"
+  ],
+  "prerequisites": [
+    { "name": "python3", "kind": "program", "detail": "只用标准库。计划与占位图都只需它。" },
+    { "name": "generation-service-credentials", "kind": "service", "detail": "远程生成分支需要（GEMINI_API_KEY 或 GOOGLE_API_KEY）；缺失只阻该分支，相关槽位保持 OPEN，不阻本地计划与占位图。" },
+    { "name": "node-and-npm", "kind": "program", "detail": "组件拉取分支需要 npx；缺失同上，只阻该分支。" },
+    { "name": "network", "kind": "network", "detail": "两条远程分支需要；本能力自身永不联网，因此对该项只报『未证实』。" }
+  ]
+}

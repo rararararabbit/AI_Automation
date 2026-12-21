@@ -1,0 +1,115 @@
+{
+  "source": "workspace-template/preview-app/src/components/runtime/BipSearchSchemeEditor.jsx",
+  "sha256": "31c43b73b59a6e62f42775b1e5411381f04f8eefba51120abcf25f58b554c01c",
+  "scope": "公共方案编辑壳、输入/下拉/日期区间/浮层组件与 Token；源页仅临时采集并恢复，未保存方案。查询和保存沿用项目现有本地演示回调，不连接源页后台。",
+  "liveSource": {
+    "url": "https://c1.yonyoucloud.com/",
+    "capturedAt": "2026-11-17",
+    "state": "销售订单 / 新增方案 / 六条初始条件",
+    "viewport": {
+      "width": 1510,
+      "height": 935
+    },
+    "modal": {
+      "width": 1000,
+      "height": 600,
+      "top": 100,
+      "header": 41,
+      "body": 510,
+      "footer": 49,
+      "side": 260
+    },
+    "fieldWidths": [
+      140,
+      122,
+      310
+    ],
+    "controlHeight": 28,
+    "rowHeight": 44,
+    "dateRowHeight": 62,
+    "candidateCount": 70,
+    "fieldMetadataCount": 70,
+    "sourceScreenshot": "/private/tmp/bip-scheme-source.png",
+    "sourceRestored": true
+  },
+  "assets": [
+    {
+      "path": "src/scheme-editor-custom.svg",
+      "origin": "原页 SVG sprite #zidingyitiaozheng",
+      "sha256": "0d8a53a29fe524ada6db6742f5787a6921d541f36d5acd4becd7147205725a67"
+    }
+  ],
+  "advancedQuery": {
+    "url": "https://c1.yonyoucloud.com/",
+    "capturedAt": "2026-11-17",
+    "title": "高级查询",
+    "modal": {
+      "width": 1000,
+      "height": 600,
+      "top": 100,
+      "header": 40,
+      "body": 511,
+      "footer": 49,
+      "side": 235
+    },
+    "columns": {
+      "caption": 130,
+      "operator": 120,
+      "value": 367,
+      "operatorGap": 10
+    },
+    "rowHeight": 40,
+    "schemeRows": {
+      "我的常用方案": 24,
+      "20260121001": 4,
+      "业务员": 19,
+      "ljh": 15
+    },
+    "sourceScreenshot": "/private/tmp/bip-advanced-source-full.jpg",
+    "sourceRestored": "ljh; no scheme saved",
+    "implementation": "shared editor shell, selectors, date ranges and popovers; standard-list flat and advanced query share draft state and filter local mock records; scheme saves remain demo callbacks"
+  },
+  "flatQuery": {
+    "source": "https://c1.yonyoucloud.com/ 销售订单标准列表查询区",
+    "capturedAt": "2026-11-17",
+    "collapsedHeight": 75,
+    "expandedHeight": 203,
+    "rowHeight": 32,
+    "labelWidth": 110,
+    "selectedHeight": 23,
+    "foldRailHeight": 12,
+    "iconSize": [
+      20,
+      16
+    ],
+    "sync": "main input to advanced immediately; advanced input to main immediately, including closing without query",
+    "fixed": "fixed expanded state hides collapse button; unpin restores it",
+    "localQueryBindings": {
+      "search": [
+        "billNo",
+        "customer",
+        "materialCode"
+      ],
+      "date": [
+        "billDate"
+      ],
+      "status": [
+        "billStatus",
+        "shippingStatus"
+      ],
+      "tradeType": [
+        "tradeType"
+      ]
+    },
+    "asset": {
+      "path": "src/query-controls.svg",
+      "sha256": "75a4949875b62d2a3fbfb61a82292886baa7e53d7d7165fdbbfcc793ad16a2c9"
+    },
+    "boundary": "local mock records only; source custom fields without local record values are empty; no source service writes",
+    "responsive": {
+      "threeColumnsAbove": 1120,
+      "twoColumnsAbove": 760,
+      "basis": "query container width in CSS pixels; source observed three at 1307 and two at 891; one-column layout prevents clipping on narrower containers"
+    }
+  }
+}

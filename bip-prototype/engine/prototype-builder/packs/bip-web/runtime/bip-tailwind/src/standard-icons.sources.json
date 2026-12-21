@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "kind": "official-icon-presets",
+  "checkedAt": "2026-11-26T06:19:38.362155+00:00",
+  "font": {
+    "url": "https://static-dc-core1.yonyoucloud.com/static/ucf/iuap-tinper.next-fe/rc1/69736aa55fcd5b800bfd4e8f8d7911a2.woff2",
+    "path": "vendor/tinper-query/69736aa55fcd5b800bfd4e8f8d7911a2.woff2",
+    "sha256": "31842abf0034f3afe0e836681f3a491d3d0f1a324b89f6a39d8ad0f4155164fc"
+  },
+  "css": {
+    "url": "https://static-dc-core1.yonyoucloud.com/static/ucf/iuap-tinper.next-fe/rc1/tinper-next.css",
+    "sha256": "c916c9138c2e3fe9ce72d24292c13bb9e2e53299e490be356a2b7f8ec4155106",
+    "observedRules": {
+      ".uf-exc-t:before": "content:\"\\e60a\";",
+      ".uf-xingzhuangbeifen:before": "content:\"\\f99c\";",
+      ".uf-chenggongtishi:before": "content:\"\\f677\";",
+      ".uf-a-wenhaomoren:before": "content:\"\\f64d\";",
+      ".uf-close:before": "content:\"\\e76b\";",
+      ".uf": "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-family:var(--wui-icon-font-family)!important;font-size:16px;font-style:normal;"
+    }
+  },
+  "alertImplementation": {
+    "url": "https://static-dc-core1.yonyoucloud.com/static/ucf/iuap-tinper.next-fe/rc1/tinper-next.min.js",
+    "sha256": "9a97fab0233b7c0b500d733b87d6f50c1729cf278bf2c776941c123a20d898d1",
+    "note": "Official Alert iconMap: info=xingzhuangbeifen, success=chenggongtishi, warning and danger=exc-t; closeLabel=close"
+  },
+  "glyphs": {
+    "close": {
+      "class": "uf-close",
+      "codepoint": "e76b"
+    },
+    "question": {
+      "class": "uf-a-wenhaomoren",
+      "codepoint": "f64d"
+    },
+    "help": {
+      "class": "uf-a-wenhaomoren",
+      "codepoint": "f64d"
+    },
+    "alert-info": {
+      "class": "uf-xingzhuangbeifen",
+      "codepoint": "f99c"
+    },
+    "alert-success": {
+      "class": "uf-chenggongtishi",
+      "codepoint": "f677"
+    },
+    "alert-warning": {
+      "class": "uf-exc-t",
+      "codepoint": "e60a"
+    },
+    "alert-error": {
+      "class": "uf-exc-t",
+      "codepoint": "e60a"
+    },
+    "alert-danger": {
+      "class": "uf-exc-t",
+      "codepoint": "e60a"
+    }
+  },
+  "questionSelection": {
+    "selected": "uf-a-wenhaomoren",
+    "reason": "Observed ordinary outline circle question; uf-qm-c is filled circle, uf-qm has no circle."
+  },
+  "svg": {
+    "sourceUrl": "https://static-dc-core1.yonyoucloud.com/static/ucf/iuap-tinper.next-fe/rc1/db4725ae7ab757b519f887e829050d2f.ttf",
+    "sourceSha256": "868bf0220990fd9f2bffd535988ed3a4c23efa8fa29e21bfeb96a54bdd73a9bf",
+    "method": "Decode original TTF cmap/loca/glyf simple quadratic outlines; no redrawing or approximation",
+    "unitsPerEm": 1024,
+    "ascent": 896,
+    "questionGlyphIndex": 98,
+    "questionPathSha256": "08a9b30fd779b047158867c961f5489b9b5e1492518d2cd6d920800ee858b3c5",
+    "closeGlyphIndex": 117,
+    "closePathSha256": "3d6d6df16759c15c9a29e4944c6f3385225fc4681eb485a6d5adb4fe83346c18",
+    "compatibility": "Legacy close/help/question SVG symbols contain exact official TTF outlines; normal icon() entry uses the shared official font renderer."
+  }
+}

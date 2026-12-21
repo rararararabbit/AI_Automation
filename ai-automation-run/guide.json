@@ -1,0 +1,699 @@
+{
+  "schemaVersion": "prototype-builder.review-guide/v1",
+  "status": "UNSIGNED_REVIEW_GUIDANCE",
+  "approval": "NOT_ASSESSED",
+  "semanticReviewRequired": true,
+  "controlRegistryStatus": "STRUCTURALLY_RESOLVED_UNBUILT",
+  "binding": {
+    "planFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json",
+    "planSha256": "bc70b92638253b97d8981194e4b1dad96db984cfa3a1144a0439e4572a69d741",
+    "planHashEncoding": "supplied-exact-utf8",
+    "requirementFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/.prototype-builder-inputs/8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8/requirements.md",
+    "requirementSha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+    "cleanedRequirementSha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+    "terminal": "pc",
+    "projectionSha256": "0e011fc90950e5b97af3c5ab3d38ff7444868d3e78862eb9f757d3d6fbc0883a",
+    "registrySha256": "5fb15ca0b9496850ee336da9987f2e368373d2fe7e8ff55f127c884975188205",
+    "findingControlIdsSha256": "de4cb59cb4547fcd9b2727871dc4fcf76805bda8da5fbac46db13662ad9a7fe8",
+    "schemaSha256": "fda4dfb2c92b883051a892dcd6b6e0e4df162e69c65a38bf821a5609eb70806f",
+    "digestEncoding": "canonical-json-utf8-except-exact-inputs"
+  },
+  "projection": {
+    "status": "AVAILABLE_UNREVIEWED",
+    "approval": "NOT_ASSESSED",
+    "method": "shared-production-projection",
+    "reason": null,
+    "warnings": [
+      "[prototype-builder] saveNavigation 未声明：RecordEdit 的页面引语写着保存后去 detail，产物将按运行时默认（routes.detail 优先，否则 stay）决定去向，这不等于用户选择"
+    ]
+  },
+  "readiness": {
+    "status": "AVAILABLE_UNREVIEWED",
+    "approval": "NOT_ASSESSED",
+    "datasets": {
+      "records": {
+        "origin": "provided",
+        "recordCount": 0,
+        "recordsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "recordsSource": {
+          "kind": "current-plan-entity",
+          "entity": "records",
+          "property": "records",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "matchesProjection": true
+        },
+        "newRecordDetails": {}
+      }
+    },
+    "pageRecordDefaults": {
+      "RecordList": {},
+      "RecordEdit": {}
+    },
+    "businessObjectRequirements": {
+      "status": "NEEDS_REVIEW",
+      "objects": [
+        {
+          "dataset": "records",
+          "name": "自动化流程列表页编辑",
+          "status": "NEEDS_REVIEW",
+          "issues": [
+            "业务对象名称未声明，暂用页面标题 / 数据集名称",
+            "业务分类未声明：需要明确档案类或单据类"
+          ]
+        }
+      ]
+    },
+    "limits": "Projected data and MDF diagnostics only; no semantic approval, source-coverage verdict, written document or browser acceptance."
+  },
+  "inputReviewStatus": "pending",
+  "originalPending": [
+    "这是未签署的可审查草案。逐项核对原文、字段、独立查询、参照来源及动作后，通过现有 review entry 和 apply-review 续接。",
+    "核对该字段的档案来源和展示结构；未确认的参照保持待审，不从对象名称推定树或表格。",
+    "核对新增/编辑字段范围、数值类型、精度和必填规则；原文未声明的规则不推定。",
+    "运行时 id 只用于同一记录路由和存储，不添加到业务字段、表头或查询；未推定任何业务唯一键。",
+    "未提供并审查实际业务记录时保持 records:[]；公司、工厂、期间候选和业务演示行均未捏造。"
+  ],
+  "semanticReviewSkeleton": {
+    "status": "pending",
+    "method": "agent",
+    "reviewer": "",
+    "findings": [],
+    "rules": [],
+    "unresolved": [
+      "这是未签署的可审查草案。逐项核对原文、字段、独立查询、参照来源及动作后，通过现有 review entry 和 apply-review 续接。",
+      "核对该字段的档案来源和展示结构；未确认的参照保持待审，不从对象名称推定树或表格。",
+      "核对新增/编辑字段范围、数值类型、精度和必填规则；原文未声明的规则不推定。",
+      "运行时 id 只用于同一记录路由和存储，不添加到业务字段、表头或查询；未推定任何业务唯一键。",
+      "未提供并审查实际业务记录时保持 records:[]；公司、工厂、期间候选和业务演示行均未捏造。"
+    ]
+  },
+  "findingTemplate": {
+    "id": "",
+    "sourceQuote": "",
+    "status": "pending",
+    "deliveredBy": [],
+    "resolution": {
+      "decision": "",
+      "sourceQuote": ""
+    }
+  },
+  "templateNotice": "This is an incomplete guide-only skeleton. Complete it only after independent semantic review; it cannot pass production as generated.",
+  "completedReviewSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Completed PC agent review mechanical shape; not semantic approval",
+    "type": "object",
+    "required": [
+      "status",
+      "method",
+      "reviewer",
+      "findings",
+      "rules",
+      "unresolved"
+    ],
+    "properties": {
+      "status": {
+        "const": "complete"
+      },
+      "method": {
+        "const": "agent"
+      },
+      "reviewer": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "sourceQuote",
+            "status",
+            "resolution",
+            "deliveredBy"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sourceQuote": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "status": {
+              "const": "resolved"
+            },
+            "deliveredBy": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "action:RecordEdit.cancel",
+                  "action:RecordEdit.return",
+                  "action:RecordEdit.save",
+                  "action:RecordList.edit",
+                  "field:RecordEdit.field_h_11ca66d927",
+                  "field:RecordEdit.field_h_36cbdaccd0",
+                  "field:RecordEdit.field_h_4ab8df24a0",
+                  "field:RecordEdit.field_h_4f40d7021a",
+                  "field:RecordEdit.field_h_6732ff33a1",
+                  "field:RecordEdit.field_h_7cd58e3198",
+                  "field:RecordEdit.field_h_8c3f54e2ba",
+                  "field:RecordEdit.field_h_96e994659d",
+                  "field:RecordEdit.field_h_a2d136b85f",
+                  "field:RecordEdit.field_h_d6315c5212",
+                  "field:RecordEdit.field_h_db245b0abe",
+                  "field:RecordEdit.field_h_ee3a431111",
+                  "field:RecordEdit.field_h_ef93d4a546",
+                  "field:RecordEdit.field_h_fa115515ee",
+                  "field:RecordList.field_h_11ca66d927",
+                  "field:RecordList.field_h_36cbdaccd0",
+                  "field:RecordList.field_h_4ab8df24a0",
+                  "field:RecordList.field_h_4f40d7021a",
+                  "field:RecordList.field_h_6732ff33a1",
+                  "field:RecordList.field_h_7cd58e3198",
+                  "field:RecordList.field_h_8c3f54e2ba",
+                  "field:RecordList.field_h_96e994659d",
+                  "field:RecordList.field_h_a2d136b85f",
+                  "field:RecordList.field_h_d6315c5212",
+                  "field:RecordList.field_h_db245b0abe",
+                  "field:RecordList.field_h_ee3a431111",
+                  "field:RecordList.field_h_ef93d4a546",
+                  "field:RecordList.field_h_fa115515ee",
+                  "page:RecordEdit",
+                  "page:RecordList",
+                  "shell:frame=workbench"
+                ]
+              }
+            },
+            "resolution": {
+              "type": "object",
+              "required": [
+                "decision",
+                "sourceQuote"
+              ],
+              "properties": {
+                "decision": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sourceQuote": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                }
+              }
+            }
+          }
+        }
+      },
+      "rules": {
+        "type": "array",
+        "maxItems": 0
+      },
+      "unresolved": {
+        "type": "array",
+        "maxItems": 0
+      }
+    },
+    "x-controlRegistryAvailable": true,
+    "x-additionalChecks": [
+      "Finding IDs are unique nonempty strings.",
+      "Finding sourceQuote is copied verbatim from the current original source.",
+      "Resolution sourceQuote is copied verbatim from the original source or current cleaned text.",
+      "deliveredBy is a sibling of resolution, not a property inside resolution.",
+      "Control identity, quoted text and this schema do not establish semantic correctness or operation acceptance."
+    ]
+  },
+  "allowedFindingPrefixes": [
+    "page",
+    "field",
+    "action",
+    "dialog",
+    "alert",
+    "display",
+    "lifecycle",
+    "audit",
+    "create-source",
+    "shell"
+  ],
+  "availableControlIds": [
+    "action:RecordEdit.cancel",
+    "action:RecordEdit.return",
+    "action:RecordEdit.save",
+    "action:RecordList.edit",
+    "field:RecordEdit.field_h_11ca66d927",
+    "field:RecordEdit.field_h_36cbdaccd0",
+    "field:RecordEdit.field_h_4ab8df24a0",
+    "field:RecordEdit.field_h_4f40d7021a",
+    "field:RecordEdit.field_h_6732ff33a1",
+    "field:RecordEdit.field_h_7cd58e3198",
+    "field:RecordEdit.field_h_8c3f54e2ba",
+    "field:RecordEdit.field_h_96e994659d",
+    "field:RecordEdit.field_h_a2d136b85f",
+    "field:RecordEdit.field_h_d6315c5212",
+    "field:RecordEdit.field_h_db245b0abe",
+    "field:RecordEdit.field_h_ee3a431111",
+    "field:RecordEdit.field_h_ef93d4a546",
+    "field:RecordEdit.field_h_fa115515ee",
+    "field:RecordList.field_h_11ca66d927",
+    "field:RecordList.field_h_36cbdaccd0",
+    "field:RecordList.field_h_4ab8df24a0",
+    "field:RecordList.field_h_4f40d7021a",
+    "field:RecordList.field_h_6732ff33a1",
+    "field:RecordList.field_h_7cd58e3198",
+    "field:RecordList.field_h_8c3f54e2ba",
+    "field:RecordList.field_h_96e994659d",
+    "field:RecordList.field_h_a2d136b85f",
+    "field:RecordList.field_h_d6315c5212",
+    "field:RecordList.field_h_db245b0abe",
+    "field:RecordList.field_h_ee3a431111",
+    "field:RecordList.field_h_ef93d4a546",
+    "field:RecordList.field_h_fa115515ee",
+    "page:RecordEdit",
+    "page:RecordList",
+    "shell:frame=workbench"
+  ],
+  "actionScopeSurfaces": {
+    "action:RecordEdit.cancel": [
+      "footer"
+    ],
+    "action:RecordEdit.return": [
+      "toolbar"
+    ],
+    "action:RecordEdit.save": [
+      "footer"
+    ],
+    "action:RecordList.edit": [
+      "row"
+    ]
+  },
+  "controls": [
+    {
+      "id": "action:RecordEdit.cancel",
+      "kind": "action",
+      "page": "RecordEdit",
+      "label": "cancel",
+      "surface": "declared-action",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "action": "cancel"
+    },
+    {
+      "id": "action:RecordEdit.return",
+      "kind": "action",
+      "page": "RecordEdit",
+      "label": "return",
+      "surface": "declared-action",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "action": "return"
+    },
+    {
+      "id": "action:RecordEdit.save",
+      "kind": "action",
+      "page": "RecordEdit",
+      "label": "save",
+      "surface": "declared-action",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "action": "save"
+    },
+    {
+      "id": "action:RecordList.edit",
+      "kind": "action",
+      "page": "RecordList",
+      "label": "edit",
+      "surface": "declared-action",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "action": "edit"
+    },
+    {
+      "id": "field:RecordEdit.field_h_11ca66d927",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "流程状态",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_11ca66d927",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_36cbdaccd0",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "运行次数",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_36cbdaccd0",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_4ab8df24a0",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "运行编号",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_4ab8df24a0",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_4f40d7021a",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "业务域",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_4f40d7021a",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_6732ff33a1",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "开始时间",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_6732ff33a1",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_7cd58e3198",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "所属流程",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_7cd58e3198",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_8c3f54e2ba",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "运行状态",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_8c3f54e2ba",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_96e994659d",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "耗时和运行身份",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_96e994659d",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_a2d136b85f",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "流程名称",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_a2d136b85f",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_d6315c5212",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "流程编号",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_d6315c5212",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_db245b0abe",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "触发来源",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_db245b0abe",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_ee3a431111",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "成功率",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_ee3a431111",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_ef93d4a546",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "最近运行时间和负责人",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_ef93d4a546",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordEdit.field_h_fa115515ee",
+      "kind": "field",
+      "page": "RecordEdit",
+      "label": "触发方式",
+      "surface": "header",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "group": "group0",
+      "field": "field_h_fa115515ee",
+      "type": "text",
+      "control": null
+    },
+    {
+      "id": "field:RecordList.field_h_11ca66d927",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "流程状态",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_11ca66d927",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_36cbdaccd0",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "运行次数",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_36cbdaccd0",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_4ab8df24a0",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "运行编号",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_4ab8df24a0",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_4f40d7021a",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "业务域",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_4f40d7021a",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_6732ff33a1",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "开始时间",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_6732ff33a1",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_7cd58e3198",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "所属流程",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_7cd58e3198",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_8c3f54e2ba",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "运行状态",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_8c3f54e2ba",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_96e994659d",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "耗时和运行身份",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_96e994659d",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_a2d136b85f",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "流程名称",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_a2d136b85f",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_d6315c5212",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "流程编号",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_d6315c5212",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_db245b0abe",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "触发来源",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_db245b0abe",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_ee3a431111",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "成功率",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_ee3a431111",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_ef93d4a546",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "最近运行时间和负责人",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_ef93d4a546",
+      "type": "text"
+    },
+    {
+      "id": "field:RecordList.field_h_fa115515ee",
+      "kind": "field",
+      "page": "RecordList",
+      "label": "触发方式",
+      "surface": "main-table",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "field": "field_h_fa115515ee",
+      "type": "text"
+    },
+    {
+      "id": "page:RecordEdit",
+      "kind": "page",
+      "page": "RecordEdit",
+      "label": "自动化流程列表页编辑",
+      "surface": "page",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY"
+    },
+    {
+      "id": "page:RecordList",
+      "kind": "page",
+      "page": "RecordList",
+      "label": "自动化流程列表页",
+      "surface": "page",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY"
+    },
+    {
+      "id": "shell:frame=workbench",
+      "kind": "shell",
+      "page": null,
+      "label": "frame=workbench",
+      "surface": "shell",
+      "evidence": "STRUCTURAL_IDENTITY_ONLY",
+      "entityOrScope": "frame=workbench"
+    }
+  ],
+  "registryKeysNotAllowedInFinding": [
+    "entity:records",
+    "identity:records"
+  ],
+  "mechanicalDiagnostics": [
+    {
+      "code": "REVIEW_NOT_COMPLETE",
+      "path": "semanticReview",
+      "message": "Agent semantic review required",
+      "severity": "error"
+    },
+    {
+      "code": "UNRESOLVED_REQUIREMENT",
+      "path": "semanticReview.unresolved",
+      "message": "Unresolved requirement",
+      "severity": "error"
+    }
+  ],
+  "mechanics": {
+    "valid": false,
+    "registryAvailable": true,
+    "controlMembership": "CHECKED_AGAINST_REGISTRY",
+    "approval": "NOT_ASSESSED"
+  },
+  "limits": [
+    "actionScopeSurfaces uses toolbar for available system document header actions and footer for available editor footer actions. Record-state guards still apply; custom toolbar actions require separate support.",
+    "Control identity, schema validity and exact quotations do not establish semantic correctness or operation acceptance.",
+    "The guide does not edit the input plan, clear pending scope, select flow delivery, create a contract or sign FULL.",
+    "Rebuild this guide after changing the original source, plan or runtime registry.",
+    "Unsupported or structurally invalid projections have no available control-ID list; do not guess page-level ownership."
+  ]
+}

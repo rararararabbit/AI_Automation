@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "v1",
+  "runId": "2026-12-17T06:44:06.055Z",
+  "status": "SKIPPED",
+  "code": "NOT_REQUESTED",
+  "target": {
+    "delivery": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/delivery",
+    "platform": "pc",
+    "entry": "AutomationHome",
+    "manifestSha256": "e5798e3d2b0e77579d79c318161d256f635768c19090fea8f13a0cd3d3e17982"
+  },
+  "static": {
+    "status": "SEE_VERIFIER",
+    "note": "静态资源校验由 verify.sh 单独出具"
+  },
+  "browser": {
+    "status": "SKIPPED",
+    "summary": {
+      "status": "SKIPPED",
+      "assertions": 0,
+      "pass": 0,
+      "fail": 0,
+      "notCovered": 0,
+      "codes": []
+    },
+    "results": []
+  },
+  "parity": {
+    "status": "NOT_RUN",
+    "note": "像素/结构等价未签核（D7）"
+  },
+  "note": "未执行浏览器验收：静态资源与哈希校验通过不代表页面渲染、控件可点或联动正确。"
+}

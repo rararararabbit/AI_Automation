@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-prefers-color-scheme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动端预览</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<style>
+/* 宿主不加载移动runtime；尺寸以iframe内容视口为准。 */
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body { margin: 0; color: #334155; background: #f3f4f6; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+button { font: inherit; cursor: pointer; }
+.mt-preview-stage { display: grid; grid-template-columns: 208px minmax(0, 1fr); align-items: start; gap: 24px; padding: 24px; min-height: 100vh; }
+.mt-preview-side { display: grid; gap: 20px; padding: 18px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; }
+.mt-preview-side h1 { margin: 0; color: #0f172a; font-size: 16px; }
+.mt-preview-label { margin: 0 0 8px; color: #64748b; font-size: 12px; }
+.mt-preview-preset, .mt-preview-bar { display: grid; gap: 8px; }
+.mt-preview-preset-item, .mt-preview-tab { padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 8px; color: inherit; background: transparent; text-align: left; }
+.mt-preview-preset-item-active, .mt-preview-tab-active { color: #ee2233; border-color: #ee2233; background: #fff5f5; }
+.mt-preview-theme { display: flex; gap: 8px; }
+.mt-preview-theme button { flex: 1; text-align: center; }
+.mt-preview-device-wrap { min-width: 0; overflow: auto; padding: 0 12px 28px; }
+.mt-preview-device { --preview-width: 390px; --preview-height: 844px; box-sizing: content-box; width: var(--preview-width); margin: 0 auto; padding: 14px; border-radius: 34px; background: linear-gradient(180deg, #0f172a 0%, #111827 38%, #020617 100%); box-shadow: 0 16px 28px rgba(2, 6, 23, .2), inset 0 1px 0 rgba(255, 255, 255, .1); }
+.mt-preview-device-top { display: flex; justify-content: center; padding: 2px 0 12px; }
+.mt-preview-speaker { width: 112px; height: 6px; border-radius: 999px; background: rgba(148, 163, 184, .4); }
+.mt-preview-frame { display: block; width: var(--preview-width); height: var(--preview-height); border: 0; border-radius: 24px; background: #f3f4f6; }
+html[data-prefers-color-scheme="dark"] body { color: #e2e8f0; background: #111827; }
+html[data-prefers-color-scheme="dark"] .mt-preview-side { background: #1e293b; border-color: #475569; }
+html[data-prefers-color-scheme="dark"] h1 { color: #f8fafc; }
+html[data-prefers-color-scheme="dark"] .mt-preview-label { color: #94a3b8; }
+html[data-prefers-color-scheme="dark"] button { border-color: #475569; }
+html[data-prefers-color-scheme="dark"] button[aria-pressed="true"] { color: #ff9ca6; border-color: #ff9ca6; background: #3b2030; }
+@media (max-width: 700px) {
+  .mt-preview-stage { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 12px; }
+  .mt-preview-side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; }
+  .mt-preview-side h1 { grid-column: 1 / -1; }
+  .mt-preview-device-wrap { padding: 0 0 28px; }
+}
+</style>
+</head>
+<body data-template="MobilePreviewShellTemplate">
+<div class="mt-preview-stage">
+  <aside class="mt-preview-side">
+    <h1>移动端预览</h1>
+    <section>
+      <p class="mt-preview-label">页面尺寸</p>
+      <div class="mt-preview-preset" data-preview-presets>
+        <button type="button" class="mt-preview-preset-item mt-preview-preset-item-active" data-preset="390x844" aria-pressed="true">390 × 844</button>
+        <button type="button" class="mt-preview-preset-item" data-preset="430x932" aria-pressed="false">430 × 932</button>
+        <button type="button" class="mt-preview-preset-item" data-preset="375x812" aria-pressed="false">375 × 812</button>
+      </div>
+    </section>
+    <section>
+      <p class="mt-preview-label">页面</p>
+      <div class="mt-preview-bar" data-preview-bar>
+        <div class="mt-preview-tab mt-preview-tab-active" data-preview-page="../list-card.html">标准列表</div>
+        <div class="mt-preview-tab" data-preview-page="../detail-edit.html">详情支撑</div>
+      </div>
+    </section>
+    <section>
+      <p class="mt-preview-label">主题</p>
+      <div class="mt-preview-theme">
+        <button type="button" class="mt-preview-tab mt-preview-tab-active" data-preview-theme="light" aria-pressed="true">亮色</button>
+        <button type="button" class="mt-preview-tab" data-preview-theme="dark" aria-pressed="false">暗色</button>
+      </div>
+    </section>
+  </aside>
+  <div class="mt-preview-device-wrap">
+    <div class="mt-preview-device" data-preview-device>
+      <div class="mt-preview-device-top" aria-hidden="true"><span class="mt-preview-speaker"></span></div>
+      <iframe class="mt-preview-frame" data-preview-stage src="../index.html" title="移动端页面预览"></iframe>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var stage = document.querySelector('[data-preview-stage]');
+  var device = document.querySelector('[data-preview-device]');
+  function select(nodes, active, className) {
+    nodes.forEach(function (node) {
+      node.classList.toggle(className, node === active);
+      node.setAttribute('aria-pressed', String(node === active));
+    });
+  }
+  var presets = document.querySelectorAll('[data-preset]');
+  presets.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var size = button.getAttribute('data-preset').split('x');
+      device.style.setProperty('--preview-width', size[0] + 'px');
+      device.style.setProperty('--preview-height', size[1] + 'px');
+      select(presets, button, 'mt-preview-preset-item-active');
+    });
+  });
+  var pages = document.querySelectorAll('[data-preview-page]');
+  pages.forEach(function (button) {
+    button.addEventListener('click', function () {
+      stage.src = button.getAttribute('data-preview-page');
+      select(pages, button, 'mt-preview-tab-active');
+    });
+  });
+  window.addEventListener('message', function (event) {
+    if (event.source !== stage.contentWindow || event.data?.type !== 'mobile-page-ready') return;
+    var active = Array.from(pages).find(function (button) { return button.getAttribute('data-preview-key') === event.data.key; });
+    if (active) select(pages, active, 'mt-preview-tab-active');
+    applyTheme(document.documentElement.getAttribute('data-prefers-color-scheme') || 'light');
+  });
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-prefers-color-scheme', theme);
+    stage.contentWindow?.postMessage({type: 'mobile-preview-theme', theme: theme}, '*');
+  }
+  var themes = document.querySelectorAll('[data-preview-theme]');
+  themes.forEach(function (button) {
+    button.addEventListener('click', function () {
+      applyTheme(button.getAttribute('data-preview-theme'));
+      select(themes, button, 'mt-preview-tab-active');
+    });
+  });
+  stage.addEventListener('load', function () {
+    applyTheme(document.documentElement.getAttribute('data-prefers-color-scheme') || 'light');
+    stage.contentWindow?.postMessage({type: 'mobile-shell-request-page'}, '*');
+  });
+})();
+</script>
+</body>
+</html>

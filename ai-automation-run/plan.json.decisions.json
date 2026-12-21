@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "prototype-builder.review-decisions/v2",
+  "binding": {
+    "entry": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+      "sha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+      "bytes": 54858
+    },
+    "packetSha256": "4719d9d5726ac00575ac36343d6fcdcb2303fa39cbbc3be359bf380f8196210b",
+    "draftSha256": "bc70b92638253b97d8981194e4b1dad96db984cfa3a1144a0439e4572a69d741",
+    "requirementSha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+    "reviewGuideSha256": "752ad358e36d867f70530aa79a585c051966b6604c591a6f571f24e1fc34e678",
+    "registrySha256": "5fb15ca0b9496850ee336da9987f2e368373d2fe7e8ff55f127c884975188205"
+  },
+  "reviewer": "",
+  "reviewStatus": "pending",
+  "decisions": [
+    {
+      "id": "pending-1",
+      "code": "SEMANTIC_REVIEW_REQUIRED",
+      "status": "pending",
+      "sourceQuote": "",
+      "deliveredBy": [],
+      "decision": ""
+    },
+    {
+      "id": "pending-2",
+      "code": "LIST_REFERENCE_BINDING_REVIEW",
+      "status": "pending",
+      "sourceQuote": "最近运行时间和负责人",
+      "deliveredBy": [],
+      "decision": ""
+    },
+    {
+      "id": "pending-3",
+      "code": "LIST_FIELD_RULES_REVIEW",
+      "status": "pending",
+      "sourceQuote": "",
+      "deliveredBy": [],
+      "decision": ""
+    },
+    {
+      "id": "pending-4",
+      "code": "LIST_IDENTITY_REVIEW",
+      "status": "pending",
+      "sourceQuote": "",
+      "deliveredBy": [],
+      "decision": ""
+    },
+    {
+      "id": "pending-5",
+      "code": "LIST_SOURCE_DATA_REVIEW",
+      "status": "pending",
+      "sourceQuote": "",
+      "deliveredBy": [],
+      "decision": ""
+    }
+  ],
+  "additionalFindings": [],
+  "businessFlowDiagram": null,
+  "requirementAttestation": null,
+  "requirementCoverage": null,
+  "shellScope": null,
+  "pageScopes": {},
+  "entityMdf": {}
+}

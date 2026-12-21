@@ -1,0 +1,121 @@
+:root {
+  /**
+    * @desc 表格：边框颜色
+    */
+  /**
+    * @desc 表格：表体 单元格边框宽度
+    */
+  --as-table-border-width: var(--ynfw-border-width-table, 1px);
+  /**
+    * @desc 表格：表体 单元格字体大小
+    */
+  --as-table-body-font-size: var(--ynfw-font-size-cell-table, 12px);
+  /**
+    * @desc 表格：边框颜色
+    */
+  --as-table-border-color: var(--ynfw-color-border-cell-table-default, #dbe0e5);
+  /**
+    * @desc 表格：斑马纹颜色
+    */
+  --as-table-striped-color: var(--ynfw-color-bg-striped-table, #f7f7f7);
+}
+.as-searchForm {
+  --wui-input-bg-color-required: #fff;
+  position: relative;
+}
+.as-searchForm-wrapper {
+  width: 100%;
+  display: flex;
+  padding: 8px 8px;
+  background: var(--ynfw-color-bg-searchform, #F8FAFC);
+}
+.as-searchForm-wrapper .as-dataForm-item {
+  margin-bottom: 4px;
+  margin-top: 0px;
+  line-height: 1;
+}
+.as-searchForm-wrapper-selected {
+  background: var(--ynfw-color-bg-searchform, #F8FAFC);
+  display: flex;
+  padding: 0 8px 6px 8px;
+  color: rgba(0, 0, 0, 0.65);
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+}
+.as-searchForm-wrapper-selected-title {
+  text-align: right;
+  font-size: 12px;
+  color: #666;
+  min-width: 54px;
+}
+.as-searchForm-wrapper-selected-content {
+  font-size: 12px;
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.as-searchForm-wrapper-selected-tag {
+  margin: 2px;
+  background-color: #f7f9fd;
+  align-items: center;
+  border: 1px solid var(--wui-base-border-color, #d9d9d9);
+  cursor: pointer;
+  display: inline-flex;
+  height: auto;
+  min-height: 20px;
+  word-break: break-all;
+}
+.as-searchForm-wrapper-selected-tag:hover {
+  border-color: var(--wui-dark-color, #505766);
+}
+.as-searchForm-collapse {
+  height: 16px;
+  cursor: pointer;
+  position: absolute;
+  width: 100%;
+}
+.as-searchForm-collapse-wrapper {
+  position: relative;
+  margin-bottom: 21px;
+}
+.as-searchForm-collapse-button {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+}
+.as-searchForm-collapse-button-arrow {
+  transition: transform 0.3s;
+}
+.as-searchForm-collapse-button-arrow.wui-button-icon-only.wui-button.wui-button-icon-cls,
+.as-searchForm-collapse-button-nail.wui-button-icon-only.wui-button.wui-button-icon-cls {
+  width: 20px;
+  height: 16px;
+  line-height: 16px;
+  border: 1px solid #4c6691;
+  pointer-events: none;
+}
+.as-searchForm-collapse-button-arrow.wui-button-icon-only.wui-button.wui-button-icon-cls .wui-button-icon-cls-wrapper,
+.as-searchForm-collapse-button-nail.wui-button-icon-only.wui-button.wui-button-icon-cls .wui-button-icon-cls-wrapper,
+.as-searchForm-collapse-button-arrow.wui-button-icon-only.wui-button.wui-button-icon-cls .wui-icon,
+.as-searchForm-collapse-button-nail.wui-button-icon-only.wui-button.wui-button-icon-cls .wui-icon {
+  pointer-events: none;
+}
+.as-searchForm-submitter {
+  margin: 0px 0 0px 16px;
+}
+.as-searchForm-submitter i.uf-search {
+  color: #fff;
+  font-size: 13px;
+}
+.as-searchForm .wui-form-vertical.wui-form-sm .as-searchForm-submitter {
+  margin-top: var(--wui-base-input-sm-height);
+}
+.as-searchForm .wui-form-vertical.wui-form-md .as-searchForm-submitter,
+.as-searchForm .wui-form-vertical.wui-form-default .as-searchForm-submitter {
+  margin-top: var(--wui-base-input-md-height);
+}
+.as-searchForm .wui-form-vertical.wui-form-lg .as-searchForm-submitter {
+  margin-top: var(--wui-base-input-lg-height);
+}

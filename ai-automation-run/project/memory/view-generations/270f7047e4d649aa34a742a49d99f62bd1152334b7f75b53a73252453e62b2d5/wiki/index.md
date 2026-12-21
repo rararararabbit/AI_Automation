@@ -1,0 +1,27 @@
+# 经验索引
+
+- [AI 自动化](pages/source--source-e3fae78dd0618b38.md) · source
+- [ai-automation 生成规划](pages/source--source-959138d7180dde6c.md) · source
+- [AI 自动化 不可变需求快照](pages/source--source-aae604b461e18ccd.md) · source
+- [ai-automation 不可变规划快照](pages/source--source-3c67dc5a29efee92.md) · source
+- [AI 自动化](pages/workflow_run--run-2026-12-17T02-53-46-909Z-acd8c0.md) · workflow_run
+- [workbench](pages/mode--workbench.md) · mode
+- [list](pages/mode--list.md) · mode
+- [detail](pages/mode--detail.md) · mode
+- [edit](pages/mode--edit.md) · mode
+- [field-text](pages/component--field-text.md) · component
+- [field-select](pages/component--field-select.md) · component
+- [field-number](pages/component--field-number.md) · component
+- [field-textarea](pages/component--field-textarea.md) · component
+- [Workbench](pages/component--Workbench.md) · component
+- [DataTable](pages/component--DataTable.md) · component
+- [SearchForm](pages/component--SearchForm.md) · component
+- [DataForm](pages/component--DataForm.md) · component
+- [EditTable](pages/component--EditTable.md) · component
+- [AI 自动化工作台](pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationHome.md) · page_unit
+- [自动化流程列表](pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationFlowList.md) · page_unit
+- [自动化流程详情](pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationFlowDetail.md) · page_unit
+- [自动化流程编辑](pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationFlowEdit.md) · page_unit
+- [运行记录列表](pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.AutomationRunList.md) · page_unit
+- [运行日志详情](pages/page_unit--run-2026-12-17T02-53-46-909Z-acd8c0.RunLogDetail.md) · page_unit
+- [实际构建与交付资源校验](pages/evidence--run-2026-12-17T02-53-46-909Z-acd8c0.build.md) · evidence

@@ -1,0 +1,14 @@
+SPDX-License-Identifier: LicenseRef-Yonyou-Internal-Proprietary
+
+用友 BIP / YonCode 内部技能包 —— 仅限内部使用
+
+本文件不构成对外授权声明。本技能包（含其生成的原型交付物）归用友集团及其关联公司
+所有，未经书面许可不得复制、修改、再分发或用于对外商业交付。
+
+STATUS: 待法务确认（本 change 只建立许可决策门与 fail-closed 行为，不代为判定结论）
+ —— 见 openspec change `sanitize-shippable-content` design D6 与 `NOTICE.md`。
+
+第三方与上游素材的许可、来源与是否进入交付，逐条见 `THIRD_PARTY.md`
+（由 `assets/runtime/references/third-party.json` 生成）。其中标记"待评审"的条目
+在许可评审完成前不得随对外交付分发；构建期对未登记的第三方二进制一律失败退出，
+确需放行时使用的 `--allow-unlicensed` 会写进回执告警与发行清单。

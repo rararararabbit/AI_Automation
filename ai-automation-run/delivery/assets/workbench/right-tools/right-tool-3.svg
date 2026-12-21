@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="22px" height="22px" viewBox="0 0 22 22" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>公告 (2)</title>
+    <defs>
+        <linearGradient x1="42.6774226%" y1="-16.0023459%" x2="42.6774226%" y2="148.953775%" id="linearGradient-1">
+            <stop stop-color="#356FE5" offset="0%"></stop>
+            <stop stop-color="#4884EB" offset="30.8641346%"></stop>
+            <stop stop-color="#67A6F5" offset="100%"></stop>
+        </linearGradient>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-2">
+            <stop stop-color="#6EAEF7" offset="0%"></stop>
+            <stop stop-color="#4882E9" offset="100%"></stop>
+        </linearGradient>
+        <path d="M2.1177,3.64498667 L15.8823,3.64498667 C17.05194,3.64498667 18,4.59304667 18,5.76268667 L18,15.9272867 C18,17.0969267 17.05194,18.0449867 15.8823,18.0449867 L2.1177,18.0449867 C0.94797,18.0449867 0,17.0969267 0,15.9272867 L0,5.76268667 C0,4.59295667 0.94806,3.64498667 2.1177,3.64498667 Z" id="path-3"></path>
+        <filter x="-19.4%" y="-17.4%" width="138.9%" height="148.6%" filterUnits="objectBoundingBox" id="filter-4">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 1   0 0 0 0 0.473182117   0 0 0 0 0.397489892  0 0 0 0.327438141 0" type="matrix" in="shadowBlurOuter1"></feColorMatrix>
+        </filter>
+        <filter x="-45.5%" y="-70.3%" width="190.9%" height="275.8%" filterUnits="objectBoundingBox" id="filter-5">
+            <feOffset dx="0" dy="1" in="SourceAlpha" result="shadowOffsetOuter1"></feOffset>
+            <feGaussianBlur stdDeviation="1.5" in="shadowOffsetOuter1" result="shadowBlurOuter1"></feGaussianBlur>
+            <feColorMatrix values="0 0 0 0 0.0219113612   0 0 0 0 0.307230344   0 0 0 0 0.804078918  0 0 0 1 0" type="matrix" in="shadowBlurOuter1" result="shadowMatrixOuter1"></feColorMatrix>
+            <feMerge>
+                <feMergeNode in="shadowMatrixOuter1"></feMergeNode>
+                <feMergeNode in="SourceGraphic"></feMergeNode>
+            </feMerge>
+        </filter>
+    </defs>
+    <g id="数智区应用栏样式调整" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="场景/列表/常规" transform="translate(-1413, -234)">
+            <g id="公告-(2)" transform="translate(1415, 234)">
+                <path d="M10.38555,3.68998667 L9,2.35978667 L7.61445,3.68998667 L4.23558,3.68998667 L7.4151,0.637636667 C8.30067743,-0.212545556 9.69932257,-0.212545556 10.5849,0.637636667 L13.76442,3.68998667 L10.38555,3.68998667 L10.38555,3.68998667 Z" id="路径" fill="url(#linearGradient-1)"></path>
+                <g id="路径">
+                    <use fill="black" fill-opacity="1" filter="url(#filter-4)" xlink:href="#path-3"></use>
+                    <use fill="url(#linearGradient-2)" fill-rule="evenodd" xlink:href="#path-3"></use>
+                </g>
+                <g id="编组-26" filter="url(#filter-5)" transform="translate(3.42, 7.65)" fill="#FFFFFF" fill-rule="nonzero">
+                    <path d="M0.725806452,0 L10.2741935,0 C10.7580645,0 11,0.27 11,0.81 C11,1.35 10.7580645,1.62 10.2741935,1.62 L0.725806452,1.62 C0.241935484,1.62 0,1.35 0,0.81 C0,0.27 0.241935484,0 0.725806452,0 Z" id="路径"></path>
+                    <path d="M0.725806452,4.06864759 L5.56451613,4.06864759 C6.0483871,4.06864759 6.29032258,4.33864759 6.29032258,4.87864759 L6.29032258,4.87864759 C6.29032258,5.41864759 6.0483871,5.68864759 5.56451613,5.68864759 L0.725806452,5.68864759 C0.241935484,5.68864759 0,5.41864759 0,4.87864759 L0,4.87864759 C0,4.33864759 0.241935484,4.06864759 0.725806452,4.06864759 Z" id="路径"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

@@ -1,0 +1,629 @@
+{
+  "version": "2026.09.10",
+  "sharedRules": {
+    "queryResponsiveColumns": {
+      "appliesTo": [
+        "job-workbench-full-width",
+        "job-workbench-analysis",
+        "job-workbench-reconciliation"
+      ],
+      "rule": "viewport <= 1440px: business query items in 3 columns per row (the 4th and later items wrap to row 2 when expanded); viewport > 1440px: 4 columns in one row",
+      "implementation": "matchMedia('(min-width: 1441px)') drives SearchForm formLayout (4 when wide, else 3); the decision must be explicit in page source code, never hand-tuned to a single column count",
+      "acceptance": "1440px expanded state = 3 columns + 4th item wrapped to row 2; 1600px = 4 columns in one row",
+      "assistantTemplate": "job-workbench-with-assistant keeps 2 columns (340px assistant reserved) and does not participate in the responsive switch"
+    },
+    "metricUnitDistribution": {
+      "appliesTo": [
+        "job-workbench-full-width",
+        "job-workbench-analysis",
+        "job-workbench-reconciliation"
+      ],
+      "oneRow": "all metric groups must share ONE row filling the content width; max 12 content units per row; never split groups into multiple rows",
+      "widthAllocation": "analysis/ring unit takes content natural width (flex: 0 0 auto, must fully contain the 46px ring + horizontal analysis metric); detail metric units flex: 1 1 0 with min-width: 0 evenly split the remaining width",
+      "groupSeparators": "keep border-left only on the first cell of each group; no dividers inside a group",
+      "verticalSwitch": "total detail metric units > 7 -> vertical layout (label top, value below, gap 0) for both detail metrics and the percentage metric beside the ring; the ring-side metric participates in layout alignment but is not counted",
+      "dataFormat": {
+        "group": "{ key, title, total, warning, items: [[label, count, warning]] }; group title renders only on the first cell of the group",
+        "analysisConfig": "{ tabLabel, ringTitle, ringPercent, progressLabel, progressValue, sideLabel, sideValue, showGroupTitleTotal }",
+        "counting": "total metric units = sum(groups.items.length) + 1 side metric beside the ring; the >7 vertical-switch decision must be computed explicitly in TSX and emitted as a layout class (e.g. --metrics-vertical) that also applies to the ring-side metric",
+        "showGroupTitleTotal": "when true, render the group total after the group title as 16px #0033CC bold; use true for reconciliation-style workbenches, false for plain analysis workbenches"
+      },
+      "fieldids": [
+        "workbench-analysis-ring",
+        "workbench-analysis-metric"
+      ]
+    }
+  },
+  "templates": [
+    {
+      "id": "job-workbench-with-assistant",
+      "name": "作业工作台-右侧智能区",
+      "status": "candidate",
+      "source": {
+        "type": "user-screenshot",
+        "note": "截图用于识别区域结构；红色标注文字只作为说明，不作为页面可见内容。"
+      },
+      "page_skeleton": [
+        "StandardWorkbenchShell",
+        "顶部查询区 SearchForm",
+        "左右分栏主内容：左侧作业内容自适应，右侧智能区固定 340px",
+        "左侧数据区上半部分：指标分组与核心数量",
+        "左侧作业区下半部分：范围切换、工具栏、DataTable、汇总与分页",
+        "右侧智能区：业务助手标题、成对指标卡、明细列表或图表"
+      ],
+      "layout": {
+        "shell": "StandardWorkbenchShell",
+        "regions": [
+          "query",
+          "metrics",
+          "operation",
+          "assistant"
+        ],
+        "query": {
+          "position": "top",
+          "component": "SearchForm",
+          "defaultCollapsed": true,
+          "collapsedNumber": 1,
+          "businessColumnCount": 2,
+          "formLayout": 2,
+          "defaultRows": 1,
+          "overflowPolicy": "hide-extra-in-default-view",
+          "styleReference": "左树右表标准列表查询区",
+          "implementationRule": "reuse SearchForm like the left-tree/right-table standard list; express scheme/date/org fields as SearchForm.Item; never hand-code form/label/fieldset/input to imitate the query area",
+          "layoutRule": "查询方案固定左侧，业务查询项 2 列单行展示，submitter 右侧对齐，超出内容默认不显示"
+        },
+        "main": {
+          "display": "grid",
+          "columns": [
+            "minmax(0, 1fr)",
+            "340px"
+          ],
+          "gap": "8px"
+        },
+        "leftStack": [
+          "metrics",
+          "operation"
+        ],
+        "metrics": {
+          "position": "above-operation",
+          "layout": "vertical-grouped",
+          "supportsWarning": true,
+          "maxCards": 12,
+          "metricLayoutSwitch": {
+            "rule": "total detail metric units <= 7: horizontal (label left, value right, same row); > 7: vertical (label top, value below, gap 0 between label and value)",
+            "counting": "all detail metric units in the data area; the analysis percentage metric beside a ring/progress component stays horizontal and is not counted",
+            "decisionInSource": "the switch must be computed explicitly in page source code, never hand-picked",
+            "revisedAt": "2026-09-10 per product screenshot evidence"
+          },
+          "assistantVariantRules": {
+            "groups": [
+              "作业预警",
+              "出库作业",
+              "入库作业"
+            ],
+            "detailMetrics": [
+              "出库逾期",
+              "入库逾期",
+              "待作业",
+              "待拣货",
+              "已作业未出库",
+              "已出库",
+              "待作业",
+              "已作业未入库",
+              "已入库"
+            ],
+            "detailMetricCount": 9,
+            "detailMetricDistribution": "all content units (progress card + detail metrics) share the 1440px standard content width evenly and equally across groups; group width = its detail metric count via inline flexGrow (flex-basis 0); max 12 detail metrics per row; fixed business-domain flex ratios (2:4:3) are deprecated",
+            "groupContentLeftPadding": "12px",
+            "groupTotalColor": "#111111",
+            "warningIcon": "only warning group title shows 14x14 icon",
+            "nonWarningGroupMarker": "none",
+            "warningDot": "4x4px circle before warning details",
+            "collapseControl": "16x16px arrow-only, vertically centered in metrics area",
+            "scopeSummary": "do not show sales pending outbound summary"
+          }
+        },
+        "operation": {
+          "position": "below-metrics",
+          "children": [
+            "operation-header(scope-switch-left, toolbar-right)",
+            "DataTable",
+            "summary",
+            "pagination"
+          ],
+          "styleReference": "左树右表标准列表作业区工具栏",
+          "implementationRule": "operation-header reuses .bip-standard-table-toolbar; left side is Radio scope switch, right side is Button toolbar; do not create a separate blank toolbar band",
+          "layoutRule": "scope switch and toolbar buttons display in one top row; do not keep an extra blank toolbar band; summary and pagination stick to the operation bottom"
+        },
+        "assistant": {
+          "position": "right",
+          "width": 340,
+          "children": [
+            "assistant-header",
+            "paired-metric-cards",
+            "detail-list",
+            "optional-chart"
+          ]
+        }
+      },
+      "fieldids": [
+        "workbench-query",
+        "workbench-metric-group",
+        "workbench-metric-card",
+        "workbench-operation-toolbar",
+        "workbench-data-table",
+        "workbench-summary",
+        "workbench-pagination",
+        "workbench-assistant"
+      ],
+      "routing_when": [
+        "同一作业页需要集中处理查询、指标、表格作业，并且需求明确配置业务助手、智能体、右侧分析或辅助决策区",
+        "类似仓储、生产、供应链、审批运营等需要右侧即时汇总/建议/预警的作业场景"
+      ]
+    },
+    {
+      "id": "job-workbench-full-width",
+      "name": "作业工作台-通栏作业",
+      "status": "candidate",
+      "source": {
+        "type": "inferred-from-workbench-rules",
+        "note": "作为无智能区时的同骨架变体；不新增业务内容。"
+      },
+      "page_skeleton": [
+        "StandardWorkbenchShell",
+        "顶部查询区 SearchForm",
+        "通栏数据区上半部分：指标分组与核心数量",
+        "通栏作业区下半部分：范围切换、工具栏、DataTable、汇总与分页"
+      ],
+      "layout": {
+        "shell": "StandardWorkbenchShell",
+        "regions": [
+          "query",
+          "metrics",
+          "operation"
+        ],
+        "query": {
+          "position": "top",
+          "component": "SearchForm",
+          "defaultCollapsed": true,
+          "collapsedNumber": 1,
+          "businessColumnCount": 3,
+          "formLayout": 3,
+          "defaultRows": 1,
+          "overflowPolicy": "hide-extra-in-default-view",
+          "styleReference": "左树右表标准列表查询区",
+          "implementationRule": "reuse SearchForm like the left-tree/right-table standard list; express scheme/order/supplier/material fields as SearchForm.Item; never hand-code form/label/fieldset/input to imitate the query area",
+          "layoutRule": "查询方案固定左侧，业务查询项 3 列单行展示，submitter 右侧对齐，超出内容默认不显示"
+        },
+        "main": {
+          "display": "block",
+          "columns": [
+            "1fr"
+          ]
+        },
+        "leftStack": [
+          "metrics",
+          "operation"
+        ],
+        "metrics": {
+          "position": "above-operation",
+          "layout": "vertical-grouped",
+          "supportsWarning": true,
+          "maxCards": 12,
+          "metricLayoutSwitch": {
+            "rule": "total detail metric units <= 7: horizontal (label left, value right, same row); > 7: vertical (label top, value below, gap 0 between label and value)",
+            "counting": "all detail metric units in the data area; the analysis percentage metric beside a ring/progress component stays horizontal and is not counted",
+            "decisionInSource": "the switch must be computed explicitly in page source code, never hand-picked",
+            "revisedAt": "2026-09-10 per product screenshot evidence"
+          },
+          "fullWidthVariantRules": {
+            "groups": [
+              "采购作业",
+              "费用作业"
+            ],
+            "removedGroups": [
+              "VMI作业"
+            ],
+            "detailMetrics": [
+              "采购入库",
+              "采购订单",
+              "订单分阶段",
+              "结算单",
+              "入库费用单",
+              "订单费用单",
+              "销售费用单"
+            ],
+            "detailMetricCount": 7,
+            "detailMetricDistribution": "remaining 7 detail metrics share the 1440px standard content width evenly and equally across groups; group width = its detail metric count via inline flexGrow (flex-basis 0); max 12 detail metrics per row; fixed business-domain flex ratios (4:3) are deprecated",
+            "groupContentLeftPadding": "12px",
+            "groupTotalColor": "#111111",
+            "warningIcon": "none in default template 2 metrics",
+            "warningDot": "none in default template 2 metrics",
+            "scopeSummary": "do not show sales pending outbound summary"
+          }
+        },
+        "operation": {
+          "position": "below-metrics",
+          "children": [
+            "operation-header(scope-switch-left, toolbar-right)",
+            "DataTable",
+            "summary",
+            "pagination"
+          ],
+          "styleReference": "左树右表标准列表作业区工具栏",
+          "implementationRule": "operation-header reuses .bip-standard-table-toolbar; left side is Radio scope switch, right side is Button toolbar; do not create a separate blank toolbar band",
+          "layoutRule": "scope switch and toolbar buttons display in one top row; do not keep an extra blank toolbar band; summary and pagination stick to the operation bottom"
+        }
+      },
+      "fieldids": [
+        "workbench-query",
+        "workbench-metric-group",
+        "workbench-metric-card",
+        "workbench-operation-toolbar",
+        "workbench-data-table",
+        "workbench-summary",
+        "workbench-pagination"
+      ],
+      "routing_when": [
+        "同一作业页需要集中处理查询、指标、表格作业，但需求未配置业务助手或右侧智能分析",
+        "需要更大表格横向空间的作业台、异常处理台、批量处理台"
+      ]
+    },
+    {
+      "id": "job-workbench-analysis",
+      "name": "作业工作台-数据分析通栏",
+      "status": "candidate",
+      "source": {
+        "type": "user-screenshot",
+        "note": "截图用于识别数据分析组件与待办指标的组合关系；红色标注文字只作为说明，不作为页面可见内容。"
+      },
+      "page_skeleton": [
+        "StandardWorkbenchShell",
+        "顶部查询区 SearchForm（同模板2）",
+        "通栏数据区上半部分：数据分析组件在前，待办指标在后",
+        "通栏作业区下半部分：范围切换、工具栏、DataTable、汇总与分页（同模板2）"
+      ],
+      "layout": {
+        "shell": "StandardWorkbenchShell",
+        "regions": [
+          "query",
+          "metrics-analysis",
+          "operation"
+        ],
+        "query": {
+          "position": "top",
+          "component": "SearchForm",
+          "defaultCollapsed": true,
+          "collapsedNumber": 1,
+          "businessColumnCount": 3,
+          "formLayout": 3,
+          "defaultRows": 1,
+          "overflowPolicy": "hide-extra-in-default-view",
+          "styleReference": "左树右表标准列表查询区",
+          "implementationRule": "same as job-workbench-full-width; reuse SearchForm and SearchForm.Item, not hand-coded query controls",
+          "layoutRule": "same as job-workbench-full-width"
+        },
+        "main": {
+          "display": "block",
+          "columns": [
+            "1fr"
+          ]
+        },
+        "leftStack": [
+          "metrics-analysis",
+          "operation"
+        ],
+        "metrics": {
+          "position": "above-operation",
+          "layout": "analysis-plus-grouped-metrics",
+          "metricLayoutSwitch": {
+            "rule": "total detail metric units <= 7: horizontal (label left, value right, same row); > 7: vertical (label top, value below, gap 0 between label and value)",
+            "counting": "all detail metric units in the data area; the analysis percentage metric beside the ring/progress component participates in layout alignment but is not counted; when > 7, it also switches to vertical",
+            "decisionInSource": "the switch must be computed explicitly in page source code, never hand-picked",
+            "revisedAt": "2026-09-10 per product screenshot evidence"
+          },
+          "showGroupTitleTotal": false,
+          "analysisPosition": "before-metrics",
+          "analysisComponents": [
+            "pie",
+            "progress",
+            "ring-progress",
+            "donut-ratio"
+          ],
+          "sourceRequirement": "analysis components must be rendered in source code; ring progress uses SVG circle with stroke-dasharray and stroke-dashoffset",
+          "ringProgress": {
+            "size": "46px × 46px",
+            "strokeWidth": "6px",
+            "track": "background circle",
+            "value": "progress arc",
+            "center": "percentage text",
+            "percentRange": "0-100"
+          },
+          "analysisMetricsLayout": "horizontal-row",
+          "analysisMetricsLabelPosition": "left",
+          "analysisMetricsValuePosition": "right",
+          "analysisMetricsGap": "4px",
+          "analysisMetricsAlignment": "left",
+          "analysisMetricJustify": "flex-start",
+          "analysisCellDividers": "remove divider between cell 1-2 (plan-report-progress and report-progress); keep divider between cell 2-3 (report-progress and plan-report-status); remove dividers inside plan-report-status group (cells 3-4, 4-5); keep divider between cell 5-6 (plan-report-status and all)",
+          "groupTitleRule": "single-metric groups (e.g. 编报未完成) do not show a group title; for multi-metric groups spanning multiple cells (e.g. 计划编报情况 with 未编制/编制中/待汇总), show the group title only on the first cell and hide it on subsequent cells",
+          "analysisGroupTitles": [
+            "计划编报进度",
+            "计划编报情况",
+            "全部"
+          ],
+          "analysisGroupTitlePosition": "above-metrics",
+          "analysisGroupTitleGap": "8px",
+          "analysisGroupTitleRow": "the 3 group titles are always on the same horizontal row",
+          "analysisMetricRowAlignWithRing": true,
+          "analysisMetricBodyHeight": "46px (same as ring progress size)",
+          "analysisMetricVerticalAlign": "center within 46px body row so every indicator text is vertically centered with the ring",
+          "analysisMetricValueColor": "#0033cc for regular count metrics; #111111 for percentage/analysis metrics next to the ring",
+          "analysisNoTitleCellOffset": "28px (group-title height 20px + gap 8px)",
+          "analysisSectionPaddingBottom": "12px; container has no fixed min-height so visual bottom gap equals padding",
+          "indicators": [
+            {
+              "type": "ring-progress",
+              "title": "计划编报进度组",
+              "label": "计划编报完成率",
+              "value": "50%"
+            },
+            {
+              "type": "metric",
+              "label": "编报未完成",
+              "value": "22"
+            },
+            {
+              "type": "metric",
+              "label": "未编制",
+              "value": "8"
+            },
+            {
+              "type": "metric",
+              "label": "编制中",
+              "value": "10"
+            },
+            {
+              "type": "metric",
+              "label": "待汇总",
+              "value": "16"
+            },
+            {
+              "type": "metric",
+              "label": "全部",
+              "value": "40"
+            }
+          ],
+          "indicatorDistribution": "6 indicators (<=7) share the 1440px standard content width evenly (each ~240px) and use horizontal layout",
+          "metricGroups": [
+            "计划编报情况",
+            "全部"
+          ]
+        },
+        "operation": {
+          "position": "below-metrics",
+          "children": [
+            "operation-header(scope-switch-left, toolbar-right)",
+            "DataTable",
+            "summary",
+            "pagination"
+          ],
+          "styleReference": "左树右表标准列表作业区工具栏",
+          "implementationRule": "operation-header reuses .bip-standard-table-toolbar; left side is Radio scope switch, right side is Button toolbar; toolbar buttons are variant-specific",
+          "layoutRule": "scope switch and toolbar buttons display in one top row; do not keep an extra blank toolbar band; summary and pagination stick to the operation bottom",
+          "toolbar": {
+            "variantRule": "analysis variant uses plan-reporting toolbar",
+            "buttons": [
+              { "label": "一键催办", "type": "default", "primary": false, "fieldid": "workbench-btn-urge" },
+              { "label": "导出", "type": "default", "primary": false, "fieldid": "workbench-btn-export" }
+            ],
+            "styleRule": "all buttons are line/outline style; no primary/red button",
+            "sourceReference": "screenshot 2026-09-10 plan-reporting workbench"
+          }
+        }
+      },
+      "fieldids": [
+        "workbench-query",
+        "workbench-analysis-ring",
+        "workbench-analysis-metric",
+        "workbench-metric-group",
+        "workbench-metric-card",
+        "workbench-operation-toolbar",
+        "workbench-data-table",
+        "workbench-summary",
+        "workbench-pagination"
+      ],
+      "routing_when": [
+        "同一作业页需要集中处理查询、分析指标、待办指标和表格作业，但不配置右侧智能区",
+        "需要在待办指标前展示完成率、进度、占比、构成分析的作业台，如计划编报、预算编报、执行进度、任务达成等场景"
+      ]
+    },
+    {
+      "id": "job-workbench-reconciliation",
+      "name": "作业工作台-数据分析通栏·分组总数版（银企对账）",
+      "status": "candidate",
+      "source": {
+        "type": "user-screenshot",
+        "note": "截图用于识别数据分析组件、分组标题总数与待办指标的组合关系；红色标注文字只作为说明，不作为页面可见内容。"
+      },
+      "page_skeleton": [
+        "StandardWorkbenchShell",
+        "顶部查询区 SearchForm（同模板2/模板3）",
+        "通栏数据区上半部分：环形进度图 + 旁侧百分比指标 + 分组标题总数 + 分组明细指标",
+        "通栏作业区下半部分：范围切换、工具栏、DataTable、汇总与分页（同模板2/模板3）"
+      ],
+      "layout": {
+        "shell": "StandardWorkbenchShell",
+        "regions": [
+          "query",
+          "metrics-analysis",
+          "operation"
+        ],
+        "query": {
+          "position": "top",
+          "component": "SearchForm",
+          "defaultCollapsed": true,
+          "collapsedNumber": 1,
+          "businessColumnCount": 3,
+          "formLayout": 3,
+          "defaultRows": 1,
+          "overflowPolicy": "hide-extra-in-default-view",
+          "styleReference": "左树右表标准列表查询区",
+          "implementationRule": "same as job-workbench-full-width; reuse SearchForm and SearchForm.Item, not hand-coded query controls",
+          "layoutRule": "same as job-workbench-full-width"
+        },
+        "main": {
+          "display": "block",
+          "columns": [
+            "1fr"
+          ]
+        },
+        "leftStack": [
+          "metrics-analysis",
+          "operation"
+        ],
+        "metrics": {
+          "position": "above-operation",
+          "layout": "analysis-plus-grouped-metrics",
+          "metricLayoutSwitch": {
+            "rule": "total detail metric units <= 7: horizontal (label left, value right, same row); > 7: vertical (label top, value below, gap 0 between label and value)",
+            "counting": "all detail metric units in the data area; total = 8 detail metrics + 1 ring-side metric (not counted); 9 > 7 -> vertical layout for all metrics including ring-side",
+            "decisionInSource": "the switch must be computed explicitly in page source code, never hand-picked",
+            "revisedAt": "2026-09-10 per product screenshot evidence"
+          },
+          "showGroupTitleTotal": true,
+          "analysisPosition": "before-metrics",
+          "analysisComponents": [
+            "pie",
+            "progress",
+            "ring-progress",
+            "donut-ratio"
+          ],
+          "sourceRequirement": "analysis components must be rendered in source code; ring progress uses SVG circle with stroke-dasharray and stroke-dashoffset",
+          "ringProgress": {
+            "size": "46px × 46px",
+            "strokeWidth": "6px",
+            "track": "background circle",
+            "value": "progress arc",
+            "center": "percentage text",
+            "percentRange": "0-100"
+          },
+          "analysisMetricsLayout": "horizontal-row",
+          "analysisMetricsLabelPosition": "left",
+          "analysisMetricsValuePosition": "right",
+          "analysisMetricsGap": "4px",
+          "analysisMetricsAlignment": "left",
+          "analysisMetricJustify": "flex-start",
+          "analysisCellDividers": "keep divider before first cell of each group; remove dividers inside groups",
+          "groupTitleRule": "single-metric groups (e.g. 编报未完成) do not show a group title; for multi-metric groups spanning multiple cells (e.g. 计划编报情况 with 未编制/编制中/待汇总), show the group title only on the first cell and hide it on subsequent cells",
+          "analysisGroupTitles": [
+            "对账进度组",
+            "对账状态组(个)",
+            "余额调节表进度(个)"
+          ],
+          "analysisGroupTitlePosition": "above-metrics",
+          "analysisGroupTitleGap": "8px",
+          "analysisGroupTitleRow": "the 3 group titles are always on the same horizontal row",
+          "analysisMetricRowAlignWithRing": true,
+          "analysisMetricBodyHeight": "46px (same as ring progress size)",
+          "analysisMetricVerticalAlign": "center within 46px body row so every indicator text is vertically centered with the ring",
+          "analysisMetricValueColor": "#0033cc for regular count metrics; #111111 for percentage/analysis metrics next to the ring",
+          "analysisNoTitleCellOffset": "28px (group-title height 20px + gap 8px)",
+          "analysisSectionPaddingBottom": "12px; container has no fixed min-height so visual bottom gap equals padding",
+          "indicators": [
+            {
+              "type": "ring-progress",
+              "title": "对账进度组",
+              "label": "账户对账进度",
+              "value": "75%"
+            },
+            {
+              "type": "metric",
+              "label": "未对账账户",
+              "value": "22"
+            },
+            {
+              "type": "metric",
+              "label": "全部",
+              "value": "123"
+            },
+            {
+              "type": "metric",
+              "label": "未对账",
+              "value": "100"
+            },
+            {
+              "type": "metric",
+              "label": "为对符",
+              "value": "3"
+            },
+            {
+              "type": "metric",
+              "label": "已对符",
+              "value": "20"
+            },
+            {
+              "type": "metric",
+              "label": "全部",
+              "value": "123"
+            },
+            {
+              "type": "metric",
+              "label": "未生成",
+              "value": "3"
+            },
+            {
+              "type": "metric",
+              "label": "已生成",
+              "value": "120"
+            }
+          ],
+          "indicatorDistribution": "9 content units (1 ring + 8 detail metrics) share the 1440px standard content width; ring unit takes natural width, detail metrics evenly split remaining width",
+          "metricGroups": [
+            "对账状态组(个)",
+            "余额调节表进度(个)"
+          ],
+          "groupTitleTotalStyle": "16px #0033CC bold, aligned with group title text"
+        },
+        "operation": {
+          "position": "below-metrics",
+          "children": [
+            "operation-header(scope-switch-left, toolbar-right)",
+            "DataTable",
+            "summary",
+            "pagination"
+          ],
+          "styleReference": "左树右表标准列表作业区工具栏",
+          "implementationRule": "operation-header reuses .bip-standard-table-toolbar; left side is Radio scope switch, right side is Button toolbar; toolbar buttons are variant-specific",
+          "layoutRule": "scope switch and toolbar buttons display in one top row; do not keep an extra blank toolbar band; summary and pagination stick to the operation bottom",
+          "toolbar": {
+            "variantRule": "reconciliation variant uses bank-reconciliation toolbar",
+            "buttons": [
+              { "label": "自动对账", "type": "primary", "primary": true, "fieldid": "workbench-btn-auto-recon", "color": "#E60012" },
+              { "label": "快速对账", "type": "default", "primary": false, "fieldid": "workbench-btn-quick-recon" },
+              { "label": "生成余额调节表", "type": "default", "primary": false, "fieldid": "workbench-btn-generate-adjustment" },
+              { "label": "导出", "type": "default", "primary": false, "fieldid": "workbench-btn-export" }
+            ],
+            "styleRule": "first button is primary/red; remaining buttons are line/outline style",
+            "sourceReference": "screenshot 2026-09-10 bank-reconciliation workbench"
+          }
+        }
+      },
+      "fieldids": [
+        "workbench-query",
+        "workbench-analysis-ring",
+        "workbench-analysis-metric",
+        "workbench-metric-group",
+        "workbench-metric-card",
+        "workbench-operation-toolbar",
+        "workbench-data-table",
+        "workbench-summary",
+        "workbench-pagination"
+      ],
+      "routing_when": [
+        "需要在待办指标前展示数据分析结果，且分组标题需要同时展示分组名称与同组数据总和",
+        "银企对账、余额调节表、多维状态汇总等需要分组总数字的作业台"
+      ]
+    }
+  ]
+}

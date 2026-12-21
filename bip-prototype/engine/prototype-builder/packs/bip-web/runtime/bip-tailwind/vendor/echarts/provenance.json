@@ -1,0 +1,25 @@
+{
+  "library": "Apache ECharts",
+  "version": "6.1.0",
+  "runtime": "echarts.min.js",
+  "sha256": "c0240eca11d0143636dd70401686952cb37ba468cd3de04eeb29f1623a12f52a",
+  "runtimeSource": "AIG_demo/assets/vendor/yonbi/echarts.min.js (read-only source snapshot 2026-11-17)",
+  "license": "Apache-2.0; LICENSE and NOTICE from installed echarts@6.1.0 distribution",
+  "encodedStorage": {
+    "file": "echarts.min.js.br",
+    "codec": "brotli",
+    "bytes": 298704,
+    "sha256": "adc24e3aa20c7649e04bde00b8f2ea1d9ba0bdf5a4a77eb30f3573ca20b8161c",
+    "decodedBytes": 1121887,
+    "decodedSha256": "c0240eca11d0143636dd70401686952cb37ba468cd3de04eeb29f1623a12f52a",
+    "mode": "0644",
+    "parameters": {
+      "quality": 11,
+      "mode": "TEXT",
+      "sizeHint": 1121887
+    },
+    "nodeVersion": "22.23.1",
+    "brotliVersion": "1.2.0",
+    "purpose": "Lossless distribution storage; restore the original runtime bytes before use. LICENSE and NOTICE apply unchanged."
+  }
+}

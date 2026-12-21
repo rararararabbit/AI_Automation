@@ -1,0 +1,488 @@
+{
+  "receipt": {
+    "schemaVersion": "prototype-builder.prepare-receipt/v1",
+    "command": "prepare",
+    "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.prepare-receipt.json",
+    "savedAt": "2026-12-17T02:47:23.025Z",
+    "readCommand": [
+      "/usr/local/Cellar/node/26.4.0/bin/node",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/bip-prototype/engine/prototype-builder/scripts/requirement-plan.mjs",
+      "read-receipt",
+      "--file",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.prepare-receipt.json"
+    ],
+    "meaning": "Historical prepare output, not approval or current artifact verification. Read the complete review entry and author actual answers before apply-review rechecks the bindings."
+  },
+  "continuation": {
+    "status": "AUTHOR_CURRENT_REVIEW",
+    "reviewRequired": true,
+    "productionApproved": false,
+    "entryFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+    "decisionsFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json",
+    "answersFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json.answers.json",
+    "readFirst": [
+      "decisionContract.authoring",
+      "decisionContract.sourceCoverage",
+      "planContext",
+      "reviewSummary"
+    ],
+    "reading": {
+      "complete": true,
+      "logicalData": "UNCHANGED",
+      "bytes": 54858,
+      "lines": 191,
+      "maxLineBytes": 6024,
+      "method": "BOUNDED_READ_REVIEW_ENTRY",
+      "encoding": "utf-8",
+      "entrySha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+      "maxResponseBytes": 16384,
+      "targetLineBytes": 1600,
+      "scalarOverflow": true,
+      "requiredNow": true,
+      "nextReadCommand": [
+        "/usr/local/Cellar/node/26.4.0/bin/node",
+        "/Users/yonyou/Documents/AICoding/AI_Automation/bip-prototype/engine/prototype-builder/scripts/requirement-plan.mjs",
+        "read-review-entry",
+        "--entry",
+        "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+        "--offset",
+        "0",
+        "--sha256",
+        "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4"
+      ],
+      "instruction": "When fileReadRanges is available and the host has a native text-file reader, read the physical entryFile directly in the listed one-based ranges in one batch. Review every range once. The SHA bound by this receipt is checked again at apply-review. If the file reader clips lines or is unavailable, use the fragment route. Execute each command array directly: element 0 is already the Node executable (Python: subprocess.run(command, check=True)). Follow every nextReadCommand with continuous UTF-8 byte offsets and the same entrySha256 until response.complete. Recover the same fragment if truncated. Read every fragment before authoring; retrieval does not approve it."
+    },
+    "nextCommandPrerequisite": "Complete the bound reads and review source, configuration and ownership. Load authoring.template from the saved receipt as an object, fill the reviewed values, then serialize it to answersFile using JSON.stringify or json.dump. Take source quotes directly from the source text to preserve punctuation.",
+    "nextCommand": [
+      "/usr/local/Cellar/node/26.4.0/bin/node",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/bip-prototype/engine/prototype-builder/scripts/requirement-plan.mjs",
+      "apply-review",
+      "--packet",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.packet.json",
+      "--decisions",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json",
+      "--answers",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json.answers.json",
+      "--out",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/reviewed-plan.json"
+    ],
+    "authoring": {
+      "mode": "BOUND_AUTHORED_ANSWERS",
+      "answersFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json.answers.json",
+      "template": {
+        "schemaVersion": "prototype-builder.review-answers/v1",
+        "entrySha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+        "reviewer": "",
+        "reviewStatus": "pending",
+        "decisions": [
+          {
+            "id": "pending-1",
+            "code": "SEMANTIC_REVIEW_REQUIRED",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-2",
+            "code": "LIST_REFERENCE_BINDING_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-3",
+            "code": "LIST_FIELD_RULES_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-4",
+            "code": "LIST_IDENTITY_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-5",
+            "code": "LIST_SOURCE_DATA_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          }
+        ]
+      },
+      "instruction": "Read the complete entry, write actual review answers to this new file, then run nextCommand. Keep the unsigned decisionsFile unchanged. Omitted optional declarations retain their original defaults; no decision or approval is inferred.",
+      "usableForApply": true,
+      "controlIds": {
+        "entryFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+        "jsonPath": "reviewSummary.controls",
+        "format": "deliveredBy is a string[] of exact current ControlId strings, not objects, display labels or guessed ids. It is beside resolution, never inside it.",
+        "findingFormatPath": "decisionContract.shapes.Finding",
+        "decisionFormatPath": "decisionContract.shapes.Decision"
+      },
+      "optionalFlowExamples": {
+        "skip": {
+          "choice": "skip"
+        }
+      },
+      "flowInstruction": "A reviewed skip declaration needs only choice. Do not add an optional sourceQuote merely because it occurs in the source: a supplied quote must also pass the normal production scope grammar."
+    },
+    "instruction": "Read all reading.fileReadRanges in entryFile with the native file reader, or follow reading.nextReadCommand to read the same source. Choose one complete route before authoring. Follow decisionContract.authoring and sourceCoverage, then review the complete source and current configuration once. Author every real decision and explicit legal source ownership using this unsigned template. Keep decisionsFile unchanged; it is not another required read. Run nextCommand only after that review; no source, control or FULL decision is inferred."
+  },
+  "schemaVersion": "prototype-builder.prepare-brief/v1",
+  "command": "prepare",
+  "mode": "brief",
+  "status": "PREPARED_REQUIRES_REVIEW",
+  "terminal": "pc",
+  "usageIntent": {
+    "status": "resolved",
+    "scenario": "customer-demo",
+    "frame": "workbench",
+    "deliveryFormat": "single-html",
+    "sourceQuotes": [
+      "用于客户演示",
+      "本次保留 BIP 工作台外壳，使用工作台外壳交付"
+    ],
+    "assessment": {
+      "purpose": {
+        "value": "customer-demo",
+        "sourceQuotes": [
+          "用于客户演示"
+        ]
+      },
+      "frame": {
+        "value": "workbench",
+        "sourceQuotes": [
+          "本次保留 BIP 工作台外壳，使用工作台外壳交付"
+        ]
+      },
+      "deliveryFormat": {
+        "value": null,
+        "sourceQuotes": []
+      }
+    },
+    "requirementSha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8"
+  },
+  "source": {
+    "original": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/requirements.md",
+      "sha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8"
+    },
+    "requirement": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/requirements.md",
+      "sha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+      "bytes": 5935
+    },
+    "requirementSha256": "8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8",
+    "parsedSummary": null
+  },
+  "review": {
+    "required": true,
+    "guideFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/guide.json",
+    "packetFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.packet.json",
+    "entryFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+    "decisionsFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json",
+    "nextCommand": [
+      "/usr/local/Cellar/node/26.4.0/bin/node",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/bip-prototype/engine/prototype-builder/scripts/requirement-plan.mjs",
+      "apply-review",
+      "--packet",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.packet.json",
+      "--decisions",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json",
+      "--answers",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json.answers.json",
+      "--out",
+      "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/reviewed-plan.json"
+    ],
+    "readFirst": [
+      "decisionContract.authoring",
+      "decisionContract.sourceCoverage",
+      "planContext",
+      "reviewSummary"
+    ],
+    "reading": {
+      "complete": true,
+      "logicalData": "UNCHANGED",
+      "bytes": 54858,
+      "lines": 191,
+      "maxLineBytes": 6024,
+      "method": "BOUNDED_READ_REVIEW_ENTRY",
+      "encoding": "utf-8",
+      "entrySha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+      "maxResponseBytes": 16384,
+      "targetLineBytes": 1600,
+      "scalarOverflow": true,
+      "requiredNow": true,
+      "nextReadCommand": [
+        "/usr/local/Cellar/node/26.4.0/bin/node",
+        "/Users/yonyou/Documents/AICoding/AI_Automation/bip-prototype/engine/prototype-builder/scripts/requirement-plan.mjs",
+        "read-review-entry",
+        "--entry",
+        "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+        "--offset",
+        "0",
+        "--sha256",
+        "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4"
+      ],
+      "instruction": "When fileReadRanges is available and the host has a native text-file reader, read the physical entryFile directly in the listed one-based ranges in one batch. Review every range once. The SHA bound by this receipt is checked again at apply-review. If the file reader clips lines or is unavailable, use the fragment route. Execute each command array directly: element 0 is already the Node executable (Python: subprocess.run(command, check=True)). Follow every nextReadCommand with continuous UTF-8 byte offsets and the same entrySha256 until response.complete. Recover the same fragment if truncated. Read every fragment before authoring; retrieval does not approve it."
+    },
+    "authoring": {
+      "mode": "BOUND_AUTHORED_ANSWERS",
+      "answersFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json.answers.json",
+      "template": {
+        "schemaVersion": "prototype-builder.review-answers/v1",
+        "entrySha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+        "reviewer": "",
+        "reviewStatus": "pending",
+        "decisions": [
+          {
+            "id": "pending-1",
+            "code": "SEMANTIC_REVIEW_REQUIRED",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-2",
+            "code": "LIST_REFERENCE_BINDING_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-3",
+            "code": "LIST_FIELD_RULES_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-4",
+            "code": "LIST_IDENTITY_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          },
+          {
+            "id": "pending-5",
+            "code": "LIST_SOURCE_DATA_REVIEW",
+            "status": "pending",
+            "sourceQuote": "",
+            "deliveredBy": [],
+            "decision": ""
+          }
+        ]
+      },
+      "instruction": "Read the complete entry, write actual review answers to this new file, then run nextCommand. Keep the unsigned decisionsFile unchanged. Omitted optional declarations retain their original defaults; no decision or approval is inferred.",
+      "usableForApply": true,
+      "controlIds": {
+        "entryFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+        "jsonPath": "reviewSummary.controls",
+        "format": "deliveredBy is a string[] of exact current ControlId strings, not objects, display labels or guessed ids. It is beside resolution, never inside it.",
+        "findingFormatPath": "decisionContract.shapes.Finding",
+        "decisionFormatPath": "decisionContract.shapes.Decision"
+      },
+      "optionalFlowExamples": {
+        "skip": {
+          "choice": "skip"
+        }
+      },
+      "flowInstruction": "A reviewed skip declaration needs only choice. Do not add an optional sourceQuote merely because it occurs in the source: a supplied quote must also pass the normal production scope grammar."
+    },
+    "recommendationStatus": "NEEDS_SEMANTIC_REVIEW",
+    "draftStatus": "DRAFT_REQUIRES_REVIEW",
+    "pendingCount": 5,
+    "pendingCodes": [
+      "SEMANTIC_REVIEW_REQUIRED",
+      "LIST_REFERENCE_BINDING_REVIEW",
+      "LIST_FIELD_RULES_REVIEW",
+      "LIST_IDENTITY_REVIEW",
+      "LIST_SOURCE_DATA_REVIEW"
+    ],
+    "detailsFile": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review.json"
+  },
+  "artifacts": {
+    "catalog": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.catalog.json",
+      "sha256": "70e91e1acdfd352a68d16d872ef32e14367dc4fee20d4fbbcade050f4a2685eb",
+      "bytes": 7956
+    },
+    "recommendation": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.recommendation.json",
+      "sha256": "bd5b7ee2bd907d5cc617ff9075e029741266782aab611699ac6c270be9bddea0",
+      "bytes": 17715
+    },
+    "recommendationAudit": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/project/.prototype-builder/recommendations-v2/8ac4d6e5003a14fc4ed9ec2d0d051e54dd2ad7e1dab9e38ae8d643f3094de7e8.json",
+      "sha256": "9bdb180f1a5785e6eb46da7ad2ef5869ccdd8f5d4fc7c48557d4a57443e95644",
+      "bytes": 443
+    },
+    "draft": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json",
+      "sha256": "bc70b92638253b97d8981194e4b1dad96db984cfa3a1144a0439e4572a69d741",
+      "bytes": 19195
+    },
+    "review": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review.json",
+      "sha256": "355754cf79906e5f1df006d4c15d3426110379058d87e29e9b683c47b271a4e6",
+      "bytes": 27328
+    },
+    "reviewGuide": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/guide.json",
+      "sha256": "752ad358e36d867f70530aa79a585c051966b6604c591a6f571f24e1fc34e678",
+      "bytes": 22717,
+      "status": "UNSIGNED_REVIEW_GUIDANCE",
+      "requiresAgentReview": true
+    },
+    "reviewPacket": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.packet.json",
+      "sha256": "4719d9d5726ac00575ac36343d6fcdcb2303fa39cbbc3be359bf380f8196210b",
+      "bytes": 123089,
+      "status": "UNSIGNED_REVIEW_PACKET",
+      "requiresAgentReview": true,
+      "reviewEntry": {
+        "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+        "sha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+        "bytes": 54858,
+        "status": "UNSIGNED_REVIEW_ENTRY",
+        "productionApproved": false,
+        "reading": {
+          "complete": true,
+          "logicalData": "UNCHANGED",
+          "bytes": 54858,
+          "lines": 191,
+          "maxLineBytes": 6024,
+          "method": "BOUNDED_READ_REVIEW_ENTRY",
+          "encoding": "utf-8",
+          "entrySha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+          "maxResponseBytes": 16384,
+          "targetLineBytes": 1600,
+          "scalarOverflow": true
+        }
+      }
+    },
+    "reviewEntry": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.review-entry.json",
+      "sha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+      "bytes": 54858,
+      "status": "UNSIGNED_REVIEW_ENTRY",
+      "productionApproved": false,
+      "reading": {
+        "complete": true,
+        "logicalData": "UNCHANGED",
+        "bytes": 54858,
+        "lines": 191,
+        "maxLineBytes": 6024,
+        "method": "BOUNDED_READ_REVIEW_ENTRY",
+        "encoding": "utf-8",
+        "entrySha256": "b89061bff886a7c39c60ce9314a6e4ddf46fa9164801954c03ddda034918f4f4",
+        "maxResponseBytes": 16384,
+        "targetLineBytes": 1600,
+        "scalarOverflow": true
+      }
+    },
+    "reviewDecisions": {
+      "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/plan.json.decisions.json",
+      "sha256": "c15bf88f83e3b5bbf98c33ab5a7949afcefde767fa64309bca30c7470e13e2c7",
+      "bytes": 1942,
+      "status": "UNREVIEWED_DECISIONS",
+      "productionApproved": false
+    }
+  },
+  "timing": {
+    "file": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/project/.prototype-builder/timings/64871cd8-1940-46f8-b560-109834817971.json",
+    "requestId": "64871cd8-1940-46f8-b560-109834817971",
+    "scope": "OBSERVED_STAGES_ONLY",
+    "verificationScope": "operation",
+    "status": "RUNNING",
+    "phase": "planning-review",
+    "T0": null,
+    "T1": null,
+    "T2": null,
+    "elapsedObservedMs": 4464,
+    "elapsedEndToEndMs": null,
+    "firstOperableMs": null,
+    "completeDeliveryMs": null,
+    "historicalMilestones": {
+      "T1": null,
+      "T2": null,
+      "firstOperableMs": null,
+      "completeDeliveryMs": null
+    },
+    "qualification": {
+      "requiredScope": "operation",
+      "ready": {
+        "qualified": false,
+        "at": null,
+        "artifacts": []
+      },
+      "complete": {
+        "qualified": false,
+        "at": null,
+        "artifacts": [],
+        "reason": "The current request state has not established complete delivery"
+      },
+      "currentStatus": "RUNNING",
+      "currentPhase": "planning-review",
+      "qualifiedT1": null,
+      "qualifiedT2": null,
+      "qualifiedFirstOperableMs": null,
+      "qualifiedCompleteDeliveryMs": null
+    }
+  },
+  "deliveryChecks": {
+    "schemaVersion": "prototype-builder.delivery-check-scope/v1",
+    "status": "ADVISORY_NOT_VERIFICATION",
+    "pipelineSupported": true,
+    "terminal": "pc",
+    "frame": "workbench",
+    "format": "single-html",
+    "recommendedOfflineCheck": "manual",
+    "supportedOfflineChecks": [
+      "manual"
+    ],
+    "offlineCheckArgs": [
+      "--offline-check",
+      "manual"
+    ],
+    "documentProfile": {
+      "status": "OUTSIDE_FIXED_PROFILE",
+      "missingCapabilities": [
+        "one declared entity and one matching detail/edit pair",
+        "declared add-row capability",
+        "declared delete-row capability",
+        "one owned, non-related detail table",
+        "one unambiguous declared detail table"
+      ],
+      "certification": "NOT_ASSESSED",
+      "requiredProbeCapabilities": [
+        "save",
+        "add-row",
+        "delete-row",
+        "save-empty-details",
+        "draft-isolation-numeric-witness"
+      ]
+    },
+    "manualVerificationRequired": [
+      "Independently exercise the final export against its actual declared operations, explicit prohibitions, data and calculations.",
+      "Execute the original native-host operation gate on this artifact; preserve the existing T0 and all NOT_RUN/NOT_COVERED states."
+    ],
+    "reason": "The fixed document checker requires one declared entity and one matching detail/edit pair; declared add-row capability; declared delete-row capability; one owned, non-related detail table; one unambiguous declared detail table. Do not add these capabilities to a narrower business scope. manual records NOT_RUN; the actual final export still needs independent and native verification.",
+    "verificationStatus": "NOT_RUN",
+    "nativeAcceptance": "NOT_RUN",
+    "T1": null,
+    "T2": null,
+    "requiredNextAction": "After actual review, use the matching offline-check argument with the existing deliver entry. Independently exercise the current final artifact in the native host; retain the original T0 and all declared operation gates."
+  }
+}

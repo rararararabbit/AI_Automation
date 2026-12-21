@@ -1,0 +1,443 @@
+[
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/topbar/logo-menu-mark.svg",
+    "target": "assets/workbench/mastergo/topbar/logo-menu-mark.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/topbar/logo-menu-mark.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/topbar/bip-logo.png",
+    "target": "assets/workbench/mastergo/topbar/bip-logo.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/topbar/bip-logo.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_a1.svg",
+    "target": "assets/workbench/ty/ty_a1.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a1.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_a2.svg",
+    "target": "assets/workbench/ty/ty_a2.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a2.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_a3.svg",
+    "target": "assets/workbench/ty/ty_a3.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a3.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_a4.svg",
+    "target": "assets/workbench/ty/ty_a4.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_a4.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_b1.svg",
+    "target": "assets/workbench/ty/ty_b1.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b1.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_b2.svg",
+    "target": "assets/workbench/ty/ty_b2.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b2.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_b3.svg",
+    "target": "assets/workbench/ty/ty_b3.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b3.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_b4.svg",
+    "target": "assets/workbench/ty/ty_b4.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_b4.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_c1.svg",
+    "target": "assets/workbench/ty/ty_c1.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c1.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_c2.svg",
+    "target": "assets/workbench/ty/ty_c2.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c2.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_c3.svg",
+    "target": "assets/workbench/ty/ty_c3.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c3.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_c4.svg",
+    "target": "assets/workbench/ty/ty_c4.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_c4.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_d1.svg",
+    "target": "assets/workbench/ty/ty_d1.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d1.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_d2.svg",
+    "target": "assets/workbench/ty/ty_d2.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d2.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_d3.svg",
+    "target": "assets/workbench/ty/ty_d3.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d3.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/ty/ty_d4.svg",
+    "target": "assets/workbench/ty/ty_d4.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/ty/ty_d4.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/rail-service-icon.png",
+    "target": "assets/workbench/rail-service-icon.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/rail-service-icon.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/my-common.svg",
+    "target": "assets/workbench/my-common.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/my-common.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/scene-menu/code.png",
+    "target": "assets/workbench/scene-menu/code.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/code.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/scene-menu/document.png",
+    "target": "assets/workbench/scene-menu/document.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/document.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/scene-menu/integration.png",
+    "target": "assets/workbench/scene-menu/integration.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/integration.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/scene-menu/kanban.png",
+    "target": "assets/workbench/scene-menu/kanban.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/kanban.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/scene-menu/analysis.png",
+    "target": "assets/workbench/scene-menu/analysis.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/analysis.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/scene-menu/paas.png",
+    "target": "assets/workbench/scene-menu/paas.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/scene-menu/paas.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/right-tools/right-tool-1.svg",
+    "target": "assets/workbench/right-tools/right-tool-1.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-1.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/right-tools/right-tool-2.svg",
+    "target": "assets/workbench/right-tools/right-tool-2.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-2.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/right-tools/right-tool-3.svg",
+    "target": "assets/workbench/right-tools/right-tool-3.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-3.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/right-tools/right-tool-4.svg",
+    "target": "assets/workbench/right-tools/right-tool-4.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-4.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/right-tools/right-tool-5.png",
+    "target": "assets/workbench/right-tools/right-tool-5.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/right-tools/right-tool-5.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/card-header-icons/add.svg",
+    "target": "assets/workbench/card-header-icons/add.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/add.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/card-header-icons/enter-detail.svg",
+    "target": "assets/workbench/card-header-icons/enter-detail.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/enter-detail.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/card-header-icons/filter.svg",
+    "target": "assets/workbench/card-header-icons/filter.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/filter.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/card-header-icons/refresh.svg",
+    "target": "assets/workbench/card-header-icons/refresh.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/refresh.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/card-header-icons/maximize.svg",
+    "target": "assets/workbench/card-header-icons/maximize.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/card-header-icons/maximize.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/tab-actions/query-expand.svg",
+    "target": "assets/workbench/tab-actions/query-expand.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/tab-actions/query-expand.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/tab-actions/collapse.svg",
+    "target": "assets/workbench/tab-actions/collapse.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/tab-actions/collapse.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/tab-actions/fullscreen.svg",
+    "target": "assets/workbench/tab-actions/fullscreen.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/tab-actions/fullscreen.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/top-tools/help.svg",
+    "target": "assets/workbench/top-tools/help.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/top-tools/help.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/top-tools/date.svg",
+    "target": "assets/workbench/top-tools/date.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/top-tools/date.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/top-tools/support.svg",
+    "target": "assets/workbench/top-tools/support.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/top-tools/support.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/message-tile/demo-avatar-a.svg",
+    "target": "assets/workbench/message-tile/demo-avatar-a.svg",
+    "upstreamSource": null,
+    "origin": "synthetic: 本包生成的合成头像，不含任何真实人物肖像"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/message-tile/待办任务-圆角.svg",
+    "target": "assets/workbench/message-tile/待办任务-圆角.svg",
+    "upstreamSource": "preview-app/src/components/message-tile-simple-light/assets/待办任务-圆角.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/message-tile/工作通知-圆角.svg",
+    "target": "assets/workbench/message-tile/工作通知-圆角.svg",
+    "upstreamSource": "preview-app/src/components/message-tile-simple-light/assets/工作通知-圆角.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/message-tile/预警通知-圆角.svg",
+    "target": "assets/workbench/message-tile/预警通知-圆角.svg",
+    "upstreamSource": "preview-app/src/components/message-tile-simple-light/assets/预警通知-圆角.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/shared/noData.png",
+    "target": "assets/workbench/shared/noData.png",
+    "upstreamSource": "node_modules/@tinper/next-ui/es/wui-empty/src/images/noData.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/frame/document-frame-background.jpg",
+    "target": "assets/workbench/frame/document-frame-background.jpg",
+    "upstreamSource": "preview-app/src/components/preview-frame/assets/document-frame-background.jpg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/rail/light-background.png",
+    "target": "assets/workbench/rail/light-background.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/rail/light-background.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/workbench-head-bg.jpg",
+    "target": "assets/workbench/mastergo/workbench-head-bg.jpg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/workbench-head-bg.jpg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/main-bg.png",
+    "target": "assets/workbench/mastergo/main-bg.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/main-bg.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/card-bg.png",
+    "target": "assets/workbench/mastergo/card-bg.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/card-bg.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/service-collab-bg.png",
+    "target": "assets/workbench/mastergo/service-collab-bg.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/service-collab-bg.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/service-finance-bg.webp",
+    "target": "assets/workbench/mastergo/service-finance-bg.webp",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/service-finance-bg.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/service-human-bg.webp",
+    "target": "assets/workbench/mastergo/service-human-bg.webp"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/service-assets-bg.png",
+    "target": "assets/workbench/mastergo/service-assets-bg.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/service-assets-bg.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/mastergo/help-card-bg.webp",
+    "target": "assets/workbench/mastergo/help-card-bg.webp",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/mastergo/help-card-bg.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/常用@4x.png",
+    "target": "assets/workbench/domain-menu/常用@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/常用@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/搜索@4x.png",
+    "target": "assets/workbench/domain-menu/搜索@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/搜索@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/收起.svg",
+    "target": "assets/workbench/domain-menu/收起.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/收起.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/展开.svg",
+    "target": "assets/workbench/domain-menu/展开.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/展开.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/应用平台APP@4x.png",
+    "target": "assets/workbench/domain-menu/应用平台APP@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/应用平台APP@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/财务云FCC@4x.png",
+    "target": "assets/workbench/domain-menu/财务云FCC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/财务云FCC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/供应链云SCC@4x.png",
+    "target": "assets/workbench/domain-menu/供应链云SCC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/供应链云SCC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/人力云HCC@4x.png",
+    "target": "assets/workbench/domain-menu/人力云HCC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/人力云HCC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/协同云SCCC@4x.png",
+    "target": "assets/workbench/domain-menu/协同云SCCC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/协同云SCCC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/采购云PCC@4x.png",
+    "target": "assets/workbench/domain-menu/采购云PCC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/采购云PCC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/营销云MCC@4x.png",
+    "target": "assets/workbench/domain-menu/营销云MCC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/营销云MCC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/制造云MFC@4x.png",
+    "target": "assets/workbench/domain-menu/制造云MFC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/制造云MFC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/资产云ACC@4x.png",
+    "target": "assets/workbench/domain-menu/资产云ACC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/资产云ACC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/项目云PMCC@4x.png",
+    "target": "assets/workbench/domain-menu/项目云PMCC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/项目云PMCC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/云平台CPC@4x.png",
+    "target": "assets/workbench/domain-menu/云平台CPC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/云平台CPC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/研发云RDC@4x.png",
+    "target": "assets/workbench/domain-menu/研发云RDC@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/研发云RDC@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/友工程YE@4x.png",
+    "target": "assets/workbench/domain-menu/友工程YE@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/友工程YE@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/domain-menu/企业自定义default@4x.png",
+    "target": "assets/workbench/domain-menu/企业自定义default@4x.png",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/domain-menu/企业自定义default@4x.png"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/theme-color-settings.svg",
+    "target": "assets/workbench/personal-center/theme-color-settings.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/theme-color-settings.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/interface-personalization.svg",
+    "target": "assets/workbench/personal-center/interface-personalization.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/interface-personalization.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/account-management.svg",
+    "target": "assets/workbench/personal-center/account-management.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/account-management.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/privacy-policy.svg",
+    "target": "assets/workbench/personal-center/privacy-policy.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/privacy-policy.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/my-preferences.svg",
+    "target": "assets/workbench/personal-center/my-preferences.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/my-preferences.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/my-language.svg",
+    "target": "assets/workbench/personal-center/my-language.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/my-language.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/default-business-unit.svg",
+    "target": "assets/workbench/personal-center/default-business-unit.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/default-business-unit.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/change-business-date.svg",
+    "target": "assets/workbench/personal-center/change-business-date.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/change-business-date.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/start-recording.svg",
+    "target": "assets/workbench/personal-center/start-recording.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/start-recording.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/feature-guide.svg",
+    "target": "assets/workbench/personal-center/feature-guide.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/feature-guide.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/user-community.svg",
+    "target": "assets/workbench/personal-center/user-community.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/user-community.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/personal-center/information.svg",
+    "target": "assets/workbench/personal-center/information.svg",
+    "upstreamSource": "preview-app/src/generated/StandardWorkbenchTinperTemplate/assets/personal-center/information.svg"
+  },
+  {
+    "source": "src/portable-assets/assets/workbench/message-tile/reference-avatar.jpg",
+    "target": "assets/workbench/message-tile/reference-avatar.jpg",
+    "upstreamSource": "assets/runtime/examples/template-demos/shared/assets/workbench/message-tile/avatar-1.jpg",
+    "upstreamCommit": "864fbf999681431a8da9cfa4a9f50bf2a177d48d"
+  }
+]

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BIP UI Kit</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      if (!location.hash || location.hash === "#components") {
+        location.replace(`${location.pathname}${location.search}#template-tree-list`);
+      }
+    </script>
+    <link rel="stylesheet" href="./assets/styles.css?v=standard-page-restore-20260616" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">BIP</div>
+          <div>
+            <strong>BIP UI Kit</strong>
+            <span>企业级业务设计系统</span>
+          </div>
+        </div>
+        <nav class="nav" aria-label="主导航">
+          <a href="#overview">整体概览</a>
+          <a href="#components-basic">基础组件</a>
+          <a href="#components-advanced">高级组件</a>
+          <a href="#page-templates">标准页面模板</a>
+          <a href="#template-standard-list" class="nav-sub">标准列表页</a>
+          <a href="#template-tree-list" class="nav-sub active">左树右表标准列表</a>
+          <a href="#template-left-table-right-card" class="nav-sub">左表右卡浏览态</a>
+                    <a href="#template-job-workbench" class="nav-sub">作业工作台 · 右侧智能区</a>
+          <a href="#template-job-workbench-full-width" class="nav-sub">作业工作台 · 通栏作业</a>
+          <a href="#template-job-workbench-analysis" class="nav-sub">作业工作台 · 数据分析通栏</a>
+          <a href="#template-job-workbench-reconciliation" class="nav-sub">作业工作台 · 分组汇总分析</a>
+          <a href="#template-master-detail-edit" class="nav-sub">主子表编辑态</a>
+          <a href="#template-master-detail-browse" class="nav-sub">主子表浏览态</a>
+          <a href="#template-tree-card" class="nav-sub">左树右卡详情</a>
+          <a href="#template-flow-detail" class="nav-sub">流式布局</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <section id="overview" class="section hero-section">
+          <div class="hero-copy">
+            <p class="eyebrow">BIP Design System Overview</p>
+            <h1>BIP 设计系统</h1>
+            <p>
+              面向 BIP Web 业务界面的标准组件、页面模板与视觉规范总览。组件来自 React 源码清单，页面模板对齐 MasterGo 标准示例，生成页面时优先复用标准组件与既有 token。
+            </p>
+          </div>
+          <div class="overview-grid">
+            <article>
+              <span>01</span>
+              <strong>82 个源码组件</strong>
+              <p>基础组件 63 个，高级组件 19 个，覆盖 TinperNext 与 TinperNextPro。</p>
+            </article>
+            <article>
+              <span>02</span>
+              <strong>8 类标准模板</strong>
+              <p>覆盖标准列表、左树右表、左表右卡、作业工作台、主子表编辑/浏览、左树右卡、流式布局。</p>
+            </article>
+            <article>
+              <span>03</span>
+              <strong>视觉风格</strong>
+              <p>主色使用 BIP 红，页面以白底、浅灰分区、紧凑业务密度为主。</p>
+            </article>
+            <article>
+              <span>04</span>
+              <strong>生成约束</strong>
+              <p>不自造业务组件，不修改基础变量，按源码 API 与 MasterGo 模板组装。</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="foundation" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Foundation</p>
+            <h2>视觉基础</h2>
+          </div>
+          <div class="foundation-layout">
+            <div class="panel">
+              <h3>主题 Token</h3>
+              <div class="token-grid">
+                <div><i style="background:#e60012"></i><span>Primary</span><b>#E60012</b></div>
+                <div><i style="background:#111827"></i><span>Text</span><b>#111827</b></div>
+                <div><i style="background:#1677ff"></i><span>Info</span><b>#1677FF</b></div>
+                <div><i style="background:#18a058"></i><span>Success</span><b>#18A058</b></div>
+                <div><i style="background:#f59e0b"></i><span>Warning</span><b>#F59E0B</b></div>
+                <div><i style="background:#f4f6f8"></i><span>Page</span><b>#F4F6F8</b></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>业务密度</h3>
+              <div class="density-list">
+                <div><strong>紧凑</strong><span>表格行高 36，表单控件 32，适合高频运营页。</span></div>
+                <div><strong>标准</strong><span>表格行高 44，表单控件 36，适合默认 BIP 页面。</span></div>
+                <div><strong>舒展</strong><span>卡片间距 16，控件 40，适合配置、向导和详情阅读。</span></div>
+              </div>
+            </div>
+            <div class="panel">
+              <h3>布局原则</h3>
+              <ul class="clean-list">
+                <li>查询区、工具栏、表格主体、分页保持稳定顺序。</li>
+                <li>表单默认 3-4 列，长文本、附件、明细表独占整行。</li>
+                <li>页面级容器不套卡片，业务块用 full-width band 或简单分区。</li>
+                <li>行操作优先展示 2-3 个高频动作，其余进入更多菜单。</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="components" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Component Library</p>
+            <h2>组件库索引</h2>
+          </div>
+          <div class="component-board" id="componentBoard" data-component-runtime="react">
+            <div class="runtime-loading">正在加载真实组件运行态...</div>
+          </div>
+        </section>
+
+        <section id="page-templates" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Standard Page Templates</p>
+            <h2>标准页面模板</h2>
+          </div>
+          <div class="analysis-panel">
+            <h3>模板来源</h3>
+            <p>
+              页面模板来自 MasterGo《BIP Web 端组件库》与本地 <code>Tinper/design.md</code> 沉淀。生成页面时应先选模板，再填充字段模型、列模型、操作模型与状态模型。
+            </p>
+            <div class="layer-steps">
+              <span class="ok">标准列表：np1190:162295</span>
+              <span class="ok">左树右表：np1190:161225</span>
+              <span class="ok">左表右卡：1329:371088</span>
+              <span class="ok">主子表浏览态：941:231567</span>
+              <span class="ok">主子表编辑态：941:226712</span>
+              <span class="ok">左树右卡：941:354377 / 941:285522</span>
+              <span class="ok">流式布局：941:242296</span>
+              <span class="ok">作业工作台：0:4906</span>
+            </div>
+          </div>
+          <div class="template-page-stack">
+            <article id="template-standard-list" class="panel template-panel template-page-panel">
+              <h3>标准列表页</h3>
+              <p>适合档案、审批、单据查询。MasterGo 标准列表示例要求页面头、查询区、工具栏、DataTable、分页按顺序铺满右侧内容区。</p>
+              <div class="template-component-map">
+                <span>来源：np1190:162295</span>
+                <span>SearchForm</span>
+                <span>DataTable</span>
+                <span>Button</span>
+                <span>Pagination</span>
+              </div>
+              <div id="templateStandardListPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-tree-list" class="panel template-panel template-page-panel">
+              <h3>左树右表标准列表</h3>
+              <p>适合组织、分类、部门驱动列表。页面左侧固定 Tree，右侧按查询区、工具栏、DataTable、分页组织。</p>
+              <div class="template-component-map">
+                <span>来源：np1190:161225</span>
+                <span>Tree</span>
+                <span>SearchForm</span>
+                <span>DataTable</span>
+                <span>Pagination</span>
+              </div>
+              <div id="templateTreeListPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-left-table-right-card" class="panel template-panel template-page-panel">
+              <h3>左表右卡浏览态</h3>
+              <p>适合清单驱动的单据、商机和任务浏览。左侧用 DataTable 承载主数据列表，右侧用详情表单、明细表和右侧浮动工具区承载当前记录。</p>
+              <div class="template-component-map">
+                <span>来源：1329:371088</span>
+                <span>DataTable</span>
+                <span>DataForm</span>
+                <span>Tag</span>
+                <span>Button</span>
+              </div>
+              <div id="templateLeftTableRightCardPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-job-workbench" class="panel template-panel template-page-panel">
+              <h3>作业工作台 · 右侧智能区</h3>
+              <div id="templateJobWorkbenchPreview" class="template-runtime" data-source-runtime="react-components"></div>
+            </article>
+<article id="template-job-workbench-full-width" class="panel template-panel template-page-panel">
+              <h3>作业工作台 · 通栏作业</h3>
+              <div id="templateJobWorkbenchFullWidthPreview" class="template-runtime" data-source-runtime="react-components"></div>
+            </article>
+<article id="template-job-workbench-analysis" class="panel template-panel template-page-panel">
+              <h3>作业工作台 · 数据分析通栏</h3>
+              <div id="templateJobWorkbenchAnalysisPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-job-workbench-reconciliation" class="panel template-panel template-page-panel">
+              <h3>作业工作台 · 分组汇总分析</h3>
+              <div id="templateJobWorkbenchReconciliationPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-master-detail-edit" class="panel template-panel template-page-panel">
+              <h3>主子表编辑态</h3>
+              <p>适合单据新增/编辑。页面按顶部操作、主表单、明细 EditTable、底部操作搭建，不新增业务组件。</p>
+              <div class="template-component-map">
+                <span>来源：941:226712</span>
+                <span>Input</span>
+                <span>Select</span>
+                <span>EditTable</span>
+                <span>Button</span>
+              </div>
+              <div id="templateMasterDetailEditPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-master-detail-browse" class="panel template-panel template-page-panel">
+              <h3>主子表浏览态</h3>
+              <p>适合单据详情/审批查看。页面按顶部信息、表单浏览、DataTable 明细、底部信息组织。</p>
+              <div class="template-component-map">
+                <span>来源：941:231567</span>
+                <span>Tag</span>
+                <span>DataTable</span>
+                <span>Button</span>
+              </div>
+              <div id="templateMasterDetailBrowsePreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-tree-card-edit" class="panel template-panel template-page-panel">
+              <h3>左树右卡编辑态</h3>
+              <p>适合树节点详情维护。页面左侧 Tree，右侧表单编辑态与明细 EditTable。</p>
+              <div class="template-component-map">
+                <span>来源：941:354377</span>
+                <span>Tree</span>
+                <span>Input</span>
+                <span>EditTable</span>
+              </div>
+              <div id="templateTreeCardEditPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-tree-card-browse" class="panel template-panel template-page-panel">
+              <h3>左树右卡浏览态</h3>
+              <p>适合树节点详情查看。页面左侧 Tree，右侧表单浏览态与 DataTable 明细。</p>
+              <div class="template-component-map">
+                <span>来源：941:285522</span>
+                <span>Tree</span>
+                <span>Tag</span>
+                <span>DataTable</span>
+              </div>
+              <div id="templateTreeCardBrowsePreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+            <article id="template-flow-detail" class="panel template-panel template-page-panel">
+              <h3>流式布局</h3>
+              <p>适合字段很多或区块不固定的页面。按流式分组、明细表格、底部操作组织。</p>
+              <div class="template-component-map">
+                <span>来源：941:242296</span>
+                <span>Input</span>
+                <span>Select</span>
+                <span>EditTable</span>
+                <span>Button</span>
+              </div>
+              <div id="templateFlowDetailPreview" class="template-runtime" data-source-runtime="react-components">
+              </div>
+            </article>
+        
+
+        <section id="patterns" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Business Patterns</p>
+            <h2>复合组件</h2>
+          </div>
+          <div class="pattern-grid">
+            <article class="panel">
+              <h3>SearchTablePage</h3>
+              <p>由 SearchForm、DataTable、PageHeader、批量操作栏组成，适合订单、档案、审批流列表。</p>
+              <pre><code>&lt;SearchForm defaultCollapsed showSelected instant /&gt;
+&lt;DataTable showModeSwitch rowSelection operationItems /&gt;</code></pre>
+            </article>
+            <article class="panel">
+              <h3>BrowseFormPage</h3>
+              <p>由 DataForm formMode="browse"、分组标题、操作工具条组成，适合单据浏览态和审批查看。</p>
+              <pre><code>&lt;DataForm formMode="browse" formLayout="auto" /&gt;</code></pre>
+            </article>
+            <article class="panel">
+              <h3>EditFormPage</h3>
+              <p>由 DataForm、校验规则、底部固定操作、明细 EditTable 组成，适合新增、编辑和复制单据。</p>
+              <pre><code>&lt;DataForm requiredKeys disabledKeys /&gt;
+&lt;EditTable validate rowKey="id" /&gt;</code></pre>
+            </article>
+          </div>
+          <div id="guidePreviewMount"></div>
+        </section>
+
+        <section id="ai-rules" class="section">
+          <div class="section-head">
+            <p class="eyebrow">AI Manual</p>
+            <h2>AI 使用规则</h2>
+          </div>
+          <div class="rules-grid">
+            <div class="panel">
+              <h3>组件选择</h3>
+              <ol>
+                <li>有查询条件和结果集时，优先使用 SearchForm + DataTable。</li>
+                <li>有浏览态和编辑态切换时，优先使用 DataForm 的 formMode。</li>
+                <li>需要行内维护明细时，使用 EditTable，不手写普通表格模拟编辑。</li>
+                <li>有组织、人员、档案选择时，使用 RefTable、GroupCascader、InputSelect。</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <h3>页面组装</h3>
+              <ol>
+                <li>页面头部放面包屑、标题、主操作；查询区不承担页面标题职责。</li>
+                <li>列表页顺序：页面头→查询区→工具栏→表格→分页（底部左下角汇总区可选）。</li>
+                <li>表单页先建字段模型，再映射 DataForm.Item，最后补 rules 与 previewRender。</li>
+                <li>所有业务组件补 <code>fieldid</code>，便于自动化测试和 AI 后续定位。</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <h3>代码输出</h3>
+              <ol>
+                <li>组件 API 与示例以本地 <code>references</code> 及 <a href="https://yondesign.yonyoucloud.com/homepage/#/designlang">YonDesign 设计规范</a> 为准。</li>
+                <li>表格列宽必须预置合理宽度（不能同宽），锁前几列，分页默认 <b>10 条/页</b>。</li>
+                <li><b>对齐方式</b>：文字左对齐、数值右对齐、序号居中。</li>
+                <li>主题差异放在 token 或页面容器层，不散落在组件中。</li>
+              </ol>
+            </div>
+          </div>
+          <div class="rules-grid" style="margin-top:12px">
+            <div class="panel">
+              <h3>表格设计规范（YonDesign）</h3>
+              <ol>
+                <li><b>⭐️列宽</b> — 必须按数据长度预置，保证 80% 内容完整显示。</li>
+                <li><b>⭐️列锁定</b> — 固定前几列（名称、编码），设置 <code>column.fixed</code>。</li>
+                <li><b>⭐️分页</b> — 默认 <b>10 条/页</b>；汇总区建议配置合计/小计。</li>
+                <li><b>⭐️列设置</b> — 列表设置入口必须开启，支持列顺序/显隐/列宽调整。</li>
+                <li>单号/参照类字段配置为<b>可穿透链接</b>，表头工具默认自带。</li>
+                <li>行操作按钮最多外露 <b>3 个</b>（<code>maxCount: 3</code>），其余放入更多菜单。</li>
+              </ol>
+            </div>
+            <div class="panel">
+              <h3>表单设计规范（YonDesign）</h3>
+              <ol>
+                <li>DataForm 统一编辑态/浏览态，不维护两套字段结构。</li>
+                <li>表单默认 <b>3-4 列</b> 布局，长文本/附件/明细表独占整行（<code>colSpan: 24</code>）。</li>
+                <li>编辑态明细表使用 EditTable，支持自动增行与拖拽排序。</li>
+                <li>底部固定操作区：取消（secondary）、保存草稿（dark）、保存并新增（dark）、保存（primary）。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="starter" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Starter</p>
+            <h2>项目起步模板</h2>
+          </div>
+          <div class="starter-layout">
+            <div class="template-list" role="tablist" aria-label="模板预览">
+              <button class="template-tab active" data-template="list">标准列表页</button>
+              <button class="template-tab" data-template="browse">表单浏览态</button>
+              <button class="template-tab" data-template="edit">表单编辑态</button>
+            </div>
+            <div class="preview-frame" id="starterPreview"></div>
+          </div>
+          <div class="file-strip">
+            <a href="./starter/templates/StandardListPage.tsx">StandardListPage.tsx</a>
+            <a href="./starter/templates/FormBrowsePage.tsx">FormBrowsePage.tsx</a>
+            <a href="./starter/templates/FormEditPage.tsx">FormEditPage.tsx</a>
+            <a href="./starter/README.md">Starter README</a>
+          </div>
+        </section>
+
+        <section id="showcase" class="section">
+          <div class="section-head">
+            <p class="eyebrow">Showcase</p>
+            <h2>能力展示与验证</h2>
+          </div>
+          <div class="showcase-shell">
+            <div class="showcase-toolbar">
+              <button class="btn primary" data-view="orders">订单列表</button>
+              <button class="btn" data-view="detail">订单浏览</button>
+              <button class="btn" data-view="edit">订单编辑</button>
+            </div>
+            <div id="showcaseView"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="./assets/app.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

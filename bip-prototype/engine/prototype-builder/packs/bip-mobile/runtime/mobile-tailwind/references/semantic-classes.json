@@ -1,0 +1,12 @@
+{
+  "source": "tinperm-mobile/workspace-template/src/static/vendor/tinper-m.min.js",
+  "sourceSha256": "39d548f494f513a4876e311343555cf33c6305372e4ba34e9e9902cc13ddb205",
+  "classes": {
+    "mt-page-indicator-color-primary": "Original PageIndicator emits the default color class; no independent CSS declaration.",
+    "mt-swiper-slide-active": "Original Swiper emits active slide state class; transform controls its geometry.",
+    "mt-image-loaded": "原生 Image 加载完成标记，和参考组件一致，无独立样式规则",
+    "mt-image-loading": "原 Image 等待图片状态标记；原组件无独立样式声明，实际占位由 image-placeholder 控制。",
+    "mt-tabs-content-inactive": "原 Tabs 未激活内容状态标记；隐藏由未激活内容基础规则/hidden控制，无独立样式声明。",
+    "mt-popover-light": "原 Popover 默认 light 模式状态类；默认外观由 popover 基础规则提供，无独立 light 样式声明。"
+  }
+}

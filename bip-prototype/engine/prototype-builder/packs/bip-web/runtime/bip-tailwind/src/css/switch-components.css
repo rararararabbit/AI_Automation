@@ -1,0 +1,26 @@
+.bip-switch-page { padding:4px 4px 0; background:#e5edf8; gap:0; }
+.bip-switch-page > .bip-detail-header { flex-shrink:0; }
+.bip-switch-layout { flex:1; min-height:0; display:flex; flex-direction:column; gap:4px; margin-bottom:4px; }
+.bip-switch-page #main-form { border:1px solid #cfdbec; max-height:none; overflow:visible; }
+.bip-switch-page .bip-master-kind { margin-left:-8px; font-size:12px; font-weight:400; color:#66758c; }
+.bip-switch-page .bip-detail-tabs-shell { border:1px solid #cfdbec; }
+.bip-switch-flow-body { display:flex; flex:1; min-height:0; }
+.bip-switch-page .bip-detail-audit { height:32px; min-height:32px; margin:0 -4px; border-top:1px solid #cfd9ea; }
+.bip-layout-mode { height:28px; min-width:28px; width:28px; padding:0; }
+.bip-layout-mode > .bip-glyph { font:14px/14px bip-icons; }
+.bip-layout-mode[aria-pressed="true"] { color:#276ef1; border-color:#8eb4ff; background:#edf5ff; }
+.bip-switch-layout[data-mode="flow"] { overflow:auto; }
+.bip-switch-layout[data-mode="flow"] #main-form { display:contents; }
+.bip-switch-layout[data-mode="flow"] #main-form > section { border:1px solid #cfdbec; flex-shrink:0; }
+.bip-switch-layout[data-mode="flow"] .bip-master-kind { display:none; }
+.bip-switch-layout[data-mode="flow"] .bip-detail-tabs-shell { display:contents; }
+.bip-switch-layout[data-mode="flow"] [data-tabs="detail"] { display:contents; }
+.bip-switch-layout[data-mode="flow"] .bip-detail-table-actions { display:none; }
+.bip-switch-layout[data-mode="flow"] [role="tabpanel"] { flex-shrink:0; border:1px solid #cfdbec; background:white; }
+.bip-switch-layout[data-mode="flow"] .bip-switch-flow-body { display:block; padding:20px 36px 32px; }
+.bip-switch-layout[data-mode="flow"] .bip-detail-table { height:var(--embedded-table-height); }
+.bip-switch-page .bip-detail-table-actions { height:46px; max-width:min(620px,calc(100% - 240px)); }
+.bip-switch-more { gap:6px; }
+.bip-switch-layout[data-mode="flow"] #main-form > section { background:white; }
+.bip-switch-layout[data-mode="flow"] [data-tabs="detail"] > [role="tabpanel"] { flex:0 0 auto; min-height:auto; }
+.bip-switch-layout[data-mode="flow"] .bip-detail-table { flex:none; }

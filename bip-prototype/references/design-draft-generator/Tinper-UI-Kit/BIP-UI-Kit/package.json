@@ -1,0 +1,44 @@
+{
+  "name": "bip-ui-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port ${PORT:-5173}",
+    "dev:design": "vite --host 0.0.0.0 --port ${PORT:-5173} --open '/?preview=design#template-tree-list'",
+    "build": "vite build",
+    "validate:runtime": "node scripts/validate-bip-runtime.mjs",
+    "validate:responsive-width": "node scripts/validate-standard-responsive-width.mjs",
+    "test:standard-top-navigation": "node --test scripts/standard-top-navigation-responsive.test.mjs",
+    "validate:browser-templates": "node scripts/validate-template-browser.mjs",
+    "build:verify": "npm run build && node scripts/validate-build-output.mjs",
+    "export:page": "node scripts/export-page.mjs",
+    "export:standalone": "node scripts/export-standalone-html.mjs",
+    "validate:standalone": "node scripts/validate-standalone-html.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port ${PORT:-5173}",
+    "preview:design": "vite build && vite preview --host 0.0.0.0 --port ${PORT:-5173} --open '/?preview=design#template-tree-list'",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "setup:playwright-browser": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/bip-ms-playwright node node_modules/playwright/cli.js install chromium-headless-shell",
+    "setup:playwright-browser:mirror": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/bip-ms-playwright PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright node node_modules/playwright/cli.js install chromium-headless-shell",
+    "start:playwright-cdp": "'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --remote-debugging-address=127.0.0.1 --remote-debugging-port=9234 --user-data-dir=/private/tmp/bip-playwright-cdp-profile --no-first-run --no-default-browser-check https://yondesign.yonyoucloud.com/website/#/detail/start",
+    "start:playwright-cdp:shell": "/private/tmp/bip-ms-playwright/chromium_headless_shell-1224/chrome-headless-shell-mac-x64/chrome-headless-shell --headless --no-sandbox --disable-gpu --disable-dev-shm-usage --remote-debugging-address=127.0.0.1 --remote-debugging-port=9234 --user-data-dir=/private/tmp/bip-playwright-cdp-profile about:blank",
+    "check:playwright-cdp": "curl -s http://127.0.0.1:9234/json/version",
+    "read:yondesign": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/bip-ms-playwright node scripts/read-yondesign.mjs",
+    "read:yondesign:basic": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/bip-ms-playwright node scripts/read-yondesign.mjs --url=https://yondesign.yonyoucloud.com/website/#/detail/start --out=artifacts/yondesign/basic --componentSet=basic --maxLinks=120",
+    "read:yondesign:pro": "PLAYWRIGHT_BROWSERS_PATH=/private/tmp/bip-ms-playwright node scripts/read-yondesign.mjs --url=https://yondesign.yonyoucloud.com/website/#/pro/start --out=artifacts/yondesign/pro --componentSet=pro --maxLinks=80",
+    "read:yondesign:basic:cdp": "PLAYWRIGHT_CDP_URL=http://127.0.0.1:9234 PLAYWRIGHT_BROWSERS_PATH=/private/tmp/bip-ms-playwright node scripts/read-yondesign.mjs --url=https://yondesign.yonyoucloud.com/website/#/detail/start --out=artifacts/yondesign/basic --componentSet=basic --maxLinks=120",
+    "read:yondesign:pro:cdp": "PLAYWRIGHT_CDP_URL=http://127.0.0.1:9234 PLAYWRIGHT_BROWSERS_PATH=/private/tmp/bip-ms-playwright node scripts/read-yondesign.mjs --url=https://yondesign.yonyoucloud.com/website/#/pro/start --out=artifacts/yondesign/pro --componentSet=pro --maxLinks=80"
+  },
+  "dependencies": {
+    "@tinper/next-ui": "15.13.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "tne-tinpernextpro-fe": "15.13.15",
+    "vite": "5.4.21",
+    "typescript": "6.0.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "requirementId": "M19",
+  "frozenInputSha256": "fb85aa415cc172e0bbba3f1a8d7115620247c1839b646cbb19dbfddbc973d2b8",
+  "fields": [
+    {
+      "key": "RequestNo",
+      "label": "申请编号",
+      "type": "text",
+      "readonly": true
+    },
+    {
+      "key": "Applicant",
+      "label": "申请人",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "Amount",
+      "label": "金额",
+      "type": "number",
+      "default": 0
+    },
+    {
+      "key": "Enabled",
+      "label": "是否启用",
+      "type": "switch",
+      "default": false
+    },
+    {
+      "key": "Remark",
+      "label": "说明",
+      "type": "textarea"
+    }
+  ],
+  "records": [
+    {
+      "RequestNo": "REQ-001",
+      "Applicant": "王宁",
+      "Amount": 0,
+      "Enabled": false,
+      "Remark": null
+    },
+    {
+      "RequestNo": "REQ-002",
+      "Applicant": "李明",
+      "Amount": 12.5,
+      "Enabled": true,
+      "Remark": "设备点检"
+    }
+  ],
+  "sourceBaselineStatus": "NOT_MATERIALIZED",
+  "pixelStatus": "NOT_RUN"
+}

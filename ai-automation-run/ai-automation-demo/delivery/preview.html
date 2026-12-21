@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 工作流 · 设计预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      color: #1f2430;
+      background: #d5e2f3;
+    }
+    .preview {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 16px 16px;
+      min-width: 960px;
+    }
+    .preview-title {
+      flex: none;
+      margin: 4px 0 16px;
+      font-size: 28px;
+      font-weight: 650;
+      line-height: 40px;
+      text-align: center;
+      color: #1f2430;
+    }
+    .preview-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      gap: 16px;
+    }
+    .enter-card, .updates {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(17, 24, 39, .06);
+      overflow: hidden;
+      min-height: 0;
+    }
+    .enter-card {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      padding: 32px 28px;
+    }
+    .enter-card h2 {
+      margin: 0 0 20px;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 24px;
+      color: #1f2430;
+    }
+    .enter-card a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 4px;
+      background: #e60012;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 22px;
+      text-decoration: none;
+    }
+    .enter-card a:hover { background: #cc0010; }
+    .updates {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .updates-head {
+      flex: none;
+      padding: 20px 28px 16px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .updates-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 650;
+      line-height: 24px;
+      color: #1f2430;
+    }
+    .updates-head p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: #8b93a7;
+    }
+    .updates-body {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      padding: 20px 28px 32px;
+    }
+    .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+    .tl::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: #e6e8ee;
+    }
+    .tl li { position: relative; padding: 0 0 22px 24px; }
+    .tl li:last-child { padding-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: 0;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #e60012;
+      box-sizing: border-box;
+    }
+    .tl li:first-child .tl-dot { background: #e60012; }
+    .tl time {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 20px;
+      color: #0033cc;
+    }
+    .tl h3 {
+      margin: 14px 0 6px;
+      font-size: 13px;
+      font-weight: 650;
+      line-height: 20px;
+      color: #1f2430;
+    }
+    .tl h3:first-of-type { margin-top: 8px; }
+    .tl p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 22px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview">
+    <h1 class="preview-title">AI 工作流设计原型预览入口</h1>
+    <div class="preview-body">
+      <section class="enter-card">
+        <h2>AI 工作流</h2>
+        <a href="./index.html?deliveryPage=AIWorkflow">进入 AI 工作流设计原型</a>
+      </section>
+      <section class="updates">
+        <div class="updates-head">
+          <h2>更新记录</h2>
+        </div>
+        <div class="updates-body">
+          <ol class="tl">
+            <li>
+              <span class="tl-dot"></span>
+              <time>2026-12-21 14:48</time>
+              <h3>从一句话到一条自动化</h3>
+              <p>进入后先到首页。上方用 YonWork 输入框描述「想自动完成什么」，系统据此生成流程。输入框下方是内容页签：这样试试（示例能力）、待我处理、我的自动化。顶栏还可切到运行记录，看全局执行情况。</p>
+              <h3>从列表进入画布</h3>
+              <p>在「我的自动化」点开一条，进入节点画布。画布左侧是流程结构，中间画节点与连线，右侧 YonWork 副驾默认钉住并挤占画布，用对话改节点、解释门禁、带你试跑。点返回会回到首页，并停在「我的自动化」，而不是「这样试试」。</p>
+              <h3>测试、日志与发布</h3>
+              <p>顶栏「测试」打开 Tinper 弹窗：先浏览配置摘要，再开始测试，结果用分组标题展示。取消和运行日志是线框按钮。运行日志左右分栏，左侧列表分割线通到底，可收起。演示数据允许直接发布；发布提示会避开打开的副驾。修改历史从右侧抽屉滑出，盖住副驾，点某版本进入只读预览。</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

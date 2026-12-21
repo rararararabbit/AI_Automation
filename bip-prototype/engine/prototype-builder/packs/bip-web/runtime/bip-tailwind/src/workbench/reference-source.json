@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "branch": "minzhi",
+  "commit": "864fbf999681431a8da9cfa4a9f50bf2a177d48d",
+  "sourceUrl": "https://git.yyrd.com/bip-ued/iuap-yoncode-ux-smartbuilder/-/tree/minzhi",
+  "sources": [
+    {
+      "path": "assets/runtime/examples/template-demos/workbench/StandardWorkbenchTinperTemplate.html",
+      "sha256": "1517f785ad718979d62846749ce5b70708f9d326e14a0c1c0fc5b276a771a13a"
+    },
+    {
+      "path": "assets/runtime/examples/template-demos/workbench/assets/js/components/source-workbench.js",
+      "sha256": "379274bbaad82b5db8026c1bd8022769d2c57dca2f370075361a3eedd1181fd7"
+    },
+    {
+      "path": "assets/runtime/examples/template-demos/workbench/assets/css/app.css",
+      "sha256": "11a32f4f9c2cbfdb485515abb19db380d109c64aa1154dd6b207322a85f4c5bf"
+    },
+    {
+      "path": "assets/runtime/examples/template-demos/workbench/assets/js/menu-data.js",
+      "sha256": "4d990b3032612b1205ee629d86c254dde40336a297476acfa7fdf00d452457b4"
+    },
+    {
+      "path": "assets/runtime/examples/template-demos/shared/assets/workbench/message-tile/avatar-1.jpg",
+      "sha256": "3b0a3ee40a55d8217002ce43ee42ad7f55fff9d0f8d571cd699a260387638025"
+    }
+  ],
+  "restoration": [
+    "Published reference profile, launcher and history templates reconnected to the source renderer.",
+    "Published 442-row local service navigation, search, favorites and settings helpers copied into the source runtime.",
+    "Existing source assets and twelve personal-center icon bindings reused; no remote asset dependencies.",
+    "Template-lab workbench classified as reference demo; formal production service routes, dirty-leave, ready-only recent tracking and disabled unbuilt global navigation retained.",
+    "Reference portrait and identity restored through explicit template-lab preview profile; production header, home and drawer share the configured avatar or initials. Personal-center defaults use the explicit profile, not inferred home summary dates.",
+    "Reference header search, help/date/support prototype feedback, tab controls and three standard common entries/history reconnected. Existing sorting/visibility controls made visible; actual search-button hit area repaired."
+  ],
+  "prototypeBoundary": "Unconfigured service/account/auth/permission actions remain explicit local prototype messages; no backend connection is asserted."
+}

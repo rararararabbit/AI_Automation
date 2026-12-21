@@ -1,0 +1,149 @@
+[
+  {
+    "key": "StandardListTinperTemplate",
+    "title": "标准列表模板",
+    "category": "1.2、基础模板",
+    "kind": "list",
+    "layout": "content"
+  },
+  {
+    "key": "DetailPageTinperTemplate",
+    "title": "标准详情模板（浏览态）",
+    "category": "1.2、基础模板",
+    "kind": "detail",
+    "layout": "detail"
+  },
+  {
+    "key": "DetailPageTinperTemplateEdit",
+    "title": "标准详情模板（编辑态）",
+    "category": "1.2、基础模板",
+    "kind": "edit",
+    "layout": "detail"
+  },
+  {
+    "key": "DetailPageFlowTinperTemplate",
+    "title": "详情模板-流式布局（浏览态、流式布局）",
+    "category": "1.3、基础模板变体",
+    "kind": "flow",
+    "layout": "content"
+  },
+  {
+    "key": "DetailPageLayoutSwitchTinperTemplate",
+    "title": "详情模板-布局可切换（浏览态、流式布局）",
+    "category": "1.3、基础模板变体",
+    "kind": "switch",
+    "layout": "detail"
+  },
+  {
+    "key": "ApiSupportPublish",
+    "title": "左树右表",
+    "category": "1.4、常见布局应用",
+    "kind": "tree-list",
+    "layout": "split"
+  },
+  {
+    "key": "TreeListRecipePilot",
+    "title": "左树右列表配方试点",
+    "category": "1.4、常见布局应用",
+    "kind": "tree-list",
+    "description": "schema-only 左树右列表配方在 Tailwind 离线交付包中的可运行试点页。"
+  },
+  {
+    "key": "StandardWorkbenchTinperTemplate",
+    "title": "标准工作台模板",
+    "category": "1.6、框架模板",
+    "kind": "workbench",
+    "layout": "frame"
+  },
+  {
+    "key": "WorkbenchPreviewFrame",
+    "title": "工作台框架",
+    "category": "1.6、框架模板",
+    "kind": "frame",
+    "layout": "frame"
+  },
+  {
+    "key": "DocumentPreviewFrame",
+    "title": "单据框架",
+    "category": "1.6、框架模板",
+    "kind": "document-frame",
+    "layout": "frame"
+  },
+  {
+    "key": "EnterpriseRiskPanoramaTemplate",
+    "title": "企业风险全景看板",
+    "category": "1.5、数据看板模板",
+    "kind": "dashboard",
+    "layout": "content"
+  },
+  {
+    "key": "FinancialComprehensiveOverviewTemplate",
+    "title": "财务综合概览看板",
+    "category": "1.5、数据看板模板",
+    "kind": "dashboard",
+    "layout": "content"
+  },
+  {
+    "key": "OverDebtRiskOverviewTemplate",
+    "title": "超负债风险总览",
+    "category": "1.5、数据看板模板",
+    "kind": "dashboard",
+    "layout": "content"
+  },
+  {
+    "key": "PurchaseRiskAnalysisDashboard",
+    "title": "采购风险分析看板",
+    "category": "1.5、数据看板模板",
+    "kind": "dashboard",
+    "layout": "content"
+  },
+  {
+    "key": "OrganizationRiskListReportTemplate",
+    "title": "组织风险列表报表",
+    "category": "1.5、数据看板模板",
+    "kind": "dashboard",
+    "layout": "content"
+  },
+  {
+    "key": "TinperAgenticEChartsShowcase",
+    "title": "Tinper Agentic 图表展示",
+    "category": "1.5、数据看板模板",
+    "kind": "dashboard",
+    "layout": "content"
+  },
+  {
+    "key": "TableGroupLayoutTinperTemplate",
+    "title": "多表模板",
+    "category": "1.3、基础模板变体",
+    "kind": "multi",
+    "layout": "content"
+  },
+  {
+    "key": "DepartmentTreeDetailTinperTemplate",
+    "title": "左树右详情",
+    "category": "1.4、常见布局应用",
+    "kind": "tree-detail",
+    "layout": "split"
+  },
+  {
+    "key": "SalesOrderLeftListDetailDryRun",
+    "title": "左表右详情（销售订单）",
+    "category": "1.4、常见布局应用",
+    "kind": "records",
+    "layout": "split"
+  },
+  {
+    "key": "PurchaseOrderLeftListDetailDryRun",
+    "title": "左表右详情（采购订单）",
+    "category": "1.4、常见布局应用",
+    "kind": "records",
+    "layout": "split"
+  },
+  {
+    "key": "StandardDashboardTinperTemplate",
+    "title": "标准数据看板",
+    "category": "1.5、数据看板模板",
+    "kind": "dashboard",
+    "layout": "content"
+  }
+]

@@ -1,0 +1,359 @@
+{
+  "schemaVersion": "bip-mobile.current-knowledge-scope/v1",
+  "purpose": "H16 2.4 / ROOT D02：把\"历史宿主材料\"与\"当前可用规范片段\"分开登记。原件按原路径原字节保留做溯源，默认活动上下文与默认发行都不携带它们；当前入口只使用下面具名批准的片段，且本批没有运行时消费者。",
+  "measuredAtUtc": "2026-10-20T23:42:27Z",
+  "measurementRule": "每条统计都由本目录 c3-knowledge-fix.mjs 直接读盘算出：历史宿主路径命中、命令示例和指引文字分别计数。片段按小节标题边界取行范围后对切出的字节求摘要，并当场校验片段内不含宿主命令或\"先读取…\"召回指令。",
+  "protectedHistoricalSources": [
+    {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+      "sha256": "ae70861cc09835157fa9491198a8fbf333686b9aff879776967df0c9c9c84375",
+      "bytes": 22080,
+      "pathOccurrences": 6,
+      "hostCommandLines": 6,
+      "commandExampleLines": 5,
+      "guidanceLines": 1,
+      "role": "immutable-history-provenance",
+      "mustRemainByteIdentical": true,
+      "defaultActiveContext": false,
+      "defaultRuntimeDistribution": false,
+      "defaultAggregateDistribution": false,
+      "executionAuthority": false,
+      "exclusionReason": "历史宿主操作材料：保留原作者、许可证、Drawio 与 Git 历史身份作溯源，不作为当前执行步骤，也不进默认 runtime／aggregate 发行"
+    },
+    {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/debug-playbook-purchase-order.md",
+      "sha256": "ba62512f83b82c7c3e07cb6c3fc8ecd59be75d328262e07df21f535a07834da9",
+      "bytes": 5289,
+      "pathOccurrences": 7,
+      "hostCommandLines": 3,
+      "commandExampleLines": 3,
+      "guidanceLines": 0,
+      "role": "immutable-history-provenance",
+      "mustRemainByteIdentical": true,
+      "defaultActiveContext": false,
+      "defaultRuntimeDistribution": false,
+      "defaultAggregateDistribution": false,
+      "executionAuthority": false,
+      "exclusionReason": "历史宿主操作材料：保留原作者、许可证、Drawio 与 Git 历史身份作溯源，不作为当前执行步骤，也不进默认 runtime／aggregate 发行"
+    },
+    {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/design-token-usage.md",
+      "sha256": "c45f12294264caa2433d8c1e4b607133802518a730822a8b29b4e10b8bfeaf40",
+      "bytes": 9335,
+      "pathOccurrences": 1,
+      "hostCommandLines": 1,
+      "commandExampleLines": 1,
+      "guidanceLines": 0,
+      "role": "immutable-history-provenance",
+      "mustRemainByteIdentical": true,
+      "defaultActiveContext": false,
+      "defaultRuntimeDistribution": false,
+      "defaultAggregateDistribution": false,
+      "executionAuthority": false,
+      "exclusionReason": "技术正文按具名片段进入当前指引，整份文件仍不进默认活动上下文与发行：它的 :106 是旧宿主校验命令，:99 起的\"校验口径\"段未被批准为当前片段"
+    },
+    {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/requirement-review-and-cleansing.md",
+      "sha256": "640152ff19bd87c1a1a07b17bb3c096fdc1f843c2ac0e22802066c6aa05473c6",
+      "bytes": 1068,
+      "pathOccurrences": 1,
+      "hostCommandLines": 1,
+      "commandExampleLines": 0,
+      "guidanceLines": 1,
+      "role": "immutable-history-provenance",
+      "mustRemainByteIdentical": true,
+      "defaultActiveContext": false,
+      "defaultRuntimeDistribution": false,
+      "defaultAggregateDistribution": false,
+      "executionAuthority": false,
+      "exclusionReason": "历史宿主操作材料：保留原作者、许可证、Drawio 与 Git 历史身份作溯源，不作为当前执行步骤，也不进默认 runtime／aggregate 发行"
+    }
+  ],
+  "hostCommandStatistics": {
+    "pathOccurrences": 15,
+    "hostCommandLines": 11,
+    "commandExampleLines": 9,
+    "guidanceLines": 2,
+    "perLineClassification": [
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 20,
+        "occurrences": 1,
+        "kind": "guidance-text",
+        "excerpt": "历史宿主指引（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 231,
+        "occurrences": 1,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 235,
+        "occurrences": 1,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 239,
+        "occurrences": 1,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 240,
+        "occurrences": 1,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 241,
+        "occurrences": 1,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/debug-playbook-purchase-order.md",
+        "line": 81,
+        "occurrences": 3,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/debug-playbook-purchase-order.md",
+        "line": 82,
+        "occurrences": 3,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/debug-playbook-purchase-order.md",
+        "line": 83,
+        "occurrences": 1,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/design-token-usage.md",
+        "line": 106,
+        "occurrences": 1,
+        "kind": "command-example",
+        "excerpt": "历史宿主命令（已从发行内容隐去）"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/requirement-review-and-cleansing.md",
+        "line": 23,
+        "occurrences": 1,
+        "kind": "guidance-text",
+        "excerpt": "历史宿主指引（已从发行内容隐去）"
+      }
+    ],
+    "counterExampleNote": "排除按四条精确路径生效，不把整个 upstream-line 一概删掉；历史路径、命令示例与指引文字的计数各自可复算，也不构成执行次数"
+  },
+  "allowedSnippets": [
+    {
+      "snippetId": "mobile-token-semantic-variables",
+      "derivedFrom": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/design-token-usage.md",
+      "derivedFromSha256": "c45f12294264caa2433d8c1e4b607133802518a730822a8b29b4e10b8bfeaf40",
+      "derivedFromBytes": 9335,
+      "range": "78-98",
+      "rangeLabel": "推荐语义变量",
+      "purpose": "页面语义变量的真实取值（--page-* 与其回落到 --mui-*/--ynfm-* 的对应）",
+      "permit": [
+        "GENERATION_INPUT",
+        "SPECIFICATION"
+      ],
+      "snippetSha256": "7f34466a8cb2f6f07b97d2cd90ce1c84ced94fff946cb60ab1c4f9bccca44426",
+      "snippetBytes": 783,
+      "carriesNoHostCommands": true,
+      "carriesNoContextRecallDirectives": true,
+      "attribution": "upstream-line 保留原作者与许可证；这里只抄该小节的技术内容，不抄宿主执行步骤，也不据此取得执行权限",
+      "embeddedVerbatimIn": "packs/bip-mobile/runtime/mobile-tailwind/references/current-generation-guidance.md",
+      "embeddedBytes": 783,
+      "embeddedSha256MatchesBytesOnDisk": true
+    },
+    {
+      "snippetId": "mobile-token-component-variant-mapping",
+      "derivedFrom": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/design-token-usage.md",
+      "derivedFromSha256": "c45f12294264caa2433d8c1e4b607133802518a730822a8b29b4e10b8bfeaf40",
+      "derivedFromBytes": 9335,
+      "range": "47-59",
+      "rangeLabel": "组件类型变体映射",
+      "purpose": "场景 → 标准组件 type/mode 变体 → token 作用点的映射表",
+      "permit": [
+        "GENERATION_INPUT",
+        "SPECIFICATION"
+      ],
+      "snippetSha256": "6fe68a15abd168938c79be2dfe33a100a6bf66974213b6841ed3dd2f3c900382",
+      "snippetBytes": 980,
+      "carriesNoHostCommands": true,
+      "carriesNoContextRecallDirectives": true,
+      "attribution": "upstream-line 保留原作者与许可证；这里只抄该小节的技术内容，不抄宿主执行步骤，也不据此取得执行权限",
+      "embeddedVerbatimIn": "packs/bip-mobile/runtime/mobile-tailwind/references/current-generation-guidance.md",
+      "embeddedBytes": 980,
+      "embeddedSha256MatchesBytesOnDisk": true
+    },
+    {
+      "snippetId": "mobile-theme-global-colors",
+      "derivedFrom": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/tinper-mobile-guide/references/theme.md",
+      "derivedFromSha256": "4f1920eb9747ffd8203ebb3619a8e1a54a6b51adde947cd828da5d0c0166881a",
+      "derivedFromBytes": 23697,
+      "range": "26-48",
+      "rangeLabel": "深色与亮色(默认)DTS变量默认值对照",
+      "purpose": "全局主题色 --mui-*／--mui-border-color 的深浅两套默认值",
+      "permit": [
+        "GENERATION_INPUT",
+        "SPECIFICATION"
+      ],
+      "snippetSha256": "fb6962a019467d6a6ac3395d10c0ef508ddd77b999ac5f056489e1a9d88ccf31",
+      "snippetBytes": 1463,
+      "carriesNoHostCommands": true,
+      "carriesNoContextRecallDirectives": true,
+      "attribution": "upstream-line 保留原作者与许可证；这里只抄该小节的技术内容，不抄宿主执行步骤，也不据此取得执行权限",
+      "embeddedVerbatimIn": "packs/bip-mobile/runtime/mobile-tailwind/references/current-generation-guidance.md",
+      "embeddedBytes": 1463,
+      "embeddedSha256MatchesBytesOnDisk": true
+    },
+    {
+      "snippetId": "mobile-api-button-css-variables",
+      "derivedFrom": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/tinper-mobile-guide/references/button/API.md",
+      "derivedFromSha256": "fd8e514ea9c240b617025042981f6f7784cbcfb9da3d882458a9df02217eca52",
+      "derivedFromBytes": 5315,
+      "range": "29-40",
+      "rangeLabel": "CSS 变量",
+      "purpose": "Button 组件 CSS 变量、默认值与对应全局 token（组件 API 真源）",
+      "permit": [
+        "GENERATION_INPUT",
+        "SPECIFICATION"
+      ],
+      "snippetSha256": "ea458465e9d379c4288baaebddd00bae93bc318879044dd0c55877b95a72d2b9",
+      "snippetBytes": 1081,
+      "carriesNoHostCommands": true,
+      "carriesNoContextRecallDirectives": true,
+      "attribution": "upstream-line 保留原作者与许可证；这里只抄该小节的技术内容，不抄宿主执行步骤，也不据此取得执行权限",
+      "embeddedVerbatimIn": "packs/bip-mobile/runtime/mobile-tailwind/references/current-generation-guidance.md",
+      "embeddedBytes": 1081,
+      "embeddedSha256MatchesBytesOnDisk": true
+    }
+  ],
+  "allowedSnippetsCarryNoHostCommands": true,
+  "recursiveUpliftBlock": {
+    "rule": "当前指引只启用上表具名行范围；不召回整份来源文件，也不经通配引用或\"生成前先读取 X\"这类指令把别的文件提升为当前规范",
+    "observedChain": "实测：upstream-line 原件内部仍有指向 mobile-foundations.md 的引用，而 mobile-foundations.md:40 写着\"生成前先读取 references/design-token-usage.md\"，指向整份文件（含 :106 的旧宿主校验命令）。这些一跳全部留在默认不进活动上下文的原件里，当前指引不启用其中任何一跳。",
+    "foundationsInboundEdges": [
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 39,
+        "excerpt": "1. `references/mobile-foundations.md`"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/tinperm-mobile-builder.SKILL.md",
+        "line": 253,
+        "excerpt": "- `references/mobile-foundations.md`"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/repo-map.md",
+        "line": 18,
+        "excerpt": "- 核心规范：`references/mobile-foundations.md`、`mode-catalog.md`、三类模板、`tinperm-compon"
+      }
+    ],
+    "activeWildcardMentions": [
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/bip-mobile-voucher-regulations.md",
+        "line": 7,
+        "excerpt": "> 旧写法里的 `references/upstream-line/references/mobile-*.md` 通配引用**不再作为当前指令来源**：当前生成只取 `curre",
+        "status": "described-as-not-a-current-source"
+      }
+    ],
+    "recallEdge": {
+      "from": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/mobile-foundations.md",
+      "line": 40,
+      "excerpt": "- 生成前先读取 `references/design-token-usage.md`；组件样式先查组件 API 的 CSS 变量表，再查 `references/tinper-m"
+    },
+    "blockedTargetEdge": {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/references/design-token-usage.md",
+      "line": 106,
+      "excerpt": "历史宿主命令（已从发行内容隐去）",
+      "reason": "该段未被批准为片段，整份文件也不因某一小节可用而被召回"
+    },
+    "originalsNotRewritten": true
+  },
+  "currentTemplateCount": {
+    "scope": "mobile-tailwind 产物模板口径，不是 packages/core 或 bip-support 的制品/测试数量",
+    "core": [
+      "TinpermStandardListCard"
+    ],
+    "support": [
+      "StandardDetailEdit"
+    ],
+    "excluded": [
+      "StandardWorkbench"
+    ],
+    "structuredBasis": [
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/references/template-catalog.json",
+        "sha256": "86023fe8638390cfff9224b9fdd3463cc35efa117bb957d5729b3a58cd4ebede"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/INSTANCE-CONTRACT.md",
+        "sha256": "edcaca2af40b22c90560444496fb5cded21e0b6e16b6c4ee8ab657bc7f6e02ef"
+      },
+      {
+        "file": "packs/bip-mobile/runtime/mobile-tailwind/SKILL.md",
+        "sha256": "143ed4b7055e41880bde0c7c7f07b1b4eb9cc69831e5112487e46399844a0794"
+      }
+    ],
+    "historyKept": {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/upstream-line/README-CURRENT-SCOPE.md",
+      "statement": "2026-09-15 的\"三模板\"说法按原文保留为历史归因，不改写、也不当成当前能力",
+      "sha256": "8b704cd3671cd4ec2616f40eceabcf404c419a3b34687fd1f2afd679faa5ce79"
+    }
+  },
+  "activeEntryFiles": [
+    {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/current-generation-guidance.md",
+      "role": "当前生成指引（片段的实际承载文本在这里）",
+      "sha256": "966e8075c0821675117ddd8232d477482a212113ba931e0fdeae7fa41ba3d701",
+      "bytes": 14202
+    },
+    {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/SKILL.md",
+      "role": "活动 SKILL 入口指针",
+      "sha256": "143ed4b7055e41880bde0c7c7f07b1b4eb9cc69831e5112487e46399844a0794",
+      "bytes": 4319
+    },
+    {
+      "file": "packs/bip-mobile/runtime/mobile-tailwind/references/bip-mobile-voucher-regulations.md",
+      "role": "活动规范正文（通配引用已降级为\"描述而非消费\"）",
+      "sha256": "569902712e252fa97e3db6ce6c1cfc28c9cffa7e7b07c5aef24ed1c8e9a63d65",
+      "bytes": 8745
+    },
+    {
+      "file": "packs/bip-mobile/README.md",
+      "role": "包级入口说明",
+      "sha256": "1c07ccf82d871d6d967c6f798f18b1d941d12e95c06c709e65a1a656d3defec6",
+      "bytes": 1538
+    }
+  ],
+  "consumerBoundary": {
+    "realDefaultReaderWired": false,
+    "reason": "真实的默认读取／允许片段采用需要 packs/bip-mobile/commands/serve.mjs；该路径不在 rev5 本批可写清单里，本轮未改，也没有借 YonDesign knowledge 模块或 Core 塞入 mobile 知识",
+    "notClaimedAsEvidence": [
+      "活动 SKILL／README 的指针",
+      "本 scope 的登记",
+      "current-generation-guidance.md 里抄写的片段"
+    ],
+    "pending": "待获准后由 mobile 包的 serve.mjs 读取 scope、核片段 SHA 与用途，再声称真实消费"
+  },
+  "embeddingRule": {
+    "closedInterval": "lines[from..to] 原样拼接并保留末行换行；行尾空格不剥离",
+    "embeddedVerbatim": "活动指引里每个块的正文字节 = 该闭区间的原字节，可用 snippetSha256 直接复算",
+    "snippetDigestsRecomputedFrom": "embedded 正文（含末行 LF），不是片段 id 或摘要字符串的存在性",
+    "fixedInAttempt": "c3-history/fidelity-audit-20261021T013442Z"
+  }
+}

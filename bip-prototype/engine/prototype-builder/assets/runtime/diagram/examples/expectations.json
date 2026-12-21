@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "examples": [
+    { "file": "flow.drawio", "pages": [{ "id": "flow", "nodes": ["start", "process", "end"], "edges": ["e1", "e2"] }] },
+    { "file": "architecture.drawio", "pages": [{ "id": "architecture", "nodes": ["client", "service", "storage"], "edges": ["a1", "a2"] }] },
+    { "file": "multipage.drawio", "pages": [{ "id": "business", "nodes": ["list", "edit"], "edges": ["link"] }, { "id": "system", "nodes": ["list", "service"], "edges": ["link"] }] }
+  ]
+}

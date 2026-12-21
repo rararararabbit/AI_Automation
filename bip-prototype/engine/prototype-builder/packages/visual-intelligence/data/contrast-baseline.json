@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "yondesign.visual-contrast-baseline/v1",
+  "note": "本能力唯一携带的判定阈值：WCAG 2.2 公布的对比度数值。它们是通用无障碍标准，不是任何产品的品牌规则——产品的令牌、模板与硬规范留在各自 Pack，见 data/data-boundary.json。每个门槛都写出条款号，便于后来的人核对出处而不是相信这里的抄写。",
+  "ratioFormula": "(L1 + 0.05) / (L2 + 0.05)，L 为 sRGB 相对亮度（WCAG 2.2 定义，线性化阈值 0.03928）",
+  "largeText": "大文字在 WCAG 里是 18pt 普通或 14pt 粗体；静态页面只能从选择器给出线索，本表把无法判定的情况按普通文字处理。",
+  "levels": [
+    { "level": "AA", "size": "normal", "min": 4.5, "source": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)" },
+    { "level": "AA", "size": "large", "min": 3.0, "source": "WCAG 2.2 SC 1.4.3 Contrast (Minimum)" },
+    { "level": "AAA", "size": "normal", "min": 7.0, "source": "WCAG 2.2 SC 1.4.6 Contrast (Enhanced)" },
+    { "level": "AAA", "size": "large", "min": 4.5, "source": "WCAG 2.2 SC 1.4.6 Contrast (Enhanced)" },
+    { "level": "AA-non-text", "size": "non-text", "min": 3.0, "source": "WCAG 2.2 SC 1.4.11 Non-text Contrast" }
+  ],
+  "structureChecks": [
+    { "check": "heading-hierarchy", "rule": "首个标题应为 h1，层级不得跳级", "source": "WCAG 2.2 SC 1.3.1 Info and Relationships 的可核对形式" },
+    { "check": "image-alternative", "rule": "每张 <img> 必须有 alt 属性（装饰图为空串）", "source": "WCAG 2.2 SC 1.1.1 Non-text Content" },
+    { "check": "control-label", "rule": "文本类控件要有可编程标签：label[for]、包裹式 label、aria-label 或 aria-labelledby；只有 placeholder 记为 WARN", "source": "WCAG 2.2 SC 3.3.2 Labels or Instructions" },
+    { "check": "link-name", "rule": "<a> 要有可见文字或可编程名称", "source": "WCAG 2.2 SC 2.1.1/4.1.2 Name, Role, Value" },
+    { "check": "contrast", "rule": "页面里声明出的每个前/背景颜色对都要按上表判定", "source": "WCAG 2.2 SC 1.4.3" }
+  ],
+  "provenance": {
+    "authorship": "本项目整理（数值照公开标准抄录，未取任何第三方代码）",
+    "verifiedAt": "2026-09-29",
+    "review": "not-required"
+  }
+}

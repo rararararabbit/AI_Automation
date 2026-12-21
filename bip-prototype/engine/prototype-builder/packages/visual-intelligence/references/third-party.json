@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "note": "visual-intelligence 能力制品自带内容的来源与许可：随包分发的判定表与本包代码逐条在这里担保，清单根目录就是本制品目录（家族库里的许可扫描器按制品清单的 `kind: capability` 发现本清单）。本包不携带任何第三方代码或素材：它只抄录公开的无障碍标准数值，实现是自己的。",
+  "groups": [
+    {
+      "id": "visual-engine",
+      "paths": [
+        "scripts/visuals.py"
+      ],
+      "origin": "本项目原创实现：sRGB 相对亮度与 WCAG 对比度比值按标准定义自行计算，HTML 解析用 Python 标准库 html.parser",
+      "licence": "本项目内容，随本 YonDesign 分发件一起按本仓库既有许可提供",
+      "review": "not-required",
+      "usedFor": "对比度计算、页面结构解析、颜色对提取、结论渲染",
+      "inlinedInto": [
+        "不进入业务交付；只对交付做静态校验"
+      ]
+    },
+    {
+      "id": "contrast-baseline",
+      "paths": [
+        "data/contrast-baseline.json"
+      ],
+      "origin": "WCAG 2.2 公布的数值（SC 1.4.3／1.4.6／1.4.11）与对应条款的结构检查规则；标准文本本身为 W3C 发布的开放标准，这里只取其数值与条款号，不复制其正文",
+      "licence": "事实性数值（标准门槛）＋本项目整理；无第三方代码或图片内联",
+      "review": "not-required",
+      "usedFor": "所有对比度判定与结构检查的门槛来源",
+      "inlinedInto": [
+        "不进入业务交付"
+      ]
+    },
+    {
+      "id": "capability-declarations",
+      "paths": [
+        "data/data-boundary.json",
+        "README.md"
+      ],
+      "origin": "本制品自写的分发边界声明与说明",
+      "licence": "本项目内容",
+      "review": "not-required",
+      "usedFor": "拒绝与归属的可核对依据",
+      "inlinedInto": [
+        "不进入业务交付"
+      ]
+    }
+  ],
+  "distribution": [
+    "data",
+    "references",
+    "scripts"
+  ],
+  "coverage": {
+    "ownedPrefixes": [
+      "README.md",
+      "scripts/",
+      "references/",
+      "data/",
+      "yondesign-artefact.json"
+    ],
+    "note": "以下路径是本仓库自己写并持有的文件，不需要第三方许可条目；除此之外的随包文件都必须被上面某个许可组覆盖。"
+  }
+}

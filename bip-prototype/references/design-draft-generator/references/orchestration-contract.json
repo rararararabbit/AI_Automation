@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.1.0",
+  "skill_name": "yonbip-ue-design-draft-generator",
+  "sharing_scope": "team",
+  "owner_role": "BIP 设计草案生成负责人",
+  "verification_status": "owner_confirmed_build_complete",
+  "capabilities": [
+    {
+      "capability_id": "generate_design_draft",
+      "name": "生成 BIP 标准设计草案",
+      "use_when": "用户要么复用历史会话中的 goal_insight_package 与 design_draft_handoff，要么直接根据 design_instruction 进入 AI Design，并按四阶段确认流程生成 BIP 标准页面草案、React 运行态或独立 HTML 预览",
+      "inputs": [
+        {"id": "design_draft_handoff", "required": false, "external": false},
+        {"id": "goal_insight_package", "required": false, "external": false},
+        {"id": "design_instruction", "required": false, "external": true},
+        {"id": "prd_or_requirement_document", "required": false, "external": true},
+        {"id": "knowledge_base_retrieval_context", "required": false, "external": false}
+      ],
+      "input_modes": [
+        {
+          "mode_id": "historical_handoff_reuse",
+          "required_inputs": ["goal_insight_package", "design_draft_handoff"],
+          "optional_inputs": ["prd_or_requirement_document", "knowledge_base_retrieval_context"],
+          "state_requirements": {
+            "goal_insight_package": ["review_input", "ready_input"],
+            "design_draft_handoff": ["review_input", "ready_input"]
+          }
+        },
+        {
+          "mode_id": "direct_ai_design",
+          "required_inputs": ["design_instruction"],
+          "optional_inputs": ["prd_or_requirement_document", "knowledge_base_retrieval_context"]
+        }
+      ],
+      "outputs": ["design_artifact", "design_interaction_flow", "design_interaction_spec"],
+      "depends_on_capabilities": [],
+      "optional": false,
+      "quality_gate": "历史复用模式校验 goal_insight_package 与 design_draft_handoff 的范围、版本、content_hash 和 ready_input；直接 AI Design 模式校验 design_instruction；需求确认与 Markdown 结构草图按阶段确认，组件在方案产出阶段按真实 BIP-UI-Kit 自动匹配；真实 BIP-UI-Kit/runtime、静态、运行、浏览器和导出门禁分别记录；面向用户的 HTML 只允许导出到项目 .bip-design/outputs，React/TinperNextPro 源码仅注册到项目独立构建运行态，设计系统不展示或登记业务实例",
+      "human_gate": "需求确认和 Markdown 结构草图均获得当前版本明确确认；历史复用模式只有 ready_input 才能进入可运行页面生成；组件选型不设置独立确认门禁",
+      "boundary": "不从原始工单、竞品截图或报告 HTML 直接推导目标；历史复用不得丢弃已生成的 goal_insight_package 或 design_draft_handoff；直接 AI Design 只依据用户 design_instruction 和显式附加材料，不替代产品和设计师取舍；禁止将用户 HTML 写入、复制、登记或 iframe 嵌入 .bip-design/runtime 设计系统"
+    }
+  ]
+}

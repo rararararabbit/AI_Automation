@@ -1,0 +1,51 @@
+diff --git a/packages/mcp-server/src/http-server.ts b/packages/mcp-server/src/http-server.ts
+index 687cacc..6ac94a3 100644
+--- a/packages/mcp-server/src/http-server.ts
++++ b/packages/mcp-server/src/http-server.ts
+@@ -784,12 +784,13 @@ function getHtmlPage(sessionId: string): string {
+                     iframe.contentWindow.postMessage(JSON.stringify({ action: 'export', format: 'svg' }), '*');
+                     // Fallback if export doesn't respond
+                     setTimeout(() => { if (pendingSvgExport === msg.xml) { pushState(msg.xml, ''); pendingSvgExport = null; } }, 2000);
+-                } else if (msg.event === 'export' && msg.data) {
++                } else if (msg.event === 'export' && (msg.data || msg.xml)) {
++                    const exportPayload = msg.data || msg.xml;
+                     // Handle MCP server export request (png/svg)
+                     // Verify the response matches the requested format to avoid capturing
+                     // unrelated exports (autosave SVG, sync XML)
+                     if (pendingMcpExport) {
+-                        const d = msg.data;
++                        const d = exportPayload;
+                         const isPng = pendingMcpExport === 'png' && (d.startsWith('data:image/png') || (typeof d === 'string' && d.length > 100 && !d.startsWith('<')));
+                         const isSvg = pendingMcpExport === 'svg' && (d.startsWith('data:image/svg') || d.startsWith('<svg'));
+                         if (isPng || isSvg) {
+@@ -809,10 +810,10 @@ function getHtmlPage(sessionId: string): string {
+                     if (pendingDownload && (pendingDownload.format === 'png' || pendingDownload.format === 'svg')) {
+                         const dl = pendingDownload;
+                         pendingDownload = null;
+-                        let dataUrl = msg.data;
++                        let dataUrl = exportPayload;
+                         if (!dataUrl.startsWith('data:')) {
+                             const mime = dl.format === 'png' ? 'image/png' : 'image/svg+xml';
+-                            dataUrl = 'data:' + mime + ';base64,' + btoa(unescape(encodeURIComponent(msg.data)));
++                            dataUrl = 'data:' + mime + ';base64,' + btoa(unescape(encodeURIComponent(exportPayload)));
+                         }
+                         const a = document.createElement('a');
+                         a.href = dataUrl; a.download = dl.filename;
+@@ -823,14 +824,14 @@ function getHtmlPage(sessionId: string): string {
+                         return;
+                     }
+                     // Handle sync export (XML format) - server requested fresh state
+-                    if (pendingSyncExport && !msg.data.startsWith('data:') && !msg.data.startsWith('<svg')) {
++                    if (pendingSyncExport && !exportPayload.startsWith('data:') && !exportPayload.startsWith('<svg')) {
+                         pendingSyncExport = false;
+-                        pushState(msg.data, '', pendingBarrierId);
++                        pushState(exportPayload, '', pendingBarrierId);
+                         pendingBarrierId = null;
+                         return;
+                     }
+                     // Handle SVG export
+-                    let svg = msg.data;
++                    let svg = exportPayload;
+                     if (!svg.startsWith('data:')) svg = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+                     if (pendingSvgExport) {
+                         const xml = pendingSvgExport;

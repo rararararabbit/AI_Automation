@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "name": "standard-mobile",
+  "review": "review.json",
+  "now": "2026-05-20T09:30:00+08:00",
+  "entry": "list-card",
+  "shell": true,
+  "datasets": {
+    "orders": [
+      {
+        "OrderNo": "STD20260520001",
+        "VenderName": "1",
+        "PurchaserGroup": "1",
+        "PurchaserName": "1",
+        "PurchaserPhone": "13800000001",
+        "Remark": "标准示例：采购补货单据",
+        "CreateTime": "2026-05-20 09:30:00",
+        "status": "开立",
+        "statusTone": "start",
+        "sceneTags": [
+          "高频",
+          "待跟进"
+        ]
+      },
+      {
+        "OrderNo": "STD20260520002",
+        "VenderName": "2",
+        "PurchaserGroup": "2",
+        "PurchaserName": "2",
+        "PurchaserPhone": "13800000002",
+        "Remark": "标准示例：审批中单据",
+        "CreateTime": "2026-05-19 14:15:00",
+        "status": "审批中",
+        "statusTone": "warning",
+        "sceneTags": [
+          "审批",
+          "提醒"
+        ]
+      },
+      {
+        "OrderNo": "STD20260520003",
+        "VenderName": "3",
+        "PurchaserGroup": "3",
+        "PurchaserName": "3",
+        "PurchaserPhone": "13800000003",
+        "Remark": "标准示例：已审核单据",
+        "CreateTime": "2026-05-18 16:45:00",
+        "status": "已审核",
+        "statusTone": "success",
+        "sceneTags": [
+          "完成",
+          "归档"
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "key": "list-card",
+      "reviewPage": "list-card",
+      "mode": "mobile-list-card",
+      "title": "标准列表卡片示例",
+      "dataset": "orders",
+      "detailPage": "detail-edit",
+      "actions": [
+        "edit",
+        "copy",
+        "delete"
+      ],
+      "listFields": [
+        {
+          "key": "VenderName",
+          "label": "供应商"
+        },
+        {
+          "key": "PurchaserGroup",
+          "label": "仓库"
+        },
+        {
+          "key": "PurchaserName",
+          "label": "负责人"
+        },
+        {
+          "key": "CreateTime",
+          "label": "单据时间"
+        }
+      ]
+    },
+    {
+      "key": "detail-edit",
+      "reviewPage": "detail-edit",
+      "mode": "mobile-detail-edit",
+      "title": "标准详情编辑示例",
+      "browseTitle": "标准详情浏览示例",
+      "copyTitle": "标准详情复制示例",
+      "dataset": "orders",
+      "listPage": "list-card",
+      "fields": [
+        {
+          "key": "OrderNo",
+          "label": "单据编号",
+          "type": "text",
+          "readonly": true
+        },
+        {
+          "key": "VenderName",
+          "label": "供应商",
+          "type": "picker",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "text": "达利园"
+            },
+            {
+              "value": "2",
+              "text": "蒙牛乳业"
+            },
+            {
+              "value": "3",
+              "text": "比亚迪汽车"
+            },
+            {
+              "value": "4",
+              "text": "小牛电动车"
+            }
+          ]
+        },
+        {
+          "key": "PurchaserGroup",
+          "label": "仓库",
+          "type": "picker",
+          "required": true,
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "text": "上海四行仓库"
+            },
+            {
+              "value": "2",
+              "text": "太行山仓库"
+            },
+            {
+              "value": "3",
+              "text": "天津港仓库"
+            },
+            {
+              "value": "4",
+              "text": "大连港仓库"
+            }
+          ]
+        },
+        {
+          "key": "PurchaserName",
+          "label": "采购人",
+          "type": "picker",
+          "required": true,
+          "more": true,
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "text": "章三"
+            },
+            {
+              "value": "2",
+              "text": "里斯"
+            },
+            {
+              "value": "3",
+              "text": "旺唔"
+            },
+            {
+              "value": "4",
+              "text": "神六"
+            }
+          ]
+        },
+        {
+          "key": "CreateTime",
+          "label": "单据日期",
+          "type": "datetime",
+          "required": true,
+          "more": true
+        },
+        {
+          "key": "PurchaserPhone",
+          "label": "联系电话",
+          "type": "text",
+          "more": true
+        },
+        {
+          "key": "Remark",
+          "label": "备注",
+          "type": "textarea",
+          "more": true
+        }
+      ]
+    }
+  ]
+}

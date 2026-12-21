@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "yondesign.artefact/v1",
+  "id": "visual-intelligence",
+  "kind": "capability",
+  "version": "0.1.0",
+  "directory": "packages/visual-intelligence",
+  "fileBasis": "发行选集：scripts/distribution-policy.mjs 的 selectReleaseFiles（磁盘遍历 ∩ 发行策略 ∩ 具名成员资格，Git 只标身份；冻结时改吃外置库存文件），排除本清单自身与四条历史宿主原件",
+  "entryBudget": 2000,
+  "requires": {
+    "artefacts": []
+  },
+  "capability": {
+    "optional": true,
+    "provides": [
+      "visual-baseline-validation",
+      "page-structure-audit"
+    ],
+    "entrypoint": {
+      "program": "python3",
+      "script": "scripts/visuals.py",
+      "staticArgs": [
+        "--json"
+      ]
+    },
+    "prerequisites": [
+      {
+        "name": "python3",
+        "kind": "program",
+        "detail": "只用标准库（argparse/json/re/html.parser/pathlib），不装 pip 包、不联网。"
+      },
+      {
+        "name": "network",
+        "kind": "network",
+        "detail": "不需要：判定只用随包基线表与被检查的页面字节。"
+      },
+      {
+        "name": "service-credentials",
+        "kind": "service",
+        "detail": "不调用任何外部服务，因此不声明也不读取任何凭据。"
+      },
+      {
+        "name": "browser",
+        "kind": "program",
+        "detail": "不需要也不使用：这是静态校验，不能替代 runtime 层门禁，也不得被写成浏览器结论。"
+      }
+    ],
+    "dataBoundary": "data/data-boundary.json"
+  },
+  "fileCount": 5,
+  "totalBytes": 32499,
+  "contentDigest": "01634797459a77829b3c674829dbfb7586a8c780481ed9b3972e5a1f95eeb04e",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "d6416e50ea50c6e16c1a33443e48ffa57ea817d0a81677d0522ee6296d142802",
+      "bytes": 1828
+    },
+    {
+      "path": "data/contrast-baseline.json",
+      "sha256": "eaf487981547140acecbacb58fa3b2ddf329a2b7a5ff6385919312732da2740f",
+      "bytes": 2284
+    },
+    {
+      "path": "data/data-boundary.json",
+      "sha256": "947d98b782b870132eeb4c1c0d6cf41cf1ebcbe46ba74d12b6018d09885cadc7",
+      "bytes": 2954
+    },
+    {
+      "path": "references/third-party.json",
+      "sha256": "55feafb761e118814be4c87c4d8a781ee76180d64cd3575628bf8f4d3a77c873",
+      "bytes": 2374
+    },
+    {
+      "path": "scripts/visuals.py",
+      "sha256": "abca604541eda32650fd0dffc98a5f72d5ee61f490cab3205af11ee3652c56e9",
+      "bytes": 23059
+    }
+  ]
+}

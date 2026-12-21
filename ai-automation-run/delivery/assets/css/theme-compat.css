@@ -1,0 +1,88 @@
+/* Brand interaction colors shared by delivered pages and older workbench entries. */
+html[data-theme], body[data-theme], html[data-theme] #root {
+  --wui-primary-color: var(--yd-primary) !important;
+  --wui-primary-color-hover: var(--yd-primary-hover) !important;
+  --wui-primary-color-active: var(--yd-primary-pressed) !important;
+  --wui-primary-color-light: var(--yd-selected) !important;
+}
+
+/* The table and saved-scheme selection surfaces are deliberately stable. */
+.yd-table tbody tr[aria-selected="true"],
+.yd-table tbody tr[aria-selected="true"] td:is([data-select],[data-sequence]) { background:#ffebee; }
+.bip-table tbody tr[aria-selected="true"],
+.bip-table tbody tr[aria-selected="true"] td,
+.bip-table tbody tr[aria-selected="true"] td.bip-native-fixed,
+.bip-table tbody tr.bip-native-row-active td:is(.bip-native-fixed,[data-operation]) { background:#e9f0fa !important; }
+.bip-table tbody tr[aria-selected="true"] > td { background:#e9f0fa !important; }
+
+/* All native and authored check/radio fills use the active brand. */
+input[type="checkbox"], input[type="radio"] { accent-color:var(--yd-primary); }
+.bip-check:checked, .bip-check:indeterminate,
+[data-template="StandardListTinperTemplate"] .bip-check:checked,
+[data-template="StandardListTinperTemplate"] .bip-check:indeterminate,
+[data-template="DetailPageTinperTemplate"] .bip-check:checked,
+[data-template="DetailPageTinperTemplate"] .bip-check:indeterminate {
+  background:var(--yd-control-primary); border-color:var(--yd-control-primary); box-shadow:none;
+}
+.bip-check:checked::after { background:var(--yd-control-primary); color:#fff; }
+.bip-choice:has(input:checked)::after { background:#3b82f6; color:#fff; }
+
+/* Brand marks in menus, condition editors, dialogs and detail sections. */
+.wb-domainMenuNav button:hover,.wb-domainMenuNav button:focus-visible,.wb-domainMenuNavActive,
+.wb-domainMenuContent h1,.wb-domainMenuGrid > button:hover,
+.wb-domainMenuBusinessItem:hover,.wb-domainMenuBusinessItem:focus-within,
+.wb-navMoreMenuItem:hover,.wb-navMoreMenuItem:focus-visible,
+.wb-avatarThemeMenuItem:hover,.wb-avatarThemeMenuItem:focus-visible { color:var(--yd-primary) !important; }
+.wb-domainMenuNavActive,.wb-domainMenuSection h2 { border-left-color:var(--yd-primary) !important; }
+.wb-personalSectionTrigger:hover,.wb-personalSectionTrigger:focus-visible,
+.wb-personalLinkRow:hover,.wb-personalLinkRow:focus-visible,
+.wb-personalRailStyleRow button:hover,.wb-personalRailStyleRow button.wb-personalRailStyleActive,
+.wb-personalThemeOption:hover { color:var(--yd-primary); }
+.wb-personalLogout:hover,.wb-personalLogout:focus-visible,
+.wb-personalMoreSettings:hover,.wb-personalMoreSettings:focus-visible { color:var(--yd-primary); }
+.bip-editor-modalFooter .bip-primary,.approval-primary { background:var(--yd-primary); border-color:var(--yd-primary); color:#fff; }
+.bip-editor-modalFooter .bip-primary:hover,.approval-primary:hover { background:var(--yd-primary-hover); border-color:transparent; }
+.bip-editor-sideHeader::before,.bip-detail-page .yd-group-title::before,
+.bip-flow-page .yd-group-title::before,.bip-switch-flow-heading::before { background:var(--yd-primary); }
+.bip-editor-candidateItem b,.bip-scheme-check,.bip-scheme-default { color:var(--yd-primary); }
+.bip-scheme-default { border-color:var(--yd-primary); }
+.bip-editor-quickRangeActive { border-color:var(--yd-primary); background:var(--yd-selected); box-shadow:inset 0 0 0 1px var(--yd-primary); }
+.bip-date-range:focus-within,.bip-date-range.bip-date-open { box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--yd-primary) 24%,transparent); }
+
+/* The picker selection marker stays red as in the supplied reference. */
+.wb-personalThemeGrid { gap:9px 3px; }
+.wb-personalThemeOption { gap:4px; font-size:11px; line-height:14px; }
+.wb-personalThemeSwatch { position:relative; width:26px; height:26px; overflow:hidden; border:1px solid #d4dae2; border-radius:5px; }
+.wb-personalThemeOption[aria-checked="true"] .wb-personalThemeSwatch { border:2px solid #e60012; }
+.wb-personalThemeOption[aria-checked="true"] .wb-personalThemeSwatch::after {
+  content:""; position:absolute; top:-1px; right:-1px; width:13px; height:13px;
+  background:#e60012; clip-path:polygon(0 0,100% 0,100% 100%);
+}
+.wb-personalThemeCheck { position:absolute; top:-2px; right:0; z-index:1; color:#fff; font:700 9px/13px system-ui; text-shadow:none; }
+
+/* The flowchart viewer is nested inside the approval iframe. */
+.view-button[aria-pressed="true"] { background:var(--yd-selected); color:var(--yd-primary); }
+/* Filled buttons change only their fill on hover; retain text/icon color and button geometry. */
+.bip-button:is(.bip-primary,.bip-secondary,.bip-dark,.bip-confirm-cancel,.bip-query-submit):hover,
+.yd-button:is(.yd-primary,.yd-secondary):hover,
+.bip-scheme-save-modal footer :is(.yd-primary,.yd-secondary):hover,
+.bip-pop-buttons :is(.bip-pop-cancel,.bip-pop-apply):hover,
+.bip-create-split > .bip-button:hover,.bip-create-split > .bip-dropdown > .bip-button:hover,
+.bip-native-row-controls:not([data-folded="true"]) .bip-native-row-button:hover,
+.approval-primary:hover,.wb-native-primary:hover { border-color:transparent; }
+.bip-button.bip-primary:hover,.bip-create-split > .bip-button:hover,.bip-create-split > .bip-dropdown > .bip-button:hover,
+.yd-button.yd-primary:hover,.bip-scheme-save-modal footer .yd-primary:hover,
+.bip-pop-buttons .bip-pop-apply:hover,.approval-primary:hover,.wb-native-primary:hover { background:var(--yd-primary-hover); color:#fff; }
+.bip-button:is(.bip-secondary,.bip-confirm-cancel):hover,.bip-pop-buttons .bip-pop-cancel:hover { background:#cbd1d8; color:var(--yd-control-text); }
+.yd-button.yd-secondary:hover,.bip-scheme-save-modal footer .yd-secondary:hover { background:#cbd1d8; color:var(--yd-secondary); }
+.bip-button.bip-dark:hover { background:var(--yd-row-action-hover); border-color:var(--yd-row-action-hover); color:var(--yd-inverse); }
+.bip-detail-footer .bip-button.bip-primary:not(:disabled):hover { background:var(--yd-control-primary-hover); border-color:var(--yd-control-primary-hover); color:var(--yd-inverse); }
+.bip-detail-footer .bip-button.bip-secondary:not(:disabled):hover { background:var(--yd-button-secondary-hover); border-color:var(--yd-button-secondary-hover); color:var(--yd-control-text); }
+.bip-button.bip-query-submit:hover { background:var(--yd-control-text-hover); color:#fff; }
+.bip-filter-only { border:0; }
+.bip-filter-only:hover { background:var(--yd-control-text-hover); color:#fff; }
+.bip-primary-group .bip-button:hover { background:var(--yd-control-primary-hover); border-color:transparent; color:#fff; }
+
+/* 列设置是 source-list.js 挂在表格外层的绝对定位按钮（right:18px，z-index:20），右对齐的
+   操作表头标签正好落在它的 footprint 里；在表头单元格里预留其宽度，按钮与固定列几何不变。 */
+[data-template="StandardListTinperTemplate"] .bip-table th[data-operation] { padding-right:44px; }

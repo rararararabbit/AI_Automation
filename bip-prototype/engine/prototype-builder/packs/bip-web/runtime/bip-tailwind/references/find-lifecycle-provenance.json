@@ -1,0 +1,37 @@
+{
+  "baselineArchiveSha256": "391b7ca6919a8dbb1f7de21234a9f8fe80e1f7d0a248b0d04c20fe14a281efec",
+  "react": "18.3.1（原 PC 入口锁定版本）",
+  "files": {
+    "@tinper/next-ui/es/wui-table/src/lib/singleFind.js": "53237cdbfad27634e82afb8c5fdef1fcd28f52fcf1eee7e6c0d051094c17ae99",
+    "@tinper/next-ui/es/wui-table/src/stickyTable/StickyRows.js": "c67c471c02a93cb101de5d9d0a0800220b9072c7b1483f1a522d4a82aaed4f85",
+    "@tinper/next-ui/es/wui-table/src/stickyTable/StickyTable.js": "bc125c2d4982a2bdf99ffb8e184095ae53814bf5eb0c57ec1bfc9bdf2870d813",
+    "@tinper/next-ui/lib/wui-table/src/Index.css": "fcf0d2e3cd45b3cfcea939ef6295488b52fe062dfb76d0180a70ae75b0fe5083",
+    "@tinper/next-ui/lib/wui-core/index.css": "43e7ae94a1c5e528a7eea717845678b3e92d560c5d2679ba45da4d0daec137bc",
+    "@tinper/next-ui/lib/wui-core/iconfont.css": "07712b0bd906536953ad45321adb869adf3b4f9dd1030b6d491278c23bb83b44",
+    "src/generated/StandardListTinperTemplate/index.jsx": "c824f990c0610abdac10552e2767aaeb40066841b005b2a804b35db844860628",
+    "rc-trigger/es/index.js": "e6db36d74247a12cf944191a08950115eab2cb40a45ff203e19941961761eb23",
+    "@tinper/next-ui/es/wui-popover/src/index.js": "a85c7b64f4c644c269e7d0180ab08666be77dc791a0af9a51370207a122db774",
+    "@tinper/next-ui/es/wui-tooltip/src/index.js": "49fc074ef6ca7a3b4157f870d9b7ce432b644821035d7361b396d6a5c73dbf3e"
+  },
+  "scope": "原 singleFind 类在隔离 React 数据链中的输入、弹层、查询、翻项和自动重查状态；原行标记表达式和默认色值声明；候选方案菜单/编辑器对外层数据刷新的事件绑定。",
+  "method": "原依赖 tgz 先校验锁文件完整性。React 数据链末端为 props 收集器，选择与叶组件为测试适配器，未运行浏览器或完整原页面。",
+  "verified": [
+    "按列保留输入、关闭/重开与全局匹配位置",
+    "换列前后的提交状态",
+    "自动重查无结果时保留旧 currentKey/currentIndex 且不提示",
+    "筛选重查、原数组内排序不重查",
+    "所有匹配与当前匹配的原行标记表达式",
+    "原 CSS 默认定位背景/图标色与字形",
+    "移除候选额外 scrollIntoView 请求",
+    "方案菜单开关及编辑器开关刷新绑定",
+    "旧弹层延迟关闭事件不能覆盖新弹层状态",
+    "同图标再次点击按原 rc-trigger 回调关闭，保留输入和匹配"
+  ],
+  "limitations": [
+    "未验证原 React 完整页面和全部高阶组件组合",
+    "CSS 只对照默认声明，未验证计算样式、字体和像素",
+    "物理滚动、焦点、原生弹层任务时序与多个浮层联动仍待浏览器验证",
+    "表格/卡片切换及其它父状态引起的生命周期未完整对齐",
+    "拖拽、其它 PC 模板、移动视口及完整保存链仍待验收"
+  ]
+}

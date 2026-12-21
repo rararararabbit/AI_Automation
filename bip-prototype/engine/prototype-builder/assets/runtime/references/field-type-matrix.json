@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "source": {
+    "pc": "scripts/requirement-plan.mjs#PC_FIELD_TYPES",
+    "mobile": "scripts/requirement-plan.mjs#MOBILE_FIELD_TYPES",
+    "columns": "bip-tailwind/scripts/business-instance.mjs#COLUMN_TYPES"
+  },
+  "fields": {
+    "text": {
+      "pc": "text",
+      "mobile": "text"
+    },
+    "number": {
+      "pc": "number",
+      "mobile": "number"
+    },
+    "money": {
+      "pc": "money",
+      "mobile": "number"
+    },
+    "date": {
+      "pc": "date",
+      "mobile": "datetime"
+    },
+    "textarea": {
+      "pc": "textarea",
+      "mobile": "textarea"
+    },
+    "select": {
+      "pc": "select",
+      "mobile": "picker"
+    },
+    "switch": {
+      "pc": null,
+      "mobile": "switch"
+    },
+    "checkbox": {
+      "pc": "checkbox",
+      "mobile": "checkbox"
+    },
+    "radio": {
+      "pc": null,
+      "mobile": "radio"
+    },
+    "selector": {
+      "pc": null,
+      "mobile": "selector"
+    },
+    "datetime": {
+      "pc": null,
+      "mobile": "datetime"
+    }
+  },
+  "columns": [
+    "text",
+    "number",
+    "money",
+    "date",
+    "link",
+    "status",
+    "attachment",
+    "image",
+    "checkbox"
+  ],
+  "planDeclarableColumnDisplays": [
+    "status",
+    "link"
+  ],
+  "notes": [
+    "pc 为 null 表示该类型只在移动端可用，PC 规划声明它会被物化拒绝。",
+    "columns 中 attachment/image 由模板内部数据产生，规划层不可声明；field display 只接受 status/link。",
+    "status 列的着色通过列上的 statusColors 声明，取值限于 .bip-state-tag 实际样式化的 blue/success/warning。",
+    "新参照及日期时间使用明确 control/reference/temporal 配置；不通过字段名称猜测树/表格或单多选。纯时间、月份与范围不借用旧 datetime 类型混装。",
+    "PC checkbox 是单值布尔字段；表头和标准业务弹窗复用原勾选组件，保存 true/false，列表只读显示是/否。false 为合法值，不要求枚举候选，不支持明细可编辑 checkbox。"
+  ],
+  "controls": {
+    "reference": {
+      "storageTypes": [
+        "text",
+        "select"
+      ],
+      "kinds": [
+        "list",
+        "tree",
+        "table"
+      ],
+      "pc": "documentReference",
+      "mobile": "picker + reference",
+      "singleValue": "stable ID string",
+      "multipleValue": "stable ID string[]",
+      "treeOptions": "nested children; global unique value",
+      "treeSelection": "checkStrictly controls propagation; checkedStrategy child/parent/all only compresses non-strict output"
+    },
+    "temporal": {
+      "storageTypes": [
+        "text"
+      ],
+      "kinds": [
+        "date",
+        "month",
+        "time",
+        "datetime"
+      ],
+      "pc": "documentTemporal",
+      "mobile": "datetime + temporal",
+      "rangeValue": "[] or [start,end] in ascending order",
+      "formats": {
+        "date": "YYYY-MM-DD",
+        "month": "YYYY-MM",
+        "time": "HH:mm or HH:mm:ss",
+        "datetime": "YYYY-MM-DD HH:mm or YYYY-MM-DD HH:mm:ss"
+      }
+    }
+  }
+}

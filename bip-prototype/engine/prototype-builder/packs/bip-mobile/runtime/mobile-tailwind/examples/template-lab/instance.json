@@ -1,0 +1,1049 @@
+{
+  "version": 1,
+  "name": "template-lab-mobile",
+  "review": "review.json",
+  "entry": "list-card",
+  "shell": false,
+  "datasets": {
+    "orders": [
+      {
+        "id": "bill-001",
+        "OrderNo": "CSD987654321098",
+        "billNo": "CSD987654321098",
+        "customer": "卓越信息科技",
+        "billDate": "2025-08-22",
+        "tradeType": "期权交易",
+        "billStatus": "开立",
+        "shippingStatus": "待发货",
+        "attachmentCount": 5,
+        "materialCode": "0101000002",
+        "materialName": "主控板套件",
+        "amount": 600.5,
+        "VenderName": "1",
+        "PurchaserGroup": "1",
+        "PurchaserName": "1",
+        "PurchaserPhone": "13800000001",
+        "Remark": "规格：A1 / 数量：120",
+        "CreateTime": "2025-08-22 09:30:00",
+        "status": "开立",
+        "statusTone": "start",
+        "sceneTags": [
+          "待发货",
+          "附件5"
+        ]
+      },
+      {
+        "id": "bill-002",
+        "OrderNo": "CSD567890123456",
+        "billNo": "CSD567890123456",
+        "customer": "金科地产集团有限公司",
+        "billDate": "2025-08-29",
+        "tradeType": "期权交易",
+        "billStatus": "审批中",
+        "shippingStatus": "待发货",
+        "attachmentCount": 5,
+        "materialCode": "0101000003",
+        "materialName": "智能仪表",
+        "amount": 300.75,
+        "VenderName": "2",
+        "PurchaserGroup": "2",
+        "PurchaserName": "2",
+        "PurchaserPhone": "13800000002",
+        "Remark": "规格：B2 / 数量：56",
+        "CreateTime": "2025-08-29 14:15:00",
+        "status": "审批中",
+        "statusTone": "warning",
+        "sceneTags": [
+          "待发货",
+          "附件5"
+        ]
+      },
+      {
+        "id": "bill-003",
+        "OrderNo": "CSD765432109876",
+        "billNo": "CSD765432109876",
+        "customer": "宏图国际集团有限公司",
+        "billDate": "2025-08-28",
+        "tradeType": "外汇交易",
+        "billStatus": "开立",
+        "shippingStatus": "待发货",
+        "attachmentCount": 5,
+        "materialCode": "0101000004",
+        "materialName": "工业摄像头",
+        "amount": 300.75,
+        "VenderName": "3",
+        "PurchaserGroup": "3",
+        "PurchaserName": "3",
+        "PurchaserPhone": "13800000003",
+        "Remark": "规格：C3 / 数量：88",
+        "CreateTime": "2025-08-28 16:45:00",
+        "status": "开立",
+        "statusTone": "start",
+        "sceneTags": [
+          "待发货",
+          "附件5"
+        ]
+      },
+      {
+        "id": "bill-004",
+        "OrderNo": "CSD123456789012",
+        "billNo": "CSD123456789012",
+        "customer": "蓝天能源集团",
+        "billDate": "2025-08-21",
+        "tradeType": "期货交易",
+        "billStatus": "开立",
+        "shippingStatus": "待发货",
+        "attachmentCount": 3,
+        "materialCode": "0101000005",
+        "materialName": "温控模组",
+        "amount": 100,
+        "VenderName": "4",
+        "PurchaserGroup": "1",
+        "PurchaserName": "4",
+        "PurchaserPhone": "13800000004",
+        "Remark": "规格：D4 / 数量：24",
+        "CreateTime": "2025-08-21 10:10:00",
+        "status": "开立",
+        "statusTone": "start",
+        "sceneTags": [
+          "待发货",
+          "附件3"
+        ]
+      },
+      {
+        "id": "bill-005",
+        "OrderNo": "CSD876543210987",
+        "billNo": "CSD876543210987",
+        "customer": "宏图国际集团有限公司",
+        "billDate": "2025-08-25",
+        "tradeType": "股票交易",
+        "billStatus": "审批中",
+        "shippingStatus": "待发货",
+        "attachmentCount": 5,
+        "materialCode": "0101000012",
+        "materialName": "边缘网关",
+        "amount": 700,
+        "VenderName": "3",
+        "PurchaserGroup": "2",
+        "PurchaserName": "2",
+        "PurchaserPhone": "13800000005",
+        "Remark": "规格：E8 / 数量：45",
+        "CreateTime": "2025-08-25 11:05:00",
+        "status": "审批中",
+        "statusTone": "warning",
+        "sceneTags": [
+          "待发货",
+          "附件5"
+        ]
+      },
+      {
+        "id": "bill-006",
+        "OrderNo": "CSD123456789013",
+        "billNo": "CSD123456789013",
+        "customer": "创新电子科技",
+        "billDate": "2025-08-22",
+        "tradeType": "股票交易",
+        "billStatus": "开立",
+        "shippingStatus": "待发货",
+        "attachmentCount": 5,
+        "materialCode": "0201000002",
+        "materialName": "工业路由器",
+        "amount": 400,
+        "VenderName": "1",
+        "PurchaserGroup": "3",
+        "PurchaserName": "1",
+        "PurchaserPhone": "13800000006",
+        "Remark": "规格：F6 / 数量：73",
+        "CreateTime": "2025-08-22 15:20:00",
+        "status": "开立",
+        "statusTone": "start",
+        "sceneTags": [
+          "待发货",
+          "附件5"
+        ]
+      },
+      {
+        "id": "bill-007",
+        "OrderNo": "CSD876543210988",
+        "billNo": "CSD876543210988",
+        "customer": "智慧星科技有限公司",
+        "billDate": "2025-08-30",
+        "tradeType": "普通交易",
+        "billStatus": "审批中",
+        "shippingStatus": "待发货",
+        "attachmentCount": 5,
+        "materialCode": "0101000006",
+        "materialName": "采集终端",
+        "amount": 800.25,
+        "VenderName": "2",
+        "PurchaserGroup": "4",
+        "PurchaserName": "3",
+        "PurchaserPhone": "13800000007",
+        "Remark": "规格：G9 / 数量：18",
+        "CreateTime": "2025-08-30 08:45:00",
+        "status": "审批中",
+        "statusTone": "warning",
+        "sceneTags": [
+          "待发货",
+          "附件5"
+        ]
+      },
+      {
+        "id": "bill-008",
+        "OrderNo": "CSD876543210989",
+        "billNo": "CSD876543210989",
+        "customer": "卓越信息科技",
+        "billDate": "2025-08-26",
+        "tradeType": "股票交易",
+        "billStatus": "开立",
+        "shippingStatus": "已完成",
+        "attachmentCount": 5,
+        "materialCode": "0101000008",
+        "materialName": "交换机组件",
+        "amount": 300.75,
+        "VenderName": "1",
+        "PurchaserGroup": "1",
+        "PurchaserName": "1",
+        "PurchaserPhone": "13800000008",
+        "Remark": "规格：H5 / 数量：52",
+        "CreateTime": "2025-08-26 17:30:00",
+        "status": "开立",
+        "statusTone": "start",
+        "sceneTags": [
+          "已完成",
+          "附件5"
+        ]
+      },
+      {
+        "id": "bill-009",
+        "OrderNo": "CSD987654321099",
+        "billNo": "CSD987654321099",
+        "customer": "智慧星科技有限公司",
+        "billDate": "2025-08-22",
+        "tradeType": "贵金属交易",
+        "billStatus": "已审核",
+        "shippingStatus": "已完成",
+        "attachmentCount": 4,
+        "materialCode": "0101000009",
+        "materialName": "工业控制器",
+        "amount": 800.25,
+        "VenderName": "2",
+        "PurchaserGroup": "3",
+        "PurchaserName": "3",
+        "PurchaserPhone": "13800000009",
+        "Remark": "规格：K1 / 数量：90",
+        "CreateTime": "2025-08-22 18:00:00",
+        "status": "已审核",
+        "statusTone": "success",
+        "sceneTags": [
+          "已完成",
+          "附件4"
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "key": "list-card",
+      "reviewPage": "list-card",
+      "mode": "mobile-list-card",
+      "title": "标准列表模板",
+      "dataset": "orders",
+      "detailPage": "detail-edit",
+      "actions": [
+        "edit",
+        "copy"
+      ],
+      "listFields": [
+        {
+          "key": "billNo",
+          "label": "编码"
+        },
+        {
+          "key": "billDate",
+          "label": "单据时间"
+        },
+        {
+          "key": "tradeType",
+          "label": "交易类型"
+        },
+        {
+          "key": "shippingStatus",
+          "label": "发货状态"
+        },
+        {
+          "key": "attachmentCount",
+          "label": "附件",
+          "suffix": "个"
+        }
+      ],
+      "searchPlaceholder": "搜索编码、客户、交易类型"
+    },
+    {
+      "key": "detail-edit",
+      "reviewPage": "detail-edit",
+      "mode": "mobile-detail-edit",
+      "title": "标准详情编辑态示例",
+      "browseTitle": "采购订单详情",
+      "copyTitle": "复制采购订单",
+      "dataset": "orders",
+      "listPage": "list-card",
+      "fields": [
+        {
+          "key": "BeyondBudget",
+          "label": "超预算",
+          "type": "number",
+          "more": true
+        },
+        {
+          "key": "PurchaseOrg",
+          "label": "采购组织",
+          "type": "picker",
+          "options": [
+            {
+              "value": "factory",
+              "text": "云智科技生产工厂"
+            }
+          ],
+          "required": true,
+          "default": "factory"
+        },
+        {
+          "key": "TestEmployee",
+          "label": "测试添加员工2",
+          "type": "picker",
+          "options": [],
+          "more": true
+        },
+        {
+          "key": "ReferenceOrder",
+          "label": "参照采购订单",
+          "type": "text",
+          "readonly": true,
+          "default": "--",
+          "more": true
+        },
+        {
+          "key": "Education",
+          "label": "学历参照多选",
+          "type": "picker",
+          "options": [],
+          "more": true,
+          "multiple": true
+        },
+        {
+          "key": "Urgent",
+          "label": "是否加急",
+          "type": "selector",
+          "default": [
+            "no"
+          ],
+          "options": [
+            {
+              "value": "yes",
+              "text": "是"
+            },
+            {
+              "value": "no",
+              "text": "否"
+            }
+          ],
+          "more": true
+        },
+        {
+          "key": "Shift",
+          "label": "班别",
+          "type": "picker",
+          "options": [],
+          "more": true
+        },
+        {
+          "key": "LinkAddress",
+          "label": "超链接111",
+          "type": "text",
+          "placeholder": "请填写链接地址",
+          "group": "hyperlink",
+          "linkPart": "address",
+          "more": true
+        },
+        {
+          "key": "LinkText",
+          "label": "链接文本",
+          "type": "text",
+          "placeholder": "请填写链接文本",
+          "group": "hyperlink",
+          "linkPart": "text",
+          "more": true
+        },
+        {
+          "key": "InboundStatus",
+          "label": "整单入库状态特征",
+          "type": "text",
+          "more": true
+        },
+        {
+          "key": "InboundQuantity",
+          "label": "特征整单入库数量",
+          "type": "number",
+          "more": true
+        },
+        {
+          "key": "HrDirector",
+          "label": "HR总监(F特征)",
+          "type": "picker",
+          "options": [],
+          "more": true
+        },
+        {
+          "key": "DepartmentRegion",
+          "label": "分管部门区域（F特征）",
+          "type": "picker",
+          "options": [],
+          "more": true
+        },
+        {
+          "key": "PurchaseMode",
+          "label": "采购模式",
+          "type": "radio",
+          "options": [],
+          "more": true
+        },
+        {
+          "key": "DefaultZero",
+          "label": "特征默认带0",
+          "type": "number",
+          "more": true
+        },
+        {
+          "key": "CustomYuby",
+          "label": "yuby250319",
+          "type": "text",
+          "more": true
+        },
+        {
+          "key": "OrderNo",
+          "label": "订单编号",
+          "type": "text",
+          "required": true,
+          "default": "1002261117000001",
+          "previewSequence": true
+        },
+        {
+          "key": "VenderName",
+          "label": "供货供应商",
+          "type": "picker",
+          "options": [
+            {
+              "value": "20230807001",
+              "text": "用友网络科技有限公司北京分公司",
+              "code": "20230807001",
+              "alias": "--"
+            },
+            {
+              "value": "0002000037",
+              "text": "三星（中国）半导体有限公司",
+              "code": "0002000037",
+              "alias": "ZGSYDQSYHGYXGS"
+            },
+            {
+              "value": "10000017",
+              "text": "深圳电子配件有限公司",
+              "code": "10000017",
+              "alias": "SZDZPJYXGS"
+            },
+            {
+              "value": "10000019",
+              "text": "江苏无锡前锋配件厂",
+              "code": "10000019",
+              "alias": "JSWXQFPJC"
+            },
+            {
+              "value": "0002000014",
+              "text": "北京智慧服务公司",
+              "code": "0002000014",
+              "alias": "BJZHFWGS"
+            },
+            {
+              "value": "002001081",
+              "text": "杭州虾仁科技有限公司",
+              "code": "002001081",
+              "alias": "HZXRKJYXGS"
+            },
+            {
+              "value": "0002000043",
+              "text": "林州海之鸿建筑工程有限公司",
+              "code": "0002000043",
+              "alias": "LZHZHJZGCYXGS"
+            },
+            {
+              "value": "001280245",
+              "text": "云智科技电子商务有限公司",
+              "code": "001280245",
+              "alias": "--"
+            },
+            {
+              "value": "0002000082",
+              "text": "云南城投",
+              "code": "0002000082",
+              "alias": "YNCT"
+            },
+            {
+              "value": "0002000085",
+              "text": "联想（北京）有限公司",
+              "code": "0002000085",
+              "alias": "LX（BJ）YXGS"
+            },
+            {
+              "value": "0001000056",
+              "text": "苏州工厂委外",
+              "code": "0001000056",
+              "alias": "SZGCWW"
+            },
+            {
+              "value": "0002000076",
+              "text": "散户",
+              "code": "0002000076",
+              "alias": "SH"
+            },
+            {
+              "value": "0010000012",
+              "text": "LOLN",
+              "code": "0010000012",
+              "alias": "LOLN"
+            },
+            {
+              "value": "0010000013",
+              "text": "LOLN",
+              "code": "0010000013",
+              "alias": "LOLN"
+            },
+            {
+              "value": "0001000064",
+              "text": "云达科技有限公司",
+              "code": "0001000064",
+              "alias": "YDKJYXGS"
+            },
+            {
+              "value": "10000012",
+              "text": "利屏科技（BIP)",
+              "code": "10000012",
+              "alias": "LPKJ（BIP)"
+            },
+            {
+              "value": "10000014",
+              "text": "明基中国北京分工司",
+              "code": "10000014",
+              "alias": "--"
+            },
+            {
+              "value": "GYS20220609001",
+              "text": "天沅科技",
+              "code": "GYS20220609001",
+              "alias": "TYKJ"
+            },
+            {
+              "value": "10000015",
+              "text": "北京讯宜创新电子有限公司",
+              "code": "10000015",
+              "alias": "--"
+            },
+            {
+              "value": "10000025",
+              "text": "北方桥梁集团",
+              "code": "10000025",
+              "alias": "--"
+            },
+            {
+              "value": "0001000008",
+              "text": "河南创伟智云农林科技有限公司",
+              "code": "0001000008",
+              "alias": "YZKJXSGS"
+            },
+            {
+              "value": "3423001136",
+              "text": "江铃供应商01",
+              "code": "3423001136",
+              "alias": "JLGYS01"
+            },
+            {
+              "value": "3423001138",
+              "text": "江铃供应商02",
+              "code": "3423001138",
+              "alias": "JLGYS02"
+            },
+            {
+              "value": "002001657",
+              "text": "四维",
+              "code": "002001657",
+              "alias": "SW"
+            },
+            {
+              "value": "0001000066",
+              "text": "云智科技销售公司1",
+              "code": "0001000066",
+              "alias": "YZKJXSGS1"
+            },
+            {
+              "value": "qiye000447",
+              "text": "新疆中农利邦农业发展有限公司",
+              "code": "qiye000447",
+              "alias": "XJZNLBNYFZYXGS"
+            },
+            {
+              "value": "1000",
+              "text": "云智科技股份有限公司",
+              "code": "1000",
+              "alias": "YZKJGFYXGS"
+            },
+            {
+              "value": "0010000003",
+              "text": "用友网络科技股份有限公司",
+              "code": "0010000003",
+              "alias": "YYWLKJGFYXGS"
+            },
+            {
+              "value": "0001000028",
+              "text": "云智化工",
+              "code": "0001000028",
+              "alias": "YZHG"
+            },
+            {
+              "value": "0002000022",
+              "text": "中芯国际集成电路制造（北京）有限公司",
+              "code": "0002000022",
+              "alias": "ZXGJ"
+            },
+            {
+              "value": "0002000031",
+              "text": "DD科二供应商",
+              "code": "0002000031",
+              "alias": "DDKEGYS"
+            },
+            {
+              "value": "0002000032",
+              "text": "DD科三公司",
+              "code": "0002000032",
+              "alias": "DDKSGS"
+            },
+            {
+              "value": "0002000052",
+              "text": "威盛电子股份有限公司（BIP)-II",
+              "code": "0002000052",
+              "alias": "WSDZGFYXGS（BIP)-II"
+            },
+            {
+              "value": "0002000074",
+              "text": "北京俊元东方商贸公司",
+              "code": "0002000074",
+              "alias": "BJJYDFSMGS"
+            },
+            {
+              "value": "0000000003",
+              "text": "云领演示供应商",
+              "code": "0000000003",
+              "alias": "--"
+            },
+            {
+              "value": "0002000093",
+              "text": "核心一测试供应商10001",
+              "code": "0002000093",
+              "alias": "--"
+            },
+            {
+              "value": "002000769",
+              "text": "涿州郑采科技有限公司",
+              "code": "002000769",
+              "alias": "ZCGS"
+            },
+            {
+              "value": "10000008",
+              "text": "威盛电子股份有限公司（BIP)",
+              "code": "10000008",
+              "alias": "WSDZGFYXGS（BIP)"
+            },
+            {
+              "value": "10000024",
+              "text": "北京模具八厂",
+              "code": "10000024",
+              "alias": "--"
+            },
+            {
+              "value": "0002000041",
+              "text": "中国国机重工集团有限公司",
+              "code": "0002000041",
+              "alias": "ZGGJZGJTYXGS"
+            },
+            {
+              "value": "1",
+              "text": "达利园",
+              "hidden": true
+            },
+            {
+              "value": "2",
+              "text": "蒙牛乳业",
+              "hidden": true
+            },
+            {
+              "value": "3",
+              "text": "比亚迪汽车",
+              "hidden": true
+            },
+            {
+              "value": "4",
+              "text": "小牛电动车",
+              "hidden": true
+            }
+          ],
+          "required": true,
+          "codeLabel": "供应商编码",
+          "nameLabel": "供应商名称"
+        },
+        {
+          "key": "CreateTime",
+          "label": "单据日期",
+          "type": "datetime",
+          "required": true,
+          "dateMode": "day"
+        }
+      ],
+      "requiredOnly": {
+        "default": false
+      },
+      "collections": [
+        {
+          "key": "PurchaseLines",
+          "label": "采购明细",
+          "rowKey": "id",
+          "editable": true,
+          "fields": [
+            {
+              "key": "material",
+              "label": "物料名称",
+              "type": "text"
+            },
+            {
+              "key": "price",
+              "label": "含税单价",
+              "type": "number"
+            },
+            {
+              "key": "quantity",
+              "label": "数量",
+              "type": "number",
+              "stepper": true,
+              "precision": 4
+            },
+            {
+              "key": "purchaseQuantity",
+              "label": "采购数量",
+              "type": "number",
+              "stepper": true,
+              "precision": 4
+            },
+            {
+              "key": "amount",
+              "label": "含税金额",
+              "type": "number",
+              "hidden": true
+            }
+          ],
+          "total": {
+            "key": "amount",
+            "label": "含税金额合计",
+            "precision": 8
+          },
+          "materials": [
+            {
+              "name": "生石灰粉(优质优价勿动)",
+              "code": "04202600400078",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "生石灰粉(优质优价勿动)",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "大模型插件",
+              "code": "03202600000001",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "大模型插件",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "生石灰-1",
+              "code": "00202600000036",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "生石灰-1",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "生石灰",
+              "code": "00202600000035",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "生石灰",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "qy选配",
+              "code": "00202600000033",
+              "spec": "qy-xp-cp",
+              "model": "qy-xp-cp",
+              "record": {
+                "material": "qy选配",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "小面包",
+              "code": "00202600000032",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "小面包",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "乌龙茶",
+              "code": "00202600000031",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "乌龙茶",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "绿茶",
+              "code": "00202600000030",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "绿茶",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "免费维保",
+              "code": "08202600000001",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "免费维保",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "临时测试",
+              "code": "00202600000008",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "临时测试",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "弓形午睡两用电脑椅",
+              "code": "00202600000007",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "弓形午睡两用电脑椅",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "复印纸A4/70g",
+              "code": "00202600000006",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "复印纸A4/70g",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "树脂原料",
+              "code": "00202600000003",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "树脂原料",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "晶圆WF1",
+              "code": "10202600000002",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "晶圆WF1",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "晶圆WF",
+              "code": "10202600000001",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "晶圆WF",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "拿铁",
+              "code": "nc000004",
+              "spec": "中",
+              "model": "",
+              "image": "../../assets/img/detail-edit/material-latte.jpg",
+              "record": {
+                "material": "拿铁",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "测试工作号",
+              "code": "000080000025",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "测试工作号",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "增白剂A",
+              "code": "000080000024",
+              "spec": "",
+              "model": "",
+              "record": {
+                "material": "增白剂A",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "插拔式通用电磁中间继电器",
+              "code": "000061000003",
+              "spec": "8 脚 2NO+2NC 四开四闭，DC24V 线圈，带指示灯，触点≥10A，配标准 8 脚插拔底座",
+              "model": "1",
+              "record": {
+                "material": "插拔式通用电磁中间继电器",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            },
+            {
+              "name": "插拔式通用电磁中间继电器配件",
+              "code": "000061000002",
+              "spec": "8 脚 2NO+2NC 两开两闭，DC24V 线圈，带指示灯，触点≥10A，配标准 8 脚插拔底座",
+              "model": "",
+              "record": {
+                "material": "插拔式通用电磁中间继电器配件",
+                "price": "",
+                "quantity": 0,
+                "purchaseQuantity": 0,
+                "amount": 0
+              }
+            }
+          ]
+        },
+        {
+          "key": "PaymentPlans",
+          "label": "付款计划",
+          "rowKey": "id",
+          "collapsed": true,
+          "fields": [
+            {
+              "key": "amount",
+              "label": "付款金额",
+              "type": "number"
+            }
+          ]
+        },
+        {
+          "key": "PaymentExecutions",
+          "label": "付款执行明细",
+          "rowKey": "id",
+          "collapsed": true,
+          "fields": [
+            {
+              "key": "amount",
+              "label": "付款金额",
+              "type": "number"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "previewTheme": "light"
+}

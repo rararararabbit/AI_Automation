@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>原型构建师 · 流程图、架构图与页面导航</title>
+  <style>body{max-width:900px;margin:32px auto;padding:0 20px;color:#202936;font:15px/1.8 system-ui,-apple-system,"PingFang SC",sans-serif}h1{font-size:26px}h2{margin-top:32px;border-top:1px solid #ddd;padding-top:20px}code,pre{background:#f5f7fa;border-radius:6px}code{padding:2px 5px}pre{padding:14px;overflow:auto}a{color:#255eb4}.note{padding:12px 16px;background:#fff7e6;border-left:4px solid #f5a623}</style>
+</head>
+<body>
+  <h1>原型构建师 · 流程图、架构图与真实页面导航</h1>
+  <p>用户可以用自然语言生成和修改 draw.io 图稿，人工继续编辑，并在交付入口点击图节点打开真实生成页面、对应工作台页签与快捷应用。</p>
+  <div class="note">制图是按需能力。选择生成可点击流程图时，需先准备本机编辑器和锁定制图运行环境；缺少时会明确报告导航未交付。选择不生成流程图的普通页面不依赖该环境。图中文字不会自动成为需求原文。</div>
+  <h2>工作流程</h2>
+  <ol><li>运行 doctor 检查固定 MCP 运行环境与编辑器地址。</li><li>由 Agent 生成图稿，用户在画布调整，显式保存检查点。</li><li>按固定图稿版本导出带节点标识的安全图形。</li><li>页面生产完成后，从同一页面登记源写入页面 key、页签标题和快捷应用目标。</li><li>生成离线导航入口并实际点击验收；需求、页面映射或模板基线变化时图稿会标为 stale，必须重生成或明确跳过。</li></ol>
+  <h2>环境检查</h2>
+  <pre><code>node scripts/diagram.mjs doctor --project "/项目目录" --runtime "/固定制图运行目录" --drawio-base-url "&lt;企业或本地编辑器地址&gt;"</code></pre>
+  <h2>支持范围</h2>
+  <p>支持流程图、架构图、多页编辑、保存重开、页面级关联、一对多选择、离线节点点击、工作台页签/快捷应用导航和文字节点目录。字段、记录、线上系统链接和业务动作执行不由图稿自动推断。</p>
+  <p><a href="/root/workflows/diagram.md">制图工作流</a> · <a href="/root/references/diagram-integration.md">集成边界</a> · <a href="../template-lab.html">返回模板实验室帮助</a></p>
+</body>
+</html>

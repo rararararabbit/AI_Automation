@@ -1,0 +1,13 @@
+/* Small source-compatible controls for the authored approval component; no framework stylesheet. */
+html, body { height:100%; }
+[hidden] { display:none!important; }
+.approval-button { display:inline-block; border:1px solid #bbb; padding:0 12px; border-radius:4px; color:#505766; background:#fff; font:inherit; cursor:pointer; white-space:nowrap; }
+.approval-button > span { white-space:nowrap; }
+.approval-button:hover { border-color:#8f949e; background:#f3f5f9; }
+.approval-primary { border-color:var(--yd-primary); background:var(--yd-primary); color:#fff; font-weight:400; }
+.approval-primary:hover { border-color:var(--yd-primary-hover); background:var(--yd-primary-hover); }
+.approval-tooltip { position:fixed; z-index:1900; padding:5px 8px; border-radius:4px; background:#111; color:white; font:12px/18px system-ui; pointer-events:none; }
+.approval-close-glyph { font:16px/16px bip-icons; }
+dialog.smart-audit-modal { width:397px; border:0; padding:0; border-radius:4px; background:white; }
+dialog.smart-audit-modal::backdrop { background:rgba(0,0,0,.35); }
+.footer { cursor:pointer; padding:0; }

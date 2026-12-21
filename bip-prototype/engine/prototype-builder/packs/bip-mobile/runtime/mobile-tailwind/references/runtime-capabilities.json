@@ -1,0 +1,289 @@
+{
+  "version": 1,
+  "description": "运行支持按现有生成和事件实现登记；视觉证据只适用于其登记输入，样式类数量不代表运行能力。",
+  "modes": {
+    "mobile-list-card": {
+      "generation": true,
+      "behavior": true,
+      "actions": [
+        "search",
+        "sort",
+        "filter",
+        "browse",
+        "create",
+        "edit",
+        "copy",
+        "delete",
+        "return"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "evidence": [
+        "src/js/components/list-query.js",
+        "src/js/record-actions.js"
+      ]
+    },
+    "mobile-detail-edit": {
+      "generation": true,
+      "behavior": true,
+      "actions": [
+        "browse",
+        "create",
+        "edit",
+        "copy",
+        "cancel",
+        "save",
+        "save-next",
+        "return",
+        "expand",
+        "upload",
+        "required-only"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "evidence": [
+        "src/js/record-actions.js",
+        "src/js/app.js"
+      ]
+    },
+    "mobile-detail-browse": {
+      "generation": true,
+      "behavior": true,
+      "actions": [
+        "browse",
+        "return",
+        "expand",
+        "print"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "evidence": [
+        "templates/mobile-detail-browse/index.html",
+        "scripts/detail-browse.mjs",
+        "src/js/components/mobile-detail-browse.js",
+        "src/js/record-actions.js"
+      ],
+      "verification": "只读详情：静态字段、明细、展开、返回及本地打印；不提供编辑、保存、上传或后台审批。"
+    },
+    "mobile-detail-flow-browse": {
+      "generation": true,
+      "behavior": true,
+      "actions": [
+        "browse",
+        "return",
+        "expand",
+        "print"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "evidence": [
+        "templates/mobile-detail-browse/index.html",
+        "scripts/detail-browse.mjs",
+        "src/js/components/mobile-detail-browse.js",
+        "src/js/record-actions.js",
+        "templates/mobile-detail-flow-browse/index.html",
+        "src/css/detail-flow-browse.css",
+        "src/js/components/mobile-detail-flow-browse.js"
+      ],
+      "verification": "流式只读详情：连续分组、折叠、明细弹层、返回和本地打印；不提供生成页编辑或后台收款审批。"
+    },
+    "mobile-workbench": {
+      "generation": true,
+      "behavior": true,
+      "actions": [
+        "switch-tab",
+        "search",
+        "navigate"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "evidence": [
+        "workbench/index.html",
+        "workbench/workbench.js",
+        "workbench/workbench.css"
+      ]
+    },
+    "mobile-dashboard": {
+      "generation": true,
+      "behavior": true,
+      "actions": [
+        "browse",
+        "filter",
+        "drill"
+      ],
+      "variants": [
+        "standard"
+      ],
+      "evidence": [
+        "templates/mobile-dashboard/index.html",
+        "scripts/mobile-dashboard.mjs",
+        "src/js/components/mobile-dashboard.js"
+      ]
+    }
+  },
+  "fields": {
+    "text": {
+      "generation": true,
+      "behavior": true,
+      "group": "input",
+      "evidence": [
+        "templates/mobile-detail-edit/field-text.html",
+        "src/js/record-actions.js"
+      ]
+    },
+    "number": {
+      "generation": true,
+      "behavior": true,
+      "group": "input",
+      "evidence": [
+        "scripts/instance.mjs",
+        "src/js/record-actions.js"
+      ]
+    },
+    "textarea": {
+      "generation": true,
+      "behavior": true,
+      "group": "input",
+      "evidence": [
+        "templates/mobile-detail-edit/field-textarea.html",
+        "src/js/record-actions.js"
+      ]
+    },
+    "picker": {
+      "generation": true,
+      "behavior": true,
+      "group": "picker",
+      "evidence": [
+        "templates/mobile-detail-edit/field-picker.html",
+        "scripts/instance.mjs",
+        "src/js/app.js",
+        "src/js/components/reference.js",
+        "src/css/reference.css"
+      ],
+      "presentation": "Legacy native reference, or explicit pickerMode=wheel single-column string Picker adapter",
+      "verification": "Plain public select carries pickerMode=wheel; scalar field / draft column array; explicit reference, Radio.Control and Selector remain separate. Original visual acceptance is recorded separately; capability presence is not pixel parity."
+    },
+    "datetime": {
+      "generation": true,
+      "behavior": true,
+      "group": "datepicker",
+      "evidence": [
+        "templates/mobile-detail-edit/field-datetime.html",
+        "src/js/app.js"
+      ]
+    },
+    "switch": {
+      "generation": true,
+      "behavior": true,
+      "group": "switch",
+      "evidence": [
+        "templates/mobile-detail-edit/field-switch.html",
+        "src/js/app.js",
+        "src/js/record-actions.js"
+      ],
+      "verification": "record-actions.test.cjs: 布尔值/只读/显隐/保存回读；新业务整页视觉未签核"
+    },
+    "radio": {
+      "generation": true,
+      "behavior": true,
+      "group": "radio",
+      "presentation": "Radio.Control list",
+      "optionValues": "string",
+      "valueShapes": [
+        "scalar",
+        "array"
+      ],
+      "evidence": [
+        "templates/mobile-detail-edit/field-picker.html",
+        "scripts/instance.mjs",
+        "src/js/app.js",
+        "src/js/record-actions.js"
+      ],
+      "verification": "原 M05 重复选择清空、mandatorySelection、单元素数组与空数组回读；整页视觉未签核"
+    },
+    "checkbox": {
+      "generation": true,
+      "behavior": true,
+      "group": "checkbox",
+      "evidence": [
+        "templates/mobile-detail-edit/field-checkbox.html",
+        "src/js/app.js",
+        "src/js/record-actions.js"
+      ],
+      "verification": "原 M07 选中标记结构及布尔值、禁用、保存回读功能测试；整页视觉未签核"
+    },
+    "selector": {
+      "generation": true,
+      "behavior": true,
+      "group": "selector",
+      "multiple": false,
+      "valueShapes": [
+        "array"
+      ],
+      "evidence": [
+        "templates/mobile-detail-edit/field-selector.html",
+        "src/js/app.js",
+        "src/js/record-actions.js"
+      ],
+      "verification": "原 M07 单选重复点击清空；选中/禁用/只读/保存数组功能测试；整页视觉未签核"
+    }
+  },
+  "unimplementedFields": [],
+  "collections": {
+    "generation": true,
+    "behavior": true,
+    "fields": [
+      "text",
+      "number"
+    ],
+    "actions": [],
+    "evidence": [
+      "scripts/collections.mjs",
+      "src/js/record-actions.js",
+      "src/js/core/records.js"
+    ],
+    "verification": "mobile-collections.test.mjs + record-actions.test.cjs：显示、空态阻断、复制、保存、列表持久化；整页视觉未签核"
+  },
+  "visualScope": "原BIP移动实验室1核心列表+1详情支撑。222项只对应包含运行补丁的参考副本；未经修补原目录36项抽查15一致、21不同，原始完全一致验收未通过。",
+  "components": {
+    "attachments": {
+      "generation": false,
+      "behavior": true,
+      "mount": "data-ui=\"attachments\"",
+      "evidence": [
+        "templates/partials/attachments.html",
+        "src/css/attachments.css",
+        "src/js/components/attachments.js"
+      ],
+      "verification": "单据附件卡片、标准 ActionSheet、本地图片/文件选择、移除、只读；不接后台上传，不替代正式编辑页原有图片保存契约。"
+    },
+    "reference": {
+      "generation": true,
+      "behavior": true,
+      "api": "MobileUI.reference",
+      "evidence": [
+        "src/js/components/reference.js",
+        "src/css/reference.css",
+        "templates/mobile-detail-edit/field-picker.html"
+      ],
+      "verification": "公共参照弹层：单选/多选、编码名称搜索、收藏和常用历史；设置与服务端高级筛选由业务适配层接管。"
+    },
+    "materialPicker": {
+      "generation": true,
+      "behavior": true,
+      "api": "MobileUI.materialPicker",
+      "evidence": [
+        "src/js/components/material-picker.js",
+        "src/css/material-picker.css",
+        "scripts/collections.mjs",
+        "src/js/record-actions.js"
+      ],
+      "verification": "公共物料选择页、搜索、标准Stepper、种类计数、选中回填；明细支持数量编辑、复制、删除及本地保存，不连接后台取价。"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "layer": "master",
+  "title": "治理层",
+  "answers": "应该是什么样",
+  "producesDeliverable": false,
+  "entry": "layers/master/README.md",
+  "writableBy": [
+    "设计系统维护者",
+    "治理评审"
+  ],
+  "sources": {
+    "present": [
+      "bip-tailwind/ref/00-index.md",
+      "bip-tailwind/ref/10-global-ui-ue.md",
+      "bip-tailwind/ref/20-list-page.md",
+      "bip-tailwind/ref/21-detail-edit-page.md",
+      "bip-tailwind/ref/22-workbench-shell.md",
+      "bip-tailwind/ref/23-workbench-home.md",
+      "bip-tailwind/ref/24-left-tree-right-table.md",
+      "bip-tailwind/ref/30-validation.md",
+      "bip-tailwind/ref/40-creative-handoff.md",
+      "bip-tailwind/ref/50-decision-log.md",
+      "bip-tailwind/tokens.json",
+      "bip-tailwind/EXCEPTIONS.md",
+      "bip-tailwind/CORRECTION.md",
+      "bip-tailwind/INTERACTION_MATRIX.md",
+      "bip-tailwind/CREATIVE_HANDOFF.md",
+      "bip-tailwind/SPEC.md"
+    ],
+    "missing": []
+  },
+  "dirs": {
+    "present": [],
+    "missing": []
+  },
+  "contract": {
+    "upstream": null,
+    "downstream": "user",
+    "contractFile": "bip-tailwind/SPEC.md"
+  },
+  "counts": {},
+  "pathBasis": "路径口径：`bip-tailwind/**` 由 BIP Web Pack 自带（packs/bip-web/runtime/bip-tailwind），其余条目仍在 runtime 挂载（assets/runtime）；layers/sync-check.mjs 按这个口径解析。"
+}

@@ -1,0 +1,7 @@
+display_name: 原型构建师
+version: 2.0.7
+category: write
+risk_level: medium
+side_effect_level: internal
+tool_access:
+  tools: []

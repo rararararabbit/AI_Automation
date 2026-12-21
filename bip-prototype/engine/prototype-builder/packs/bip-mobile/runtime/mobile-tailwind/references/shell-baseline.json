@@ -1,0 +1,49 @@
+{
+  "version": "2026-09-12-source",
+  "note": "原实验室1个核心列表模板及其必要详情支撑页；不将运行路由数量计为模板数量。",
+  "pages": {
+    "list-card": {
+      "required": [
+        "tma-app",
+        "standard-list-card"
+      ],
+      "source": "src/pages/standard-list-card/StandardListCard.tsx"
+    },
+    "detail-edit": {
+      "required": [
+        "tma-app",
+        "standard-detail-edit",
+        "tma-top",
+        "tma-body",
+        "tma-bottom"
+      ],
+      "source": "src/pages/standard-detail-edit/StandardDetailEdit.tsx"
+    },
+    "detail-browse": {
+      "required": [
+        "tma-app",
+        "mobile-detail-browse",
+        "tma-body"
+      ],
+      "source": "用户指定的标准移动销售发票详情浏览页（2026-11-17）"
+    },
+    "detail-flow-browse": {
+      "required": [
+        "tma-app",
+        "mobile-detail-browse",
+        "mobile-detail-flow-browse",
+        "tma-body"
+      ],
+      "source": "用户指定的标准移动销售订单流式详情浏览页（2026-11-17）"
+    },
+    "dashboard": {
+      "mode": "mobile-dashboard",
+      "required": [
+        "mobile-dashboard",
+        "mobile-dashboard-filters",
+        "mobile-dashboard-metrics",
+        "mobile-dashboard-charts"
+      ]
+    }
+  }
+}

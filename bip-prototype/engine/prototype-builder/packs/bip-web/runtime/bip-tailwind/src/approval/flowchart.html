@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>标准模式流程图</title>
+  <link rel="stylesheet" href="./flowchart.css?view=13">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/theme-compat.css?v=filled-button-hover-3"><script defer src="../js/core/theme.js"></script></head>
+<body>
+  <main>
+    <div class="canvas" aria-label="流程名称：msc低代码审批" data-view-mode="center">
+          <div class="canvas-toolbar">
+            <div class="legend" aria-label="状态图例">
+              <button type="button" data-filter="completed" aria-pressed="false"><i></i>已完成</button>
+              <button type="button" data-filter="active" aria-pressed="false"><i></i>进行中</button>
+              <button type="button" data-filter="pending" aria-pressed="false"><i></i>已挂起</button>
+              <button type="button" data-filter="idle" aria-pressed="false"><i></i>未开始</button>
+            </div>
+          </div>
+          <div class="view-controls">
+            <button class="view-button" type="button" data-view="full" aria-label="所有环节居中显示" title="所有环节居中显示" aria-pressed="false"><i class="view-icon tinpericon uf-juzhong" aria-hidden="true"></i></button>
+            <button class="view-button" type="button" data-view="center" aria-label="当前环节居中显示" title="当前环节居中显示" aria-pressed="true"><i class="view-icon tinpericon uf-dangqian" aria-hidden="true"></i></button>
+          </div>
+          <div class="zoom-toolbar" aria-label="流程图缩放">
+            <span class="zoom-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg></span>
+            <span class="zoom-divider" aria-hidden="true"></span>
+            <button class="zoom-button" type="button" data-zoom="-10" aria-label="缩小流程图" title="缩小流程图">−</button>
+            <output class="zoom-value" aria-live="polite">100%</output>
+            <button class="zoom-button" type="button" data-zoom="10" aria-label="放大流程图" title="放大流程图">+</button>
+          </div>
+          <div class="flow-track">
+          <span class="line completed" data-status="completed" style="left:34px" aria-hidden="true"></span>
+          <span class="line completed" data-status="completed" style="left:204px" aria-hidden="true"></span>
+          <span class="line completed" data-status="completed" style="left:374px" aria-hidden="true"></span>
+          <span class="line active" data-status="active" style="left:544px" aria-hidden="true"></span>
+          <span class="line idle" data-status="idle" style="left:714px" aria-hidden="true"></span>
+          <span class="line idle" data-status="idle" style="left:884px" aria-hidden="true"></span>
+          <button class="step terminal start completed" type="button" style="left:22px" data-step="start" data-status="completed" aria-label="开始，已完成"><i></i><span>开始</span></button>
+          <button class="step card completed" type="button" style="left:74px" data-step="apply" data-status="completed" aria-label="提交申请，已完成，处理人：马术超"><i class="avatar"></i><span><strong>提交申请</strong><small>处理人:马术超</small></span></button>
+          <button class="step card completed" type="button" style="left:244px" data-step="department" data-status="completed" aria-label="部门审批，已完成，处理人：马术超"><i class="avatar"></i><span><strong>部门审批</strong><small>处理人:马术超</small></span></button>
+          <button class="step card completed" type="button" style="left:414px" data-step="finance" data-status="completed" aria-label="财务复核，已完成，处理人：马术超"><i class="avatar"></i><span><strong>财务复核</strong><small>处理人:马术超</small></span></button>
+          <button class="step card active selected" type="button" style="left:584px" data-step="manager" data-status="active" aria-label="主管终审，进行中，处理人：马术超"><i class="avatar"></i><span><strong>主管终审</strong><small>处理人:马术超</small></span></button>
+          <button class="step card idle" type="button" style="left:754px" data-step="legal" data-status="idle" aria-label="法务会签，未开始"><i class="avatar"></i><span><strong>法务会签</strong></span></button>
+          <button class="step terminal end" type="button" style="left:936px" data-step="end" data-status="end" aria-label="结束"><i></i><span>结束</span></button>
+          </div>
+      </div>
+  </main>
+  <script>
+    const canvas = document.querySelector('.canvas');
+    const track = document.querySelector('.flow-track');
+    const legal = track.querySelector('[data-step="legal"]');
+    const end = track.querySelector('[data-step="end"]');
+    const stepPitch = 170;
+    for (let index = 1; index <= 20; index++) {
+      const left = legal.offsetLeft + index * stepPitch;
+      const label = `环节 ${String(index).padStart(2, '0')}`;
+      const line = document.createElement('span');
+      line.className = 'line idle';
+      line.dataset.status = 'idle';
+      line.style.left = `${left + legal.offsetWidth}px`;
+      line.setAttribute('aria-hidden', 'true');
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'step card idle';
+      card.style.left = `${left}px`;
+      card.dataset.step = `future-${index}`;
+      card.dataset.status = 'idle';
+      card.setAttribute('aria-label', `${label}，未开始`);
+      card.innerHTML = `<i class="avatar"></i><span><strong>${label}</strong></span>`;
+      track.insertBefore(line, end);
+      track.insertBefore(card, end);
+    }
+    end.style.left = `${end.offsetLeft + 20 * stepPitch}px`;
+    track.style.width = `${track.offsetWidth + 20 * stepPitch}px`;
+    const current = document.querySelector('.step.active');
+    const centerOffset = current.offsetLeft + current.offsetWidth / 2 - track.offsetWidth / 2;
+    const zoomButtons = document.querySelectorAll('[data-zoom]');
+    const zoomValue = document.querySelector('.zoom-value');
+    let zoom = 100;
+    const fitZoom = () => {
+      const width = Math.max(1, canvas.clientWidth - 32);
+      const height = Math.max(1, canvas.clientHeight - 32);
+      const scale = Math.min(width / track.offsetWidth, height / track.offsetHeight);
+      return Math.max(10, Math.min(200, Math.floor(Math.max(0, scale) * 10) * 10));
+    };
+    const renderZoom = () => {
+      canvas.style.setProperty('--flow-scale', zoom / 100);
+      canvas.style.setProperty('--center-offset', `${centerOffset * zoom / 100}px`);
+      zoomValue.textContent = `${zoom}%`;
+      zoomButtons.forEach(button => button.disabled = zoom + Number(button.dataset.zoom) < 10 || zoom + Number(button.dataset.zoom) > 200);
+    };
+    renderZoom();
+    zoomButtons.forEach(button => button.addEventListener('click', () => {
+      zoom += Number(button.dataset.zoom);
+      renderZoom();
+    }));
+    let panX = 0;
+    let panY = 0;
+    let drag = null;
+    const renderPan = () => {
+      canvas.style.setProperty('--pan-x', `${panX}px`);
+      canvas.style.setProperty('--pan-y', `${panY}px`);
+    };
+    canvas.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || event.target.closest('.canvas-toolbar,.view-controls,.zoom-toolbar')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 4) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        canvas.setPointerCapture(event.pointerId);
+        canvas.classList.add('dragging');
+      }
+      panX += dx;
+      panY += dy;
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+      renderPan();
+    });
+    const finishDrag = event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+      canvas.classList.remove('dragging');
+      drag = null;
+    };
+    canvas.addEventListener('pointerup', finishDrag);
+    canvas.addEventListener('pointercancel', finishDrag);
+    canvas.addEventListener('wheel', event => {
+      if (event.target.closest('.canvas-toolbar,.view-controls,.zoom-toolbar') || !event.deltaY) return;
+      event.preventDefault();
+      zoom = Math.max(10, Math.min(200, zoom + (event.deltaY < 0 ? 10 : -10)));
+      renderZoom();
+    }, { passive: false });
+    document.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
+      document.querySelector('.step.selected')?.classList.remove('selected');
+      button.classList.add('selected');
+      document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', 'false'));
+      document.querySelectorAll('[data-status]').forEach(item => item.classList.remove('dimmed'));
+    }));
+    document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+      const active = button.getAttribute('aria-pressed') !== 'true';
+      document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(active && item === button)));
+      document.querySelectorAll('[data-status]').forEach(item => item.classList.toggle('dimmed', active && item.dataset.status !== button.dataset.filter));
+    }));
+    document.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => {
+      panX = panY = 0;
+      renderPan();
+      zoom = button.dataset.view === 'full' ? fitZoom() : 100;
+      renderZoom();
+      canvas.dataset.viewMode = button.dataset.view;
+      document.querySelectorAll('[data-view]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    }));
+    window.addEventListener('resize', () => {
+      if (canvas.dataset.viewMode !== 'full') return;
+      zoom = fitZoom();
+      renderZoom();
+    });
+  </script>
+</body>
+</html>

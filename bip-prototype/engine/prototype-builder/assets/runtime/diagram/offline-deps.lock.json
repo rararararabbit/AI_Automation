@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "browserPackage": "playwright-core@1.63.0",
+  "browserSha256": "c0d96da54958ea0dadcbc414817c1c5c709c2c7be3a280d1f99dd82c89df2540",
+  "browserArchiveIntegrity": "sha512-rYCsBF/M5HjUch52bbtVONEFjv6Xu8sm8h72dNlR5bzIE1fvC/bxgspzkjSfU+MweEMmPM8KJebG6nnyxo5mCg==",
+  "note": "Only pins Playwright driver bytes; editor and diagram runtime must be explicitly supplied and source identity is not authenticated."
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "datasets": {
+    "energy": {
+      "records": [
+        {
+          "id": "demo-fdb2b5f281",
+          "field_h_7ac9c143ee": "DEMO-001",
+          "field_h_efbc8e0cfb": "2026-01-01",
+          "field_h_d046061379": "DEMO-A",
+          "field_h_026b77db49": "DEMO-A",
+          "field_h_1c4dbb1156": "DEMO-A",
+          "field_h_11fa27ef87": "",
+          "field_h_9e088fea69": "本地模拟数据",
+          "prototypeDataSource": "demo",
+          "details": {
+            "lines": [
+              {
+                "id": "demo-fdb2b5f281-line-1",
+                "field_d_6b52c56349": "WATER",
+                "field_d_95cd607e82": 10,
+                "field_d_bce6886b53": 10,
+                "field_d_3cc3affea9": "",
+                "field_d_be7c507529": 10,
+                "field_d_bd0f5624be": 10
+              },
+              {
+                "id": "demo-fdb2b5f281-line-2",
+                "field_d_6b52c56349": "PV",
+                "field_d_95cd607e82": 20,
+                "field_d_bce6886b53": 20,
+                "field_d_3cc3affea9": "",
+                "field_d_be7c507529": 20,
+                "field_d_bd0f5624be": 20
+              }
+            ]
+          }
+        }
+      ],
+      "defaultDetails": {
+        "lines": []
+      }
+    }
+  }
+}

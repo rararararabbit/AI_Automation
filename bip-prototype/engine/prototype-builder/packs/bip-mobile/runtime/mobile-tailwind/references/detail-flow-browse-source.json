@@ -1,0 +1,410 @@
+{
+  "capturedAt": "2026-11-17",
+  "url": "https://c1.yonyoucloud.com/mdf-node/meta/voucherlist/voucher_orderlist?domainKey=udinghuo&vouchertype=scmorder&serviceCode=ybm_orderfollowing",
+  "viewport": {
+    "width": 375,
+    "height": 667
+  },
+  "components": [
+    "mt-navbar",
+    "mt-card",
+    "mt-list",
+    "mt-tag-signature",
+    "mt-tabs",
+    "mt-step",
+    "mt-empty",
+    "mt-toolbar",
+    "mt-button",
+    "MobileUI.popup",
+    "MobileUI.dialog"
+  ],
+  "tokens": [
+    "mui-color-*",
+    "mui-font-size-*",
+    "mui-space-gap-*",
+    "mui-navbar-*",
+    "mui-tabs-*",
+    "mui-radius-*"
+  ],
+  "assets": [
+    {
+      "file": "src/img/detail-flow-browse/approval-avatar.jpg",
+      "source": "https://ykj-esn.obs.cn-north-4.myhuaweicloud.com/iuap-apcom-file-public/iuap-apcom-file/qyic8c7o/2024071518/c6ca94cd-1dc3-4759-a7be-36638abc74f4.png.thumb.jpg",
+      "sha256": "3c642156a713eb3f9807b527bd520baf12783d2cb0c60488bb5c9823a9dd80bc"
+    },
+    {
+      "file": "src/img/detail-browse/robot.webp",
+      "source": "与已采集销售发票模板的原页商品图相同 URL，复用本地资源",
+      "bytes": 29824,
+      "sha256": "9803c88f9a756286ea9e3f04a8e8206d734d341761f6b0d829eac1e94f1b83b6",
+      "transformation": {
+        "kind": {
+          "format": "WEBP",
+          "lossless": true,
+          "quality": 100,
+          "method": 6,
+          "exact": true
+        },
+        "originalLocalPath": "src/img/detail-browse/robot.png",
+        "originalLocalSha256": "2a78fb2611607f85d7befbe172336bfcac6bd3c13a24931882e47715f0a02257",
+        "originalLocalBytes": 73744,
+        "decodedRGBASha256": "dccf4b5a34b9e51a973178884d90e2d0c605b65c2e325471f623bbbe4584916c",
+        "decodedRGBAIdentical": true,
+        "browserVisualStatus": "BROWSER_SCREENSHOT_IDENTICAL_AT_1X_AND_HALF",
+        "metadata": {},
+        "sourceColorMetadata": {
+          "srgb": 0,
+          "gamma": 0.45455,
+          "dpi": [
+            119.9896,
+            119.9896
+          ]
+        }
+      },
+      "originalSourceRecords": [
+        {
+          "file": "src/img/detail-browse/robot.png",
+          "source": "与已采集销售发票模板的原页商品图相同 URL，复用本地资源"
+        }
+      ]
+    },
+    {
+      "file": "src/img/detail-browse/watermark.svg",
+      "source": "复用同一标准单据头的原页水印资源"
+    },
+    {
+      "file": "src/img/empty-no-data.svg",
+      "source": "复用项目标准空态素材"
+    }
+  ],
+  "captureStatus": "首屏、分组、收款协议及用户手动打开的完整只读明细弹层已采集",
+  "notes": [
+    "实验室示例复刻源订单，生成页仅绑定需求声明数据",
+    "实验室收款、编辑、复制和审批入口仅说明演示边界，不执行线上操作"
+  ],
+  "lineFields": [
+    {
+      "label": "销售单位",
+      "value": "台"
+    },
+    {
+      "label": "销售数量",
+      "value": "100.000"
+    },
+    {
+      "label": "含税成交价",
+      "value": "2,188.0000"
+    },
+    {
+      "label": "含税金额",
+      "value": "218,800.00"
+    },
+    {
+      "label": "税率",
+      "value": "13"
+    },
+    {
+      "label": "计划发货日期",
+      "value": "2026/10/16"
+    },
+    {
+      "label": "商品编码",
+      "value": "0101000005"
+    },
+    {
+      "label": "商品名称",
+      "value": "高达机器人"
+    },
+    {
+      "label": "自由项特征组",
+      "value": "--"
+    },
+    {
+      "label": "本币含税金额",
+      "value": "218,800.00"
+    },
+    {
+      "label": "扣率%",
+      "value": "100.00"
+    },
+    {
+      "label": "行折扣金额",
+      "value": "0.00"
+    },
+    {
+      "label": "是否计入签约任务",
+      "value": "--"
+    },
+    {
+      "label": "仓库1008",
+      "value": "--"
+    },
+    {
+      "label": "产品长代码",
+      "value": "--"
+    },
+    {
+      "label": "订货门户特征",
+      "value": "--"
+    },
+    {
+      "label": "钢板宽度",
+      "value": "--"
+    },
+    {
+      "label": "L是否有报警装置",
+      "value": "否"
+    },
+    {
+      "label": "运输方式",
+      "value": "--"
+    },
+    {
+      "label": "LRP测试特征",
+      "value": "--"
+    },
+    {
+      "label": "重量",
+      "value": "--"
+    },
+    {
+      "label": "销售订单关联项目的状态",
+      "value": "--"
+    },
+    {
+      "label": "门户专用特征",
+      "value": "--"
+    },
+    {
+      "label": "目的地",
+      "value": "--"
+    },
+    {
+      "label": "业务线",
+      "value": "--"
+    },
+    {
+      "label": "累计开票123",
+      "value": "--"
+    },
+    {
+      "label": "客户喜好备注",
+      "value": "--"
+    },
+    {
+      "label": "包装要求-木箱",
+      "value": "否"
+    },
+    {
+      "label": "包装要求-发泡胶",
+      "value": "否"
+    },
+    {
+      "label": "差价返利金额",
+      "value": "--"
+    },
+    {
+      "label": "赠品产地",
+      "value": "--"
+    },
+    {
+      "label": "1-2级间单价差",
+      "value": "--"
+    },
+    {
+      "label": "一级客户结算单价",
+      "value": "--"
+    },
+    {
+      "label": "2-3级间单价差",
+      "value": "--"
+    },
+    {
+      "label": "测试毛重",
+      "value": "--"
+    },
+    {
+      "label": "特征默认带0",
+      "value": "--"
+    },
+    {
+      "label": "原产地",
+      "value": "--"
+    },
+    {
+      "label": "销售渠道",
+      "value": "--"
+    },
+    {
+      "label": "产品级别",
+      "value": "--"
+    },
+    {
+      "label": "z物料静态属性",
+      "value": "--"
+    },
+    {
+      "label": "订单赠品类型",
+      "value": "--"
+    },
+    {
+      "label": "上传附件",
+      "value": "--"
+    },
+    {
+      "label": "拆单规则",
+      "value": "--"
+    },
+    {
+      "label": "属性",
+      "value": "--"
+    },
+    {
+      "label": "营销费用类型",
+      "value": "--"
+    },
+    {
+      "label": "是否返利",
+      "value": "--"
+    },
+    {
+      "label": "尺寸",
+      "value": "--"
+    },
+    {
+      "label": "客户类型",
+      "value": "--"
+    },
+    {
+      "label": "CaO含量",
+      "value": "--"
+    },
+    {
+      "label": "P含量",
+      "value": "--"
+    },
+    {
+      "label": "杂质扣重",
+      "value": "--"
+    },
+    {
+      "label": "建议供应商",
+      "value": "--"
+    },
+    {
+      "label": "自定义计量单位参照",
+      "value": "--"
+    },
+    {
+      "label": "计价数量-新",
+      "value": "--"
+    },
+    {
+      "label": "分值",
+      "value": "--"
+    },
+    {
+      "label": "产品编码",
+      "value": "--"
+    },
+    {
+      "label": "草莓味",
+      "value": "--"
+    },
+    {
+      "label": "甜甜圈口味",
+      "value": "--"
+    },
+    {
+      "label": "巧克力味",
+      "value": "--"
+    },
+    {
+      "label": "报价扣率%",
+      "value": "100.00"
+    },
+    {
+      "label": "货主",
+      "value": "--"
+    },
+    {
+      "label": "货权归属",
+      "value": "未明确"
+    }
+  ],
+  "linePopup": {
+    "topAt375x667": 130,
+    "height": 537,
+    "header": "仅关闭栏，无商品摘要",
+    "fieldCount": 62
+  },
+  "assistantLayout": {
+    "capturedAt": "2026-11-17",
+    "scripts": [
+      {
+        "url": "https://design.yonyoucloud.com/static/mdf/assets/javascripts/873.bbf61d9985.min.js",
+        "sha256": "60b65fa0cffbdf2c1c46256a8e8a94686733725581a1902d152f9910d46ad46a"
+      }
+    ],
+    "stylesheet": "https://design.yonyoucloud.com/static/mdf/assets/stylesheets/873.7d7460c5e8.min.css",
+    "container": "辅助区位于单据滚动容器末尾，使用 sticky；随主内容滚动至末尾后成为内嵌面板，隐藏把手及阴影",
+    "stickyBottomFormula": "-(panelHeight + voucherPaddingBottom - footerHeight - tabHeight + windowInnerHeight - voucherHeight)",
+    "source375": {
+      "tabHeight": 44,
+      "footerHeight": 60,
+      "voucherPaddingBottom": 70,
+      "outerRadius": 8,
+      "innerRadius": 12,
+      "gripPaddingTop": 5,
+      "gripWidth": 36,
+      "expandedTop": 94
+    },
+    "explicitExpand": "点击吸附标签或把手时固定面板至导航下方，保留占位；遮罩或把手可收起",
+    "shortContent": "按用户要求填充主内容后的剩余高度，内容超出时面板内部滚动；沿用连续布局，不新增断点"
+  },
+  "emptyLayout": {
+    "source375": {
+      "outerHeight": 165,
+      "paddingBlock": 30,
+      "innerHeight": 105,
+      "innerPaddingBlock": 24,
+      "imageWidth": 130
+    },
+    "implementation": "使用 flow-empty 容器约束标准 mt-empty，尺寸由既有移动间距 Token 推导，未修改公共空态"
+  },
+  "approvalHistory": {
+    "capturedAt": "2026-11-17",
+    "source375": {
+      "width": 371,
+      "height": 334.6484375,
+      "diagramRowHeight": 41,
+      "diagramFont": 15,
+      "diagramRightGap": 14,
+      "historyHeaderHeight": 46,
+      "activityIndent": 75,
+      "statusRailWidth": 80,
+      "avatarSize": 30,
+      "cardHeights": [
+        63.5,
+        77
+      ],
+      "personTextIndent": 120,
+      "personFont": 13,
+      "readTagHeight": 20
+    },
+    "components": [
+      "mt-button-text",
+      "mt-steps-vertical",
+      "mt-step-indicator",
+      "mt-step-content",
+      "mt-avatar",
+      "mt-tag"
+    ],
+    "icons": {
+      "file": "src/img/detail-flow-browse/approval-icons.svg",
+      "source": "原页 DOM symbol，保留原始路径；状态颜色映射为已有移动语义 Token",
+      "sha256": "f5b87bf761ecd6b3c7342eac16a9dca4e9a7b96d26df8c8de2221286826ae55b"
+    },
+    "verification": "原页结构、完整展开态和样式已读取；Chrome 自动点击折叠仍超时。本地验证整组与活动折叠、面板重排；不执行线上催办或审批。"
+  }
+}

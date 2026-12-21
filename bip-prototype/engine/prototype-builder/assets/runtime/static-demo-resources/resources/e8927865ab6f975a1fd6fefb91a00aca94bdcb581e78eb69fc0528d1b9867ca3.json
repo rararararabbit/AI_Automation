@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "datasets": {
+    "energy": {
+      "records": [
+        {
+          "id": "pv-a",
+          "field_h_7ac9c143ee": "PV-A",
+          "field_h_efbc8e0cfb": "2026-11-20",
+          "field_h_d046061379": "A",
+          "field_h_026b77db49": "DEMO-A",
+          "field_h_1c4dbb1156": "DEMO-A",
+          "field_h_11fa27ef87": "2026-11",
+          "field_h_9e088fea69": "本地模拟数据",
+          "prototypeDataSource": "demo",
+          "details": {
+            "lines": [
+              {
+                "id": "pv-a-line1",
+                "field_d_6b52c56349": "solar",
+                "field_d_95cd607e82": 100,
+                "field_d_bd0f5624be": 50,
+                "field_d_bce6886b53": null,
+                "field_d_be7c507529": null,
+                "field_d_3cc3affea9": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "pv-b",
+          "field_h_7ac9c143ee": "PV-B",
+          "field_h_efbc8e0cfb": "2026-11-20",
+          "field_h_d046061379": "B",
+          "field_h_026b77db49": "DEMO-A",
+          "field_h_1c4dbb1156": "DEMO-A",
+          "field_h_11fa27ef87": "2026-11",
+          "field_h_9e088fea69": "本地模拟数据",
+          "prototypeDataSource": "demo",
+          "details": {
+            "lines": [
+              {
+                "id": "pv-b-line1",
+                "field_d_6b52c56349": "solar",
+                "field_d_95cd607e82": 20,
+                "field_d_bd0f5624be": 30,
+                "field_d_bce6886b53": null,
+                "field_d_be7c507529": null,
+                "field_d_3cc3affea9": null
+              }
+            ]
+          }
+        }
+      ],
+      "defaultDetails": {
+        "lines": []
+      }
+    }
+  }
+}

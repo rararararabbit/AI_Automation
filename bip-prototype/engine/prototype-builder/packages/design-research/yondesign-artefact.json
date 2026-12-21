@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "yondesign.artefact/v1",
+  "id": "design-research",
+  "kind": "capability",
+  "version": "0.1.0",
+  "directory": "packages/design-research",
+  "fileBasis": "发行选集：scripts/distribution-policy.mjs 的 selectReleaseFiles（磁盘遍历 ∩ 发行策略 ∩ 具名成员资格，Git 只标身份；冻结时改吃外置库存文件），排除本清单自身与四条历史宿主原件",
+  "entryBudget": 2000,
+  "requires": {
+    "artefacts": []
+  },
+  "capability": {
+    "optional": true,
+    "provides": [
+      "design-method-retrieval",
+      "style-baseline-lookup"
+    ],
+    "entrypoint": {
+      "program": "python3",
+      "script": "scripts/search.py",
+      "staticArgs": [
+        "--json"
+      ]
+    },
+    "prerequisites": [
+      {
+        "name": "python3",
+        "kind": "program",
+        "detail": "只用标准库（csv/json/math/re/statistics/difflib/tempfile/urllib），不装 pip 包、不联网。"
+      },
+      {
+        "name": "network",
+        "kind": "network",
+        "detail": "不需要：检索只读本包内已发布的表；缺网不得改变结论。"
+      },
+      {
+        "name": "service-credentials",
+        "kind": "service",
+        "detail": "不调用任何外部生成服务，因此不声明也不读取任何凭据。"
+      }
+    ],
+    "dataBoundary": "data/data-boundary.json"
+  },
+  "fileCount": 25,
+  "totalBytes": 1814153,
+  "contentDigest": "b7c3c0d2252164d13277935afb290787d8135ba1bc2b21da2899fe5ff2f6cc8d",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "dc6f31767bcd1567390732c4574e22b468799b0f90cfff8f2d32101c01b9c3c3",
+      "bytes": 3000
+    },
+    {
+      "path": "data/app-interface.csv",
+      "sha256": "331e7cf2c0b222d80c566c5f255c63cb339f65bfd02e471a720f28e4864a9f08",
+      "bytes": 11046
+    },
+    {
+      "path": "data/catalog-summary.json",
+      "sha256": "681beee8f024c060391e36ec2a9207f922b02c3ce5c206320d9c92ce20aa0690",
+      "bytes": 2392
+    },
+    {
+      "path": "data/charts.csv",
+      "sha256": "4115cf1120680f2cedef0676cb648f30c7ef4699e2a947535d4113e71ed3b12a",
+      "bytes": 23365
+    },
+    {
+      "path": "data/colors.csv",
+      "sha256": "8162429222bce22df62b564085946a30d07cc9722c58d0a3a494bd0d1d00841c",
+      "bytes": 37940
+    },
+    {
+      "path": "data/data-boundary.json",
+      "sha256": "0fa82117bc37c075229b726f70029e21ce6cd3a16ac791efc1178c6864ff03bd",
+      "bytes": 2671
+    },
+    {
+      "path": "data/data-provenance.json",
+      "sha256": "e82fb33ed49375a300e93d9c11ccd1c1493c999e84ee7ee295e527634786e2e0",
+      "bytes": 36686
+    },
+    {
+      "path": "data/google-font-licenses.json",
+      "sha256": "01f6cd50dfbd7ef1745653ea40f451c29517c81b4207b4c06d5845c27c341dfe",
+      "bytes": 282579
+    },
+    {
+      "path": "data/google-fonts.csv",
+      "sha256": "1c8c3b2ea1faf6a1012da463756def8b3889db33f2226f0343bb4daa80307d03",
+      "bytes": 747241
+    },
+    {
+      "path": "data/icons.csv",
+      "sha256": "50816c6012030178195a16ee481ebf58b47bd985d70e8ec58886cc83f6eddafc",
+      "bytes": 57945
+    },
+    {
+      "path": "data/landing.csv",
+      "sha256": "9a2edd3bb676c2a58f00ade7a062e285222d4297bfd847c8d5b056f0dbbf52d0",
+      "bytes": 25449
+    },
+    {
+      "path": "data/motion.csv",
+      "sha256": "381affe8df8ea1f66fbbda2598827f9f54299107bbe6a1b4e9b68f6b62091ceb",
+      "bytes": 14679
+    },
+    {
+      "path": "data/products.csv",
+      "sha256": "42473f75e8dde5987bdf89ce55d8c168091b80a356cae691dd60247d80720b70",
+      "bytes": 75623
+    },
+    {
+      "path": "data/react-performance.csv",
+      "sha256": "3d925802539abac5afeb63ae8aa1960b7229ad271b3a47caed40ab2d97ad0734",
+      "bytes": 15080
+    },
+    {
+      "path": "data/styles.csv",
+      "sha256": "a93a4d9d7025856575d7b7583bda020be9043013432c5af7c58af9dbdfb206b7",
+      "bytes": 149478
+    },
+    {
+      "path": "data/typography.csv",
+      "sha256": "321fc446e89024488ebae96dda93efc4d2307bd8bddb240857ad51364f6782c8",
+      "bytes": 49997
+    },
+    {
+      "path": "data/ui-reasoning.csv",
+      "sha256": "f0774dd741cecdad5eec842034bd6d5e9ea50e9f220a1910069748daa0bb8e9a",
+      "bytes": 77360
+    },
+    {
+      "path": "data/ux-guidelines.csv",
+      "sha256": "ff81ec613f70ba9fc3fcce52dbe4ae35d44b2079dbe6dc066d2d6e38c28facd5",
+      "bytes": 27516
+    },
+    {
+      "path": "references/pro-rules.md",
+      "sha256": "d28442d61c310b49c054a4ea736f89fb3008beebdbbc38c4b3a540b8f7fadf23",
+      "bytes": 10909
+    },
+    {
+      "path": "references/quick-reference.md",
+      "sha256": "0609bc7c89dacb40472465d8fc14257b56b2c43439660fc8d6fa3b8c022e1876",
+      "bytes": 24526
+    },
+    {
+      "path": "references/third-party.json",
+      "sha256": "35a5d73cd4e5736234cb251cf79fa1f3ed41fd0c44762049eb96f648209050a1",
+      "bytes": 3345
+    },
+    {
+      "path": "scripts/core.py",
+      "sha256": "327a37cb7d5859436f137c40461211246f43d08c7a7649c204b14d37fddce411",
+      "bytes": 46159
+    },
+    {
+      "path": "scripts/design_system.py",
+      "sha256": "1a4c534e8bf032851293af39a592a46be60db05338ea9c307e72e2515c17fd6c",
+      "bytes": 72396
+    },
+    {
+      "path": "scripts/reasoning_contract.py",
+      "sha256": "b8bac1af82aa280d3e06f00aabaeac4337e632996b07fed874e2b6ee6e9c5913",
+      "bytes": 5824
+    },
+    {
+      "path": "scripts/search.py",
+      "sha256": "0c76ef5f053f9cfad6366ef99f9fac6d8f5e3adf5352d03c9cb3ffc7400269c3",
+      "bytes": 10947
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "role": "奇偶套件从只读参考包实际读取的真源清单",
+  "registeredAt": "2026-09-20",
+  "note": "路径相对 YONDESIGN_BASELINE 根目录。清单由运行期文件系统审计得出（NODE_OPTIONS 注入记录套件在参考包内的每次读取），不是人工枚举，因此它描述的是套件的真实依赖面。挂载指向别的修订时 tests/baseline.cjs 直接拒绝对话并点名差异文件，而不是让比较红成几十条。",
+  "collectedBy": "assets/runtime/tests/baseline.cjs",
+  "files": [
+    {
+      "path": "tinperm-mobile/workspace-template/preview-app/mobile.index.html",
+      "sha256": "51ef2fa2244643a3959b8573aa0703b3cd4b422ad1b12920eaa98e5641285abf",
+      "bytes": 3246
+    },
+    {
+      "path": "tinperm-mobile/workspace-template/preview-app/package-lock.json",
+      "sha256": "4692f90e1a148d2cd3f5e807076783ed81230443d84e5aabb57ac97ba895fe29",
+      "bytes": 380743
+    },
+    {
+      "path": "tinperm-mobile/workspace-template/preview-app/vendor/tinperm/f5c57620c650631b6292b9aac16f4acd.svg",
+      "sha256": "1f1c73d39137f29f93733b78543807d309d6a2748500408070e70aef3ce7ab3d",
+      "bytes": 15489
+    },
+    {
+      "path": "tinperm-mobile/workspace-template/preview-app/vendor/tinperm/tinper-m.min.js",
+      "sha256": "39d548f494f513a4876e311343555cf33c6305372e4ba34e9e9902cc13ddb205",
+      "bytes": 904490
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/lodash-4.17.21.tgz",
+      "sha256": "6a087ac9e5702a0c9d60fbcd48696012646ec8df1491dea472b150e79fcaf804",
+      "bytes": 318961
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/rc-trigger-5.3.4.tgz",
+      "sha256": "0c4c1a60bc450174a888db49f93ae380ccc7cfe12793cac560bc7dafb8059ea0",
+      "bytes": 25682
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/react-18.3.1.tgz",
+      "sha256": "8d9bed01a672e7eaf387942d781ad47c6a43089a30a0306060f9fd5ac7870347",
+      "bytes": 81751
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/react-dom-18.3.1.tgz",
+      "sha256": "031d4427a99f2f3f6cac18bbbf308594a67e4f47d10f4896fdec446505b040e0",
+      "bytes": 1089001
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/react-fast-compare-3.2.2.tgz",
+      "sha256": "ef24ecbec9fd5ad0006d39b7992be9f574b769b94fdfff7a8c4bd0d5f9a3c9af",
+      "bytes": 6194
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/tinper__hooks-2.1.3.tgz",
+      "sha256": "64c6744ff8681b509ed18f71a05a2d7926d7d1746377207ca37bf8fc17b9592f",
+      "bytes": 44531
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/tinper__next-ui-15.13.0.tgz",
+      "sha256": "cbe6de2666e89fbfc6df4eded58575142051d74e0f5c06392b20bd1a9cc13feb",
+      "bytes": 9001714
+    },
+    {
+      "path": "workspace-template/preview-app/.npm-offline-cache/tarballs/tne-tinpernextpro-fe-15.12.7.tgz",
+      "sha256": "9865eea5aa367f352dc06c29d6032a0fc2135dd983f0189751a4c9519c1223af",
+      "bytes": 4100979
+    },
+    {
+      "path": "workspace-template/preview-app/package-lock.json",
+      "sha256": "8d978ff000d8a07bc4d5185207ea1cd853a5330ff433ee2704772c177135881f",
+      "bytes": 381377
+    },
+    {
+      "path": "workspace-template/preview-app/src/components/preview-frame/useWorkbenchFrameTabs.js",
+      "sha256": "f02a7560fdf857164822339d8dc9c92b57d24952af83a3ae24b6ec3b2c1821fd",
+      "bytes": 8429
+    },
+    {
+      "path": "workspace-template/preview-app/src/components/runtime/BipSearchSchemeEditor.jsx",
+      "sha256": "31c43b73b59a6e62f42775b1e5411381f04f8eefba51120abcf25f58b554c01c",
+      "bytes": 6432
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/DetailPageTinperTemplateEdit/index.jsx",
+      "sha256": "e3b735ebf6d144e9898ce10bfc62bb2b0a60e1ace9be51fa447f8be4fe0f92a5",
+      "bytes": 32406
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/DetailPageTinperTemplateEdit/schema.json",
+      "sha256": "87b506da8b535bdba991235e03bb6d2cdfce366b709b9ee42f995d122ff45260",
+      "bytes": 22229
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/DetailPageTinperTemplateEdit/templateConfig.js",
+      "sha256": "02bfff182169f61ca16b86d32deaac3eecf3b756b356f62b8eeeaa95e6515db6",
+      "bytes": 5090
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/DetailPageTinperTemplateEdit/templateInstanceAdapter.js",
+      "sha256": "aede32986d703b5a5e719c548253daec9b407403cb3ad9aff8c7997a24c5744a",
+      "bytes": 9734
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/DetailPageTinperTemplateEdit/templateModel.js",
+      "sha256": "c287924b025c670a4be052380d0990f05e25055bdd9cf68585b094b20d86867d",
+      "bytes": 3521
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/StandardListTinperTemplate/index.jsx",
+      "sha256": "c824f990c0610abdac10552e2767aaeb40066841b005b2a804b35db844860628",
+      "bytes": 20624
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/StandardListTinperTemplate/schema.json",
+      "sha256": "83fb2482e8f14a8a6a808a898fdc9286a797dc11a27ccef03750daa4f9d1fab7",
+      "bytes": 30605
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/StandardListTinperTemplate/templateColumns.jsx",
+      "sha256": "20b2f1e5df8d573368bfab020685764d11566bed6ab3228377c5f8a45b6347dc",
+      "bytes": 3608
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/StandardListTinperTemplate/templateConfig.js",
+      "sha256": "e22e8ba23cd76c8703f030fb629cdbd1e89e35add8ac2c6ee65968419a3a125b",
+      "bytes": 8198
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/StandardListTinperTemplate/templateInstanceAdapter.js",
+      "sha256": "751353fc4d3d857ec0311aee2c1999a981f963ba8c2f179df5f3c9fcba3de02d",
+      "bytes": 20225
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/StandardListTinperTemplate/templateModel.js",
+      "sha256": "e8bd9d5eb6c08ab39b797513c988fa66a31035409a091d89f2f31a900ae08892",
+      "bytes": 10416
+    },
+    {
+      "path": "workspace-template/preview-app/src/generated/shared/templateActionRuntime.jsx",
+      "sha256": "fd373e5cf11f6c98afe9d2a5919904fbbf2e61c393244008e9af2cca191212b2",
+      "bytes": 5094
+    },
+    {
+      "path": "workspace-template/preview-app/src/runtime-patches/tinper/next-ui/MiddlewareTablePatched.js",
+      "sha256": "f7df5af16f349fc7dc4f9f12c83e9fa2c728bf18ae4a33110179a884760a2741",
+      "bytes": 11458
+    },
+    {
+      "path": "workspace-template/scripts/create-layout-instance-plan.mjs",
+      "sha256": "72bfe21ccb2a684160a5c772c22f943f76785cbbb75c4ebfcf24c660e7f82c70",
+      "bytes": 12624
+    },
+    {
+      "path": "workspace-template/scripts/materialize-detail-edit-instance.mjs",
+      "sha256": "1d7323cf7d6e965c4b82e340b097f46562d395c17d860cc2b474605cc2c11a57",
+      "bytes": 18977
+    },
+    {
+      "path": "workspace-template/scripts/materialize-standard-list-instance.mjs",
+      "sha256": "e6adf7c1d7288f5598a521de08fa66dffb7969a42851b9f922ce526c422a26ea",
+      "bytes": 31966
+    },
+    {
+      "path": "workspace-template/scripts/validate-layout-contract.mjs",
+      "sha256": "147f26326e543819aec28283a9cb6823f6754e140a9d1bc57d0a047bd9d77f3f",
+      "bytes": 23335
+    }
+  ]
+}

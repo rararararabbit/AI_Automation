@@ -1,0 +1,328 @@
+{
+ "version": 1,
+ "name": "purchase-order",
+ "terminal": "pc",
+ "title": "采购订单",
+ "requirement": ".prototype-builder-inputs/5876c2ad45cf61dd57bc0bdc32822b54bc84431a8d5bf2848e03ea7e583d2ede/requirements.md",
+ "frame": "workbench",
+ "theme": "red",
+ "semanticReview": {
+  "status": "pending",
+  "method": "agent",
+  "reviewer": "",
+  "findings": [],
+  "rules": [],
+  "unresolved": [
+   "这是未签署的可审查草案。逐项核对原文、字段、独立查询、参照来源及动作后，通过现有 review entry 和 apply-review 续接。",
+   "核对该字段的档案来源和展示结构；未确认的参照保持待审，不从对象名称推定树或表格。",
+   "核对本列表的详情、新增、编辑、删除范围；未识别到直接动作声明时不擅自增加写操作。",
+   "核对新增/编辑字段范围、数值类型、精度和必填规则；原文未声明的规则不推定。",
+   "运行时 id 只用于同一记录路由和存储，不添加到业务字段、表头或查询；未推定任何业务唯一键。",
+   "未提供并审查实际业务记录时保持 records:[]；公司、工厂、期间候选和业务演示行均未捏造。"
+  ]
+ },
+ "entities": {
+  "purchaseOrder": {
+   "identity": "orderNo",
+   "fields": [
+    {
+     "key": "orderNo",
+     "label": "订单编号",
+     "type": "text",
+     "display": "link",
+     "linkTarget": {
+      "entity": "purchaseOrder",
+      "page": "PurchaseOrderDetail",
+      "relation": "same-record",
+      "sourceQuote": "订单编号"
+     },
+     "sourceQuote": "订单编号"
+    },
+    {
+     "key": "supplier",
+     "label": "供应商",
+     "type": "text",
+     "sourceQuote": "供应商"
+    },
+    {
+     "key": "orderDate",
+     "label": "采购日期",
+     "type": "date",
+     "sourceQuote": "采购日期"
+    },
+    {
+     "key": "status",
+     "label": "订单状态",
+     "type": "select",
+     "options": [
+      "开立",
+      "审核中",
+      "已审核"
+     ],
+     "sourceQuote": "订单状态包括开立、审核中、已审核。"
+    },
+    {
+     "key": "amount",
+     "label": "含税金额",
+     "type": "money",
+     "sourceQuote": "含税金额"
+    },
+    {
+     "key": "remark",
+     "label": "备注",
+     "type": "textarea",
+     "sourceQuote": "备注"
+    }
+   ],
+   "records": [
+    {
+     "orderNo": "PO-DEMO-001",
+     "supplier": "模拟供应商甲",
+     "orderDate": "2026-01-05",
+     "status": "开立",
+     "amount": 1130,
+     "remark": "演示用模拟记录",
+     "details": {
+      "detail": [
+       {
+        "id": "d1",
+        "itemCode": "DEMO-101",
+        "itemName": "模拟物料一",
+        "quantity": 2,
+        "price": 500,
+        "amount": 1000
+       }
+      ]
+     }
+    },
+    {
+     "orderNo": "PO-DEMO-002",
+     "supplier": "模拟供应商乙",
+     "orderDate": "2026-01-06",
+     "status": "已审核",
+     "amount": 678,
+     "remark": "演示用模拟记录",
+     "details": {
+      "detail": [
+       {
+        "id": "d2",
+        "itemCode": "DEMO-102",
+        "itemName": "模拟物料二",
+        "quantity": 3,
+        "price": 200,
+        "amount": 600
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "key": "PurchaseOrderList",
+   "title": "采购订单列表",
+   "kind": "list",
+   "entity": "purchaseOrder",
+   "actions": [
+    "search",
+    "advanced-search",
+    "browse",
+    "create",
+    "edit",
+    "copy"
+   ],
+   "sourceQuote": "制作采购订单列表页，字段有订单编号、供应商、采购日期、订单状态、含税金额，要能查询、新增、编辑、复制、查看详情和高级查询。",
+   "config": {
+    "linkNavigationRequired": true
+   },
+   "routes": {
+    "detail": "PurchaseOrderDetail",
+    "edit": "PurchaseOrderEdit"
+   },
+   "query": [
+    {
+     "key": "orderNo",
+     "label": "订单编号",
+     "type": "text",
+     "filterKeys": [
+      "orderNo"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "PurchaseOrderDetail",
+   "title": "采购订单详情",
+   "kind": "detail",
+   "entity": "purchaseOrder",
+   "detailEditPolicy": {
+    "mode": "editable",
+    "sourceQuote": "采购订单编辑页支持新增和编辑订单"
+   },
+   "actions": [
+    "edit",
+    "return"
+   ],
+   "sourceQuote": "采购订单详情展示基本信息（订单编号、供应商、采购日期、订单状态、含税金额、备注）和物料明细（物料编码、物料名称、数量、单价、金额）。",
+   "routes": {
+    "list": "PurchaseOrderList",
+    "edit": "PurchaseOrderEdit"
+   },
+   "config": {
+    "tabs": [
+     {
+      "key": "detail",
+      "label": "物料明细",
+      "source": "detail"
+     }
+    ],
+    "tables": {
+     "detail-detail": {
+      "columns": [
+       {
+        "key": "itemCode",
+        "label": "物料编码",
+        "type": "text",
+        "width": 150
+       },
+       {
+        "key": "itemName",
+        "label": "物料名称",
+        "type": "text",
+        "width": 180
+       },
+       {
+        "key": "quantity",
+        "label": "数量",
+        "type": "number",
+        "width": 100
+       },
+       {
+        "key": "price",
+        "label": "单价",
+        "type": "money",
+        "width": 120
+       },
+       {
+        "key": "amount",
+        "label": "金额",
+        "type": "money",
+        "width": 120
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "key": "PurchaseOrderEdit",
+   "title": "采购订单编辑",
+   "kind": "edit",
+   "entity": "purchaseOrder",
+   "actions": [
+    "save",
+    "cancel",
+    "return",
+    "add-row",
+    "delete-row"
+   ],
+   "sourceQuote": "采购订单编辑页支持新增和编辑订单，编辑支持增行、删行，保存后跳转到详情页。",
+   "routes": {
+    "list": "PurchaseOrderList",
+    "detail": "PurchaseOrderDetail"
+   },
+   "saveNavigation": {
+    "target": "detail",
+    "sourceQuote": "保存后跳转到详情页"
+   },
+   "config": {
+    "tabs": [
+     {
+      "key": "material",
+      "label": "物料明细",
+      "source": "detail"
+     }
+    ],
+    "tables": {
+     "detail-material": {
+      "columns": [
+       {
+        "key": "itemCode",
+        "label": "物料编码",
+        "type": "text",
+        "width": 150,
+        "editable": true
+       },
+       {
+        "key": "itemName",
+        "label": "物料名称",
+        "type": "text",
+        "width": 180,
+        "editable": true
+       },
+       {
+        "key": "quantity",
+        "label": "数量",
+        "type": "number",
+        "width": 100,
+        "editable": true
+       },
+       {
+        "key": "price",
+        "label": "单价",
+        "type": "money",
+        "width": 120,
+        "editable": true
+       },
+       {
+        "key": "amount",
+        "label": "金额",
+        "type": "money",
+        "width": 120,
+        "editable": true
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "entry": "PurchaseOrderList",
+ "businessFlowDiagram": {
+  "choice": "skip",
+  "sourceQuote": "本次不生成业务流程图"
+ },
+ "requirementAttestation": {
+  "delivered": "PARTIAL",
+  "reason": "可审查标准列表草案，尚未签署语义审查、宿主测试或完整交付。"
+ },
+ "usageIntent": {
+  "status": "resolved",
+  "scenario": "customer-demo",
+  "frame": "workbench",
+  "deliveryFormat": "single-html",
+  "sourceQuotes": [
+   "用于客户演示，带工作台。"
+  ],
+  "assessment": {
+   "purpose": {
+    "value": "customer-demo",
+    "sourceQuotes": [
+     "用于客户演示"
+    ]
+   },
+   "frame": {
+    "value": "workbench",
+    "sourceQuotes": [
+     "带工作台"
+    ]
+   },
+   "deliveryFormat": {
+    "value": null,
+    "sourceQuotes": []
+   }
+  },
+  "requirementSha256": "5876c2ad45cf61dd57bc0bdc32822b54bc84431a8d5bf2848e03ea7e583d2ede"
+ }
+}

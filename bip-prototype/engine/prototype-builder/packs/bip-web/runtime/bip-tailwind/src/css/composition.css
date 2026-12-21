@@ -1,0 +1,84 @@
+body[data-composition]{margin:0;height:100vh;display:flex;flex-direction:column;overflow:hidden;background:var(--yd-bg-body,#f4f6f8);font-family:Arial,"PingFang SC",sans-serif;font-size:13px;color:#303642}
+[data-composition] *{box-sizing:border-box}
+.comp-title{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:8px 12px;background:#fff;border-bottom:1px solid #d9dee5;gap:12px}
+.comp-title h1{font-size:16px;margin:0;font-weight:600}.comp-subtitle{margin:4px 0 0;color:var(--yd-text-secondary,#6b7280);font-size:12px;line-height:18px}.comp-pane-nav{display:none;gap:4px;overflow:auto}
+.comp-canvas{flex:1;min-height:0;min-width:0;padding:8px;overflow:hidden}
+[data-layout-node]{min-width:0;min-height:0;height:100%}
+[data-layout-node="page-shell"],[data-layout-node="workspace-frame"],[data-layout-node="scroll"]{display:flex;flex-direction:column}
+[data-layout-node="page-shell"]>*,[data-layout-node="workspace-frame"]>*{flex:1;min-height:0}
+.comp-split{display:flex;gap:0;overflow:hidden}.comp-split[data-direction=vertical]{flex-direction:column}
+[data-split-child]{flex-grow:1;flex-shrink:1;overflow:hidden;min-height:0;min-width:0}
+.comp-divider{flex:0 0 6px;border:0;border-left:1px solid #d9dee5;border-right:1px solid #d9dee5;background:#f0f3f7;cursor:col-resize;padding:0;touch-action:none}
+.comp-split[data-direction=vertical]>.comp-divider{cursor:row-resize;border:0;border-top:1px solid #d9dee5;border-bottom:1px solid #d9dee5}
+[data-pane]{display:flex;flex-direction:column;background:white;border:1px solid #d9dee5;overflow:hidden}
+.comp-pane-header{height:32px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px;background:#f7f9fb;border-bottom:1px solid #d9dee5;gap:8px}
+.comp-pane-header strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px}
+[data-composition] button:not([data-action]):not([data-tree-clear-selection]){font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #d9dee5;border-radius:3px;padding:3px 8px;min-height:26px}
+[data-composition] button:focus-visible{outline:2px solid var(--yd-brand-500,#1677ff);outline-offset:-2px}
+.comp-pane-body{flex:1;min-height:0;min-width:0;overflow:hidden}.comp-pane-body iframe{width:100%;height:100%;border:0;display:block}
+.comp-restore{flex:1;writing-mode:vertical-rl;min-width:28px;border:0!important;background:#edf2f8!important}
+[data-pane][data-collapsed=true]>.comp-pane-header,[data-pane][data-collapsed=true]>.comp-pane-body{display:none}
+.comp-tree{height:100%;min-height:0;display:flex;flex-direction:column}.comp-tree .bip-source-tree-panel{flex:1;width:100%;max-width:none;min-width:0;min-height:0;height:auto;border:0}.comp-tree .bip-source-tree-resizer{display:none}
+.comp-tabs{display:flex;flex-direction:column}.comp-tabs>[role=tablist]{display:flex;flex:none;padding:4px;gap:4px;background:#f3f6fa}.comp-tabs>[role=tabpanel]{flex:1;min-height:0;overflow:hidden}.comp-tabs [aria-selected=true]{color:var(--yd-brand-500,#1677ff);border-color:currentColor}
+[data-composition] [hidden]{display:none!important}
+[data-overlay]{width:min(1000px,calc(100vw - 32px));height:min(760px,calc(100vh - 32px));border:1px solid #d9dee5;padding:0;background:#fff}
+[data-overlay][open]{display:flex;flex-direction:column}[data-overlay]>header{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #ddd;flex:none}[data-overlay]>[data-layout-node]{flex:1;min-height:0}[data-overlay]::backdrop{background:rgba(0,0,0,.3)}
+[data-composition-status]:not(:empty){position:fixed;bottom:12px;right:12px;z-index:100;background:#fff4d6;padding:8px 16px;border:1px solid #dec276;max-width:calc(100vw - 24px)}
+body[data-composition-content] [data-delivery-tools]{display:none!important}
+body[data-composition-content] .bip-detail-page,body[data-composition-content] .bip-list-page{padding:0!important;margin:0!important}
+body[data-composition-content][data-composition-assistant=external] [data-ui=assistant]{display:none!important}
+body[data-composition-content][data-composition-assistant=only]{height:100vh;margin:0;overflow:hidden}
+body[data-composition-content][data-composition-assistant=only]>[data-ui=assistant]{width:100%;height:100vh;border:0;display:flex}
+body[data-composition][data-narrow=true] .comp-title{flex-direction:column;align-items:stretch}
+body[data-composition][data-narrow=true] .comp-pane-nav{display:flex}
+body[data-composition][data-narrow=true] .comp-canvas{padding:0}
+body[data-composition][data-narrow=true] .comp-canvas [data-layout-node]:not([data-pane]):not([data-layout-node=overlay]),body[data-composition][data-narrow=true] .comp-canvas [data-split-child]{display:contents!important}
+body[data-composition][data-narrow=true] .comp-canvas .comp-divider,body[data-composition][data-narrow=true] .comp-canvas .comp-tabs>[role=tablist]{display:none!important}
+body[data-composition][data-narrow=true] .comp-canvas [data-pane]{width:100%;height:100%;min-width:0!important}
+body[data-composition][data-narrow=true] .comp-canvas [data-pane]:not([data-narrow-active=true]){display:none!important}
+body[data-composition][data-narrow=true] [data-overlay] [data-pane]{display:flex!important}
+
+body[data-composition-content] tr[data-current-record=true]{outline:1px solid var(--yd-brand-500,#1677ff);outline-offset:-1px}
+
+[data-composition] [data-layout-node=pane]{width:100%;min-width:0;max-width:none;resize:none;flex:initial}
+[data-composition] .comp-divider{flex:0 0 1px;padding:0;min-width:1px;min-height:1px;position:relative;z-index:2;border:0;border-radius:0;overflow:visible}
+[data-composition] .comp-divider::after{content:"";position:absolute;inset:-3px}
+body[data-composition-content][data-composition-assistant=only] .bip-detail-page{height:100vh;display:flex}
+body[data-composition-content][data-composition-assistant=only] [data-ui=assistant]{flex:1;min-width:0;width:100%;height:100%;display:block;border:0}
+body[data-composition-content][data-composition-assistant=only] [data-ui=assistant]>div:first-child{display:none}
+@media(max-width:700px){
+ /* The actions shoulder holds three icon buttons (30+30+28 + 8px gaps = 104px); a fixed
+    32px track cut 高级查询 and 更多查询设置 off the pane edge. */
+ body[data-composition-content] .bip-query{grid-template-columns:minmax(0,1fr) max-content;row-gap:8px;padding:8px}
+ body[data-composition-content] .bip-query>:first-child{grid-column:1/-1;justify-self:start}
+ body[data-composition-content] .bip-query-scheme{grid-column:1/-1;grid-row:1}
+ body[data-composition-content] .bip-query-fields{grid-column:1;grid-row:2;min-width:0;width:100%;margin-right:0;display:flex;flex-direction:column;gap:8px}
+ body[data-composition-content] .bip-query-actions{grid-column:2;grid-row:2;align-self:start;justify-self:end}
+ body[data-composition-content] .bip-query-field{width:100%;flex:1;padding-right:8px}
+ body[data-composition-content] .bip-query-selected{grid-column:1/-1;grid-row:3;margin-top:8px}
+ body[data-composition-content] .bip-pagination{height:auto;min-height:43px;flex:0 0 auto;flex-wrap:wrap;align-items:flex-start;padding:8px;gap:8px}
+ body[data-composition-content] .bip-pager{flex-wrap:wrap;gap:6px;white-space:nowrap;max-width:100%;margin:0}
+ body[data-composition-content] .bip-selection{flex-wrap:wrap}
+}
+/* Keep the narrowest query form in one column, including its action group. */
+@media(max-width:420px){
+ body[data-composition-content] .bip-query{grid-template-columns:minmax(0,1fr)}
+ body[data-composition-content] .bip-query-actions{grid-column:1;grid-row:3;justify-self:stretch}
+ body[data-composition-content] .bip-query-selected{grid-column:1;grid-row:4}
+}
+[data-layout-node=stack]>[data-layout-node]:not([data-layout-node=overlay]){flex:1;min-height:0}
+[data-layout-node=overlay]{height:auto;flex:none}
+
+.comp-split[data-direction=vertical]>[data-split-child]>[data-pane] .comp-restore{writing-mode:horizontal-tb}
+
+[data-composition] [data-pane][data-maximized=true]{position:fixed;inset:8px;z-index:1000;width:auto;height:auto;background:white}
+.comp-pane-header>span{display:flex;gap:4px}
+
+body[data-composition][data-narrow=true] .comp-canvas [data-grid-cell]{display:contents!important}
+
+body[data-composition-content]>main{padding:0!important;margin:0!important}
+body[data-composition-content] .bip-detail-tabs-shell:not(:has([role=tab])){display:none}
+/* justify-content:flex-end makes the action groups overflow to the left of their own box once
+   the pane is narrower than their combined width, painting 新增 under the dimension radios.
+   Giving the group a full row removes the overflow instead of hiding the buttons. */
+@media(max-width:700px){body[data-composition-content] .bip-query-field{height:auto;min-height:28px}body[data-composition-content] .bip-toolbar{height:auto;min-height:44px;flex-wrap:wrap;gap:6px;padding-top:6px;padding-bottom:6px}body[data-composition-content] .bip-toolbar-actions{flex:1 1 100%;justify-content:flex-start}}

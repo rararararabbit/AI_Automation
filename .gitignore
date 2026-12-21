@@ -1,0 +1,5 @@
+.DS_Store
+.cursor/
+*.zip
+**/.prototype-builder/
+ai-automation-run/delivery.bak-pre-aiworkflow/

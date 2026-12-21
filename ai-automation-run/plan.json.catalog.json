@@ -1,0 +1,261 @@
+{
+  "version": 1,
+  "terminal": "pc",
+  "pcTemplates": {
+    "dashboard": "StandardDashboardTinperTemplate",
+    "list": "StandardListTinperTemplate",
+    "detail": "DetailPageTinperTemplate",
+    "edit": "DetailPageTinperTemplateEdit",
+    "flow": "DetailPageFlowTinperTemplate",
+    "switch": "DetailPageLayoutSwitchTinperTemplate",
+    "tree-list": "ApiSupportPublish",
+    "workbench": "StandardWorkbenchTinperTemplate"
+  },
+  "layoutRecipes": {
+    "basic-horizontal-layout.v1": {
+      "relationship": "base",
+      "base": [
+        "basic-layout-shell"
+      ]
+    },
+    "basic-vertical-layout.v1": {
+      "relationship": "base",
+      "base": [
+        "basic-layout-shell"
+      ]
+    },
+    "standard-list-workspace.v1": {
+      "relationship": "base",
+      "base": [
+        "standard-list"
+      ]
+    },
+    "tree-list.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-list"
+      ],
+      "extends": [
+        "standard-list-workspace.v1"
+      ]
+    },
+    "detail-page-browse-template-tinper.v1": {
+      "relationship": "base",
+      "base": [
+        "standard-detail"
+      ]
+    },
+    "detail-with-assistant.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-detail"
+      ],
+      "extends": [
+        "detail-page-browse-template-tinper.v1"
+      ]
+    },
+    "record-workspace-left-list-detail.v1": {
+      "relationship": "composite",
+      "base": [
+        "standard-list",
+        "standard-detail"
+      ],
+      "extends": [
+        "standard-list-workspace.v1",
+        "detail-with-assistant.v1"
+      ]
+    },
+    "tree-detail-workspace.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-detail"
+      ],
+      "extends": [
+        "detail-page-browse-template-tinper.v1"
+      ]
+    },
+    "tree-edit-workspace.v1": {
+      "relationship": "derived",
+      "base": [
+        "standard-edit"
+      ],
+      "extends": [
+        "detail-page-browse-template-tinper.v1"
+      ]
+    },
+    "table-group-workspace.v1": {
+      "relationship": "composite",
+      "base": [
+        "standard-list"
+      ],
+      "extends": [
+        "standard-list-workspace.v1"
+      ]
+    },
+    "component-workspace.v1": {
+      "relationship": "composite",
+      "base": [
+        "basic-layout-shell"
+      ],
+      "extends": [
+        "basic-horizontal-layout.v1",
+        "basic-vertical-layout.v1"
+      ]
+    }
+  },
+  "primitives": [
+    "page-shell",
+    "workspace-frame",
+    "split",
+    "pane",
+    "stack",
+    "grid",
+    "tabs",
+    "scroll",
+    "overlay"
+  ],
+  "pcFieldTypes": {
+    "text": "text",
+    "number": "number",
+    "money": "money",
+    "date": "date",
+    "textarea": "textarea",
+    "select": "select",
+    "checkbox": "checkbox"
+  },
+  "inlineAlerts": {
+    "types": [
+      "info",
+      "warning",
+      "error",
+      "success"
+    ],
+    "containers": [
+      "page",
+      "businessDialog"
+    ],
+    "property": "inlineAlerts",
+    "item": {
+      "key": "unique identifier",
+      "type": "info | warning | error | success",
+      "text": "continuous original-source text",
+      "closable": "optional boolean; design guideline default false; true requires an explicit close declaration",
+      "sourceQuote": "exact original inline-alert declaration"
+    },
+    "workflow": "workflows/inline-alerts.md",
+    "dynamicConditions": false,
+    "arbitraryHtml": false
+  },
+  "dashboard": {
+    "blocks": [
+      "metric",
+      "chart",
+      "table",
+      "heatmap",
+      "funnel",
+      "organization",
+      "ledger",
+      "notice",
+      "text",
+      "summary"
+    ],
+    "charts": [
+      "line",
+      "area",
+      "bar",
+      "stacked",
+      "combo",
+      "pie",
+      "donut",
+      "scatter",
+      "pareto"
+    ],
+    "actions": [
+      "search",
+      "switch-tab",
+      "switch-card",
+      "drill",
+      "detail",
+      "definitions",
+      "thresholds",
+      "refresh",
+      "fullscreen",
+      "export",
+      "sort",
+      "paginate",
+      "local-action"
+    ]
+  },
+  "documentFieldControls": {
+    "reference": {
+      "offlineSearch": true,
+      "scopedBackfill": true
+    },
+    "period": {
+      "closedOptions": true,
+      "preserveHistorical": true
+    },
+    "numeric": {
+      "precisionMax": 12,
+      "percentageStorage": [
+        "ratio",
+        "percent"
+      ]
+    }
+  },
+  "fieldTypes": {
+    "text": "text",
+    "number": "number",
+    "money": "money",
+    "date": "date",
+    "textarea": "textarea",
+    "select": "select",
+    "checkbox": "checkbox"
+  },
+  "productionCapabilityBoundaries": {
+    "planningLimits": [
+      {
+        "id": "detail-column-formula",
+        "scope": "PC 生产计划明细列",
+        "status": "SUPPORTED",
+        "note": "本地模拟支持原有明细两列非负乘法（两位小数），以及明确声明的同一明细行 2–16 个独立数值列精确求和（0–12 位、half-up、空项传播）。visibleWhen 的 header 作用域控制整列，row 只控制当前行单元格，不删除数据或隐式排除合计。条件计算可声明 formula.when/inactive:blank；原文明示的同一行选项分支可用 case-sum，分别保留求和和手填范围、逐句来源及金额精度，显隐和必填只作用于本行。规则必须带原文、逐项审查；不执行任意 JS 或依赖公式。sum:true 仍是纵向列汇总；entity.detailTotal 仍限两位行金额。",
+        "evidence": "workflows/document-line-items.md"
+      },
+      {
+        "id": "detail-column-minimum",
+        "scope": "PC 生产计划数字明细列",
+        "status": "SUPPORTED",
+        "note": "可编辑列继续按 min / exclusiveMin 做保存校验。标准详情的本实体只读数值列可用 min:0 及本字段的原文声明，在初始数据与通用导入时核对非负值。",
+        "evidence": "workflows/document-line-items.md"
+      },
+      {
+        "id": "local-receipt-link",
+        "scope": "标准 PC 生产计划的浏览器本地订单与收货模拟；不含组合布局或 reference-fidelity",
+        "status": "SUPPORTED",
+        "note": "在收货实体声明 receiptLink，显式映射订单实体/编码、来源订单字段、两侧明细来源、来源行 id 和数量字段，并附原文 sourceQuote。按已保存的合格收货量重算已收与剩余，拒收单独保留；验证非负与来源行归属，重复保存不重复累计。仅支持每个订单数据集对应一个收货数据集；未声明映射时不能以静态值冒充联动。订单实体可声明 detailTotal 汇总行金额；订单详情可在原生 tab 声明 relatedRecords 显示全部关联收货并返回原订单；receiptSummary 可映射合格/拒收合计。均须显式字段映射与原文依据，不含库存、审批等后台规则。",
+        "evidence": "workflows/local-receipt-link.md"
+      }
+    ],
+    "displays": {
+      "supported": [
+        "status-transition",
+        "record-status",
+        "audit-info"
+      ],
+      "unavailable": [
+        {
+          "surface": "approval-workbench",
+          "reason": "审批工作台页签只在非生产构建产出，它指向 assets/approval 的演示单据（固定单号、不读当前记录），接入真实审批服务不在发行范围内；依据 packs/bip-web/runtime/bip-tailwind/EXCEPTIONS.md 的 E03",
+          "evidence": "packs/bip-web/runtime/bip-tailwind/EXCEPTIONS.md"
+        },
+        {
+          "surface": "smart-audit",
+          "reason": "智能审核页签只在非生产构建产出，没有审核服务，不得伪造审核结果；依据 packs/bip-web/runtime/bip-tailwind/EXCEPTIONS.md 的 E03",
+          "evidence": "packs/bip-web/runtime/bip-tailwind/EXCEPTIONS.md"
+        }
+      ]
+    },
+    "approvalService": "不接入流程引擎、权限、待办分派与审批回写；已声明的状态流转只改本交付的本地数据",
+    "sourceOfTruth": "packs/bip-web/runtime/bip-tailwind/EXCEPTIONS.md"
+  }
+}

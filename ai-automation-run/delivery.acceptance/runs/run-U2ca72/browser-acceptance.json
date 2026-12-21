@@ -1,0 +1,2291 @@
+{
+  "schemaVersion": "v1",
+  "runId": "7416bbdb-0ce7-411b-ad27-0085f94eeb58",
+  "status": "PASS",
+  "generator": "yondesign/browser-acceptance@v1",
+  "checks": [
+    {
+      "name": "boot/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationHome/open-page/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "name": "declared-action-rendered/AutomationHome/recent/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "name": "console-clean/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "boot/AutomationFlowList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/AutomationFlowList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/AutomationFlowList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/AutomationFlowList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/AutomationFlowList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowList/search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowList/advanced-search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowList/browse/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "console-clean/AutomationFlowList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/AutomationFlowList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-search/AutomationFlowList/search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-advanced-search/AutomationFlowList/advanced-search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-browse/AutomationFlowList/browse/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "boot/AutomationFlowDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/AutomationFlowDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/AutomationFlowDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/AutomationFlowDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/AutomationFlowDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowDetail/edit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowDetail/return/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "console-clean/AutomationFlowDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/AutomationFlowDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-edit/AutomationFlowDetail/edit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "boot/AutomationFlowEdit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/AutomationFlowEdit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/AutomationFlowEdit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/AutomationFlowEdit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/AutomationFlowEdit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowEdit/save/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowEdit/cancel/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowEdit/return/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowEdit/add-row/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "name": "declared-action-rendered/AutomationFlowEdit/delete-row/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "name": "console-clean/AutomationFlowEdit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/AutomationFlowEdit/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-save-landing/AutomationFlowEdit/save-landing/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "boot/AutomationRunList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/AutomationRunList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/AutomationRunList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/AutomationRunList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/AutomationRunList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationRunList/search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationRunList/advanced-search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationRunList/browse/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "console-clean/AutomationRunList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/AutomationRunList/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-search/AutomationRunList/search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-advanced-search/AutomationRunList/advanced-search/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-browse/AutomationRunList/browse/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "boot/RunLogDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/RunLogDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/RunLogDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/RunLogDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/RunLogDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/RunLogDetail/return/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "console-clean/RunLogDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/RunLogDetail/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "boot/catalog/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/catalog/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/catalog/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/catalog/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/catalog/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/catalog/*/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "console-clean/catalog/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/catalog/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "boot/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "rendered-content/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "no-horizontal-overflow/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "controls-not-clipped/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "styles-cover-classes/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "declared-action-rendered/AutomationHome/open-page/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "name": "declared-action-rendered/AutomationHome/recent/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "name": "workbench-host-tabs/AutomationHome/initial-tabs/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench-host-quick-apps/AutomationHome/quick-apps/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "workbench-host-entry/AutomationHome/entry-page/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "console-clean/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "offline-resources/AutomationHome/pc-1280x800",
+      "status": "PASS"
+    },
+    {
+      "name": "sequence-cancel-switch/AutomationHome/host/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "name": "sequence-confirm-switch/AutomationHome/host/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "name": "sequence-input-protection/AutomationHome/host/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "name": "sequence-save-persist/AutomationHome/host/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "name": "sequence-cancel-discard/AutomationHome/host/pc-1280x800",
+      "status": "NOT_COVERED",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "name": "viewport-not-run/pc-1440x900",
+      "status": "NOT_COVERED",
+      "code": "VIEWPORT_NOT_RUN"
+    },
+    {
+      "name": "viewport-not-run/pc-960",
+      "status": "NOT_COVERED",
+      "code": "VIEWPORT_NOT_RUN"
+    },
+    {
+      "name": "viewport-not-run/pc-720",
+      "status": "NOT_COVERED",
+      "code": "VIEWPORT_NOT_RUN"
+    }
+  ],
+  "failures": [],
+  "target": {
+    "delivery": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/delivery",
+    "platform": "pc",
+    "entry": "AutomationHome",
+    "manifestSha256": "17183bb42783f12aeb2785b05a11492c5140bb2c6fd61bb7bbbfa7fbc0747045",
+    "namespace": "ai-automation",
+    "composition": null,
+    "lifecycle": null,
+    "pages": [
+      {
+        "key": "AutomationHome",
+        "role": "page",
+        "required": [
+          "open-page",
+          "recent"
+        ]
+      },
+      {
+        "key": "AutomationFlowList",
+        "role": "page",
+        "required": [
+          "search",
+          "advanced-search",
+          "browse"
+        ]
+      },
+      {
+        "key": "AutomationFlowDetail",
+        "role": "page",
+        "required": [
+          "edit",
+          "return"
+        ]
+      },
+      {
+        "key": "AutomationFlowEdit",
+        "role": "page",
+        "required": [
+          "save",
+          "cancel",
+          "return",
+          "add-row",
+          "delete-row"
+        ]
+      },
+      {
+        "key": "AutomationRunList",
+        "role": "page",
+        "required": [
+          "search",
+          "advanced-search",
+          "browse"
+        ]
+      },
+      {
+        "key": "RunLogDetail",
+        "role": "page",
+        "required": [
+          "return"
+        ]
+      },
+      {
+        "key": "catalog",
+        "role": "catalog",
+        "required": []
+      },
+      {
+        "key": "AutomationHome",
+        "role": "workbench-host",
+        "required": [
+          "open-page",
+          "recent"
+        ]
+      }
+    ]
+  },
+  "environment": {
+    "driver": "playwright-core@1.63.0",
+    "pinned": "1.63.0",
+    "home": "/Users/yonyou/.prototype-builder/acceptance",
+    "matrixVersion": "v1",
+    "profile": "interaction",
+    "viewports": [
+      "pc-1280x800"
+    ],
+    "untestedViewports": [
+      "pc-1440x900",
+      "pc-960",
+      "pc-720"
+    ],
+    "channel": "chrome",
+    "kernelVersion": "159.0.8154.59"
+  },
+  "static": {
+    "status": "NOT_RUN",
+    "note": "静态层由 scripts/verify.mjs 提供，独立 runner 不重复执行"
+  },
+  "browser": {
+    "status": "PASS",
+    "summary": {
+      "status": "PASS",
+      "assertions": 94,
+      "pass": 80,
+      "fail": 0,
+      "notCovered": 14,
+      "codes": []
+    },
+    "results": [
+      {
+        "id": "boot",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 3513,
+          "identity": "AutomationHome",
+          "rows": 0,
+          "textLength": 712
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 712,
+          "rows": 0,
+          "controls": 76
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 70,
+          "offscreen": [
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-notify"
+          ]
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 14,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": [
+            {
+              "ownerId": "bip-document-field-style",
+              "disabled": false,
+              "readable": true,
+              "ruleCount": 9,
+              "definedClasses": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "open-page",
+        "status": "NOT_COVERED",
+        "code": "NO_ACTION_JUDGEMENT",
+        "evidence": {
+          "reason": "验收器没有该动作的可操作判定"
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "recent",
+        "status": "NOT_COVERED",
+        "code": "NO_ACTION_JUDGEMENT",
+        "evidence": {
+          "reason": "验收器没有该动作的可操作判定"
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "boot",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 34,
+          "identity": "AutomationFlowList",
+          "rows": 8,
+          "textLength": 693
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 693,
+          "rows": 8,
+          "controls": 106
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 31,
+          "offscreen": []
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 132,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": [
+            {
+              "ownerId": "bip-document-field-style",
+              "disabled": false,
+              "readable": true,
+              "ruleCount": 9,
+              "definedClasses": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "search",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "source-query"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "advanced-search",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "advanced-search"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "browse",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-open",
+            "detail"
+          ]
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "sequence-search",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "search",
+        "status": "PASS",
+        "evidence": {
+          "field": "flowCode",
+          "value": "AF-2026-001",
+          "rowsBefore": 8,
+          "rowsAfter": 1,
+          "unmatched": []
+        }
+      },
+      {
+        "id": "sequence-advanced-search",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "advanced-search",
+        "status": "PASS",
+        "evidence": {
+          "saved": true,
+          "autoQuery": false,
+          "queriedAfterSave": true,
+          "rowsBefore": 8,
+          "rowsAfterFilter": 0,
+          "rowsAfterClear": 8
+        }
+      },
+      {
+        "id": "sequence-browse",
+        "page": "AutomationFlowList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "browse",
+        "status": "PASS",
+        "evidence": {
+          "field": "flowCode",
+          "checks": [
+            {
+              "relation": "same-record",
+              "expectedId": "flow-1",
+              "observedId": "flow-1",
+              "expectedDataset": "automationFlow",
+              "observedDataset": "automationFlow",
+              "expectedValue": null,
+              "observedValue": null,
+              "labelKey": null,
+              "displayValue": null,
+              "observedLabel": null,
+              "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/delivery/AutomationFlowDetail.html",
+              "file": "AutomationFlowDetail.html",
+              "key": "flowCode"
+            },
+            {
+              "relation": "same-record",
+              "expectedId": "flow-2",
+              "observedId": "flow-2",
+              "expectedDataset": "automationFlow",
+              "observedDataset": "automationFlow",
+              "expectedValue": null,
+              "observedValue": null,
+              "labelKey": null,
+              "displayValue": null,
+              "observedLabel": null,
+              "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/delivery/AutomationFlowDetail.html",
+              "file": "AutomationFlowDetail.html",
+              "key": "flowCode"
+            }
+          ]
+        }
+      },
+      {
+        "id": "boot",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 30,
+          "identity": "AutomationFlowDetail",
+          "rows": 16,
+          "textLength": 515
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 515,
+          "rows": 16,
+          "controls": 96
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 9,
+          "offscreen": []
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 40,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": [
+            {
+              "ownerId": "bip-document-field-style",
+              "disabled": false,
+              "readable": true,
+              "ruleCount": 9,
+              "definedClasses": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "edit",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-edit"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "return",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-back"
+          ]
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "sequence-edit",
+        "page": "AutomationFlowDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "edit",
+        "status": "PASS",
+        "evidence": {
+          "id": "flow-1",
+          "identityField": "id",
+          "field": "field-flowName",
+          "value": "验收ppe61flowName",
+          "observedValue": "验收ppe61flowName",
+          "saved": true,
+          "clearedFields": [],
+          "others": {
+            "flowCode": {
+              "before": "AF-2026-001",
+              "after": "AF-2026-001"
+            },
+            "triggerDesc": {
+              "before": "采购订单提交后",
+              "after": "采购订单提交后"
+            },
+            "runCount": {
+              "before": 0,
+              "after": 0
+            },
+            "successRate": {
+              "before": "—",
+              "after": "—"
+            },
+            "lastRunAt": {
+              "before": "—",
+              "after": "—"
+            },
+            "owner": {
+              "before": "周敏",
+              "after": "周敏"
+            },
+            "description": {
+              "before": "采购订单提交后自动识别高风险订单，生成风险摘要并提交采购经理审批。",
+              "after": "采购订单提交后自动识别高风险订单，生成风险摘要并提交采购经理审批。"
+            }
+          }
+        }
+      },
+      {
+        "id": "boot",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 27,
+          "identity": "AutomationFlowEdit",
+          "rows": 9,
+          "textLength": 152
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 152,
+          "rows": 9,
+          "controls": 61
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 13,
+          "offscreen": []
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 58,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": [
+            {
+              "ownerId": "bip-document-field-style",
+              "disabled": false,
+              "readable": true,
+              "ruleCount": 9,
+              "definedClasses": [
+                "bip-detail-cell-input"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "save",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-save"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "cancel",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-back"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "return",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-back"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "add-row",
+        "status": "NOT_COVERED",
+        "code": "NO_ACTION_JUDGEMENT",
+        "evidence": {
+          "reason": "验收器没有该动作的可操作判定"
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "delete-row",
+        "status": "NOT_COVERED",
+        "code": "NO_ACTION_JUDGEMENT",
+        "evidence": {
+          "reason": "验收器没有该动作的可操作判定"
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "sequence-save-landing",
+        "page": "AutomationFlowEdit",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "save-landing",
+        "status": "PASS",
+        "evidence": {
+          "saveNavigation": "detail",
+          "expected": "AutomationFlowDetail.html",
+          "landed": "AutomationFlowDetail.html",
+          "pageKey": "AutomationFlowDetail",
+          "saveAction": "clicked",
+          "storageKey": "delivery:ai-automation:records:automationFlow",
+          "identityField": "id",
+          "recordId": "flow-1",
+          "written": {
+            "id": "field-flowName",
+            "key": "flowName",
+            "value": "验收6tv7qflowName"
+          },
+          "saved": true,
+          "reopened": true,
+          "visibleRecordId": "flow-1",
+          "reopenedValue": "验收6tv7qflowName",
+          "observedValue": "验收6tv7qflowName",
+          "sameRecordCount": true,
+          "changedOtherFields": [],
+          "changedOtherRecords": false,
+          "omitted": []
+        }
+      },
+      {
+        "id": "boot",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 32,
+          "identity": "AutomationRunList",
+          "rows": 4,
+          "textLength": 440
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 440,
+          "rows": 4,
+          "controls": 88
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 23,
+          "offscreen": []
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 132,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": [
+            {
+              "ownerId": "bip-document-field-style",
+              "disabled": false,
+              "readable": true,
+              "ruleCount": 9,
+              "definedClasses": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "search",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "source-query"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "advanced-search",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "advanced-search"
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "browse",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-open",
+            "detail"
+          ]
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "sequence-search",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "search",
+        "status": "PASS",
+        "evidence": {
+          "field": "runNo",
+          "value": "RUN-8821",
+          "rowsBefore": 4,
+          "rowsAfter": 1,
+          "unmatched": []
+        }
+      },
+      {
+        "id": "sequence-advanced-search",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "advanced-search",
+        "status": "PASS",
+        "evidence": {
+          "saved": true,
+          "autoQuery": false,
+          "queriedAfterSave": true,
+          "rowsBefore": 4,
+          "rowsAfterFilter": 0,
+          "rowsAfterClear": 4
+        }
+      },
+      {
+        "id": "sequence-browse",
+        "page": "AutomationRunList",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "sequence": "browse",
+        "status": "PASS",
+        "evidence": {
+          "field": "runNo",
+          "checks": [
+            {
+              "relation": "same-record",
+              "expectedId": "run-1",
+              "observedId": "run-1",
+              "expectedDataset": "automationRun",
+              "observedDataset": "automationRun",
+              "expectedValue": null,
+              "observedValue": null,
+              "labelKey": null,
+              "displayValue": null,
+              "observedLabel": null,
+              "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/delivery/RunLogDetail.html",
+              "file": "RunLogDetail.html",
+              "key": "runNo"
+            },
+            {
+              "relation": "same-record",
+              "expectedId": "run-2",
+              "observedId": "run-2",
+              "expectedDataset": "automationRun",
+              "observedDataset": "automationRun",
+              "expectedValue": null,
+              "observedValue": null,
+              "labelKey": null,
+              "displayValue": null,
+              "observedLabel": null,
+              "path": "/Users/yonyou/Documents/AICoding/AI_Automation/ai-automation-run/delivery/RunLogDetail.html",
+              "file": "RunLogDetail.html",
+              "key": "runNo"
+            }
+          ]
+        }
+      },
+      {
+        "id": "boot",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 28,
+          "identity": "RunLogDetail",
+          "rows": 10,
+          "textLength": 600
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 600,
+          "rows": 10,
+          "controls": 40
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 4,
+          "offscreen": []
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 40,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": [
+            {
+              "ownerId": "bip-document-field-style",
+              "disabled": false,
+              "readable": true,
+              "ruleCount": 9,
+              "definedClasses": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "action": "return",
+        "status": "PASS",
+        "evidence": {
+          "via": [
+            "record-back"
+          ]
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "RunLogDetail",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "boot",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 80,
+          "identity": null,
+          "rows": 0,
+          "textLength": 104
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 104,
+          "rows": 0,
+          "controls": 0
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 0,
+          "offscreen": []
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 0,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": []
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "action": "*",
+        "status": "PASS",
+        "evidence": {
+          "note": "该页未声明动作"
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "catalog",
+        "platform": "pc",
+        "role": "catalog",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "boot",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "waitedMs": 25,
+          "identity": "AutomationHome",
+          "rows": 0,
+          "textLength": 712
+        }
+      },
+      {
+        "id": "rendered-content",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "textLength": 712,
+          "rows": 0,
+          "controls": 76
+        }
+      },
+      {
+        "id": "no-horizontal-overflow",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "scrollWidth": 1280,
+          "viewport": 1280
+        }
+      },
+      {
+        "id": "controls-not-clipped",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "visible": 70,
+          "offscreen": [
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-notify",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-open",
+            "wb-home-notify"
+          ]
+        }
+      },
+      {
+        "id": "styles-cover-classes",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "used": 14,
+          "defined": 1080,
+          "cssFiles": 6,
+          "inlineStyleSheets": [
+            {
+              "ownerId": "bip-document-field-style",
+              "disabled": false,
+              "readable": true,
+              "ruleCount": 9,
+              "definedClasses": []
+            }
+          ]
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "action": "open-page",
+        "status": "NOT_COVERED",
+        "code": "NO_ACTION_JUDGEMENT",
+        "evidence": {
+          "reason": "验收器没有该动作的可操作判定"
+        }
+      },
+      {
+        "id": "declared-action-rendered",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "action": "recent",
+        "status": "NOT_COVERED",
+        "code": "NO_ACTION_JUDGEMENT",
+        "evidence": {
+          "reason": "验收器没有该动作的可操作判定"
+        }
+      },
+      {
+        "id": "workbench-host-tabs",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "sequence": "initial-tabs",
+        "status": "PASS",
+        "evidence": {
+          "expected": [
+            "AutomationHome",
+            "AutomationFlowList",
+            "AutomationRunList"
+          ],
+          "registered": [
+            "AutomationFlowList",
+            "AutomationFlowDetail",
+            "AutomationFlowEdit",
+            "AutomationRunList",
+            "RunLogDetail"
+          ],
+          "rendered": [
+            "AutomationHome",
+            "AutomationFlowList",
+            "AutomationRunList"
+          ],
+          "missing": [],
+          "unexpected": [],
+          "unregistered": []
+        }
+      },
+      {
+        "id": "workbench-host-quick-apps",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "sequence": "quick-apps",
+        "status": "PASS",
+        "evidence": {
+          "expected": [
+            "AutomationFlowList",
+            "AutomationRunList"
+          ],
+          "rendered": [
+            "AutomationFlowList",
+            "AutomationRunList"
+          ],
+          "missing": [],
+          "unexpected": [],
+          "duplicates": []
+        }
+      },
+      {
+        "id": "workbench-host-entry",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "sequence": "entry-page",
+        "status": "PASS",
+        "evidence": {
+          "expected": null,
+          "active": "AutomationHome",
+          "frames": []
+        }
+      },
+      {
+        "id": "console-clean",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "count": 0
+        }
+      },
+      {
+        "id": "offline-resources",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "workbench-host",
+        "viewport": "pc-1280x800",
+        "status": "PASS",
+        "evidence": {
+          "externalHosts": 0,
+          "failedLocal": 0
+        }
+      },
+      {
+        "id": "sequence-cancel-switch",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "slot": "host",
+        "status": "NOT_COVERED",
+        "code": "NO_COMPOSITION_HOST",
+        "evidence": {
+          "reason": "本交付没有组合式工作台宿主（contract.composition 里没有 record 关系），sequence-cancel-switch、sequence-confirm-switch、sequence-input-protection、sequence-save-persist、sequence-cancel-discard 这五条按 PC 的\"宿主内换记录\"形状没有发生的场所；需求若承诺了它们，就不能把本层的\"结构断言全过\"读成这些行为被验证过；本轮在同一交付上真断的序列行是 sequence-search、sequence-advanced-search、sequence-browse、sequence-edit、sequence-save-landing，要对照的是那些行而不是这五条的缺席",
+          "judgedThisRun": [
+            "sequence-search",
+            "sequence-advanced-search",
+            "sequence-browse",
+            "sequence-edit",
+            "sequence-save-landing"
+          ],
+          "entry": "AutomationHome",
+          "composition": null,
+          "pages": [
+            "AutomationHome",
+            "AutomationFlowList",
+            "AutomationFlowDetail",
+            "AutomationFlowEdit",
+            "AutomationRunList",
+            "RunLogDetail",
+            "catalog",
+            "AutomationHome"
+          ]
+        }
+      },
+      {
+        "id": "sequence-confirm-switch",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "slot": "host",
+        "status": "NOT_COVERED",
+        "code": "NO_COMPOSITION_HOST",
+        "evidence": {
+          "reason": "本交付没有组合式工作台宿主（contract.composition 里没有 record 关系），sequence-cancel-switch、sequence-confirm-switch、sequence-input-protection、sequence-save-persist、sequence-cancel-discard 这五条按 PC 的\"宿主内换记录\"形状没有发生的场所；需求若承诺了它们，就不能把本层的\"结构断言全过\"读成这些行为被验证过；本轮在同一交付上真断的序列行是 sequence-search、sequence-advanced-search、sequence-browse、sequence-edit、sequence-save-landing，要对照的是那些行而不是这五条的缺席",
+          "judgedThisRun": [
+            "sequence-search",
+            "sequence-advanced-search",
+            "sequence-browse",
+            "sequence-edit",
+            "sequence-save-landing"
+          ],
+          "entry": "AutomationHome",
+          "composition": null,
+          "pages": [
+            "AutomationHome",
+            "AutomationFlowList",
+            "AutomationFlowDetail",
+            "AutomationFlowEdit",
+            "AutomationRunList",
+            "RunLogDetail",
+            "catalog",
+            "AutomationHome"
+          ]
+        }
+      },
+      {
+        "id": "sequence-input-protection",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "slot": "host",
+        "status": "NOT_COVERED",
+        "code": "NO_COMPOSITION_HOST",
+        "evidence": {
+          "reason": "本交付没有组合式工作台宿主（contract.composition 里没有 record 关系），sequence-cancel-switch、sequence-confirm-switch、sequence-input-protection、sequence-save-persist、sequence-cancel-discard 这五条按 PC 的\"宿主内换记录\"形状没有发生的场所；需求若承诺了它们，就不能把本层的\"结构断言全过\"读成这些行为被验证过；本轮在同一交付上真断的序列行是 sequence-search、sequence-advanced-search、sequence-browse、sequence-edit、sequence-save-landing，要对照的是那些行而不是这五条的缺席",
+          "judgedThisRun": [
+            "sequence-search",
+            "sequence-advanced-search",
+            "sequence-browse",
+            "sequence-edit",
+            "sequence-save-landing"
+          ],
+          "entry": "AutomationHome",
+          "composition": null,
+          "pages": [
+            "AutomationHome",
+            "AutomationFlowList",
+            "AutomationFlowDetail",
+            "AutomationFlowEdit",
+            "AutomationRunList",
+            "RunLogDetail",
+            "catalog",
+            "AutomationHome"
+          ]
+        }
+      },
+      {
+        "id": "sequence-save-persist",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "slot": "host",
+        "status": "NOT_COVERED",
+        "code": "NO_COMPOSITION_HOST",
+        "evidence": {
+          "reason": "本交付没有组合式工作台宿主（contract.composition 里没有 record 关系），sequence-cancel-switch、sequence-confirm-switch、sequence-input-protection、sequence-save-persist、sequence-cancel-discard 这五条按 PC 的\"宿主内换记录\"形状没有发生的场所；需求若承诺了它们，就不能把本层的\"结构断言全过\"读成这些行为被验证过；本轮在同一交付上真断的序列行是 sequence-search、sequence-advanced-search、sequence-browse、sequence-edit、sequence-save-landing，要对照的是那些行而不是这五条的缺席",
+          "judgedThisRun": [
+            "sequence-search",
+            "sequence-advanced-search",
+            "sequence-browse",
+            "sequence-edit",
+            "sequence-save-landing"
+          ],
+          "entry": "AutomationHome",
+          "composition": null,
+          "pages": [
+            "AutomationHome",
+            "AutomationFlowList",
+            "AutomationFlowDetail",
+            "AutomationFlowEdit",
+            "AutomationRunList",
+            "RunLogDetail",
+            "catalog",
+            "AutomationHome"
+          ]
+        }
+      },
+      {
+        "id": "sequence-cancel-discard",
+        "page": "AutomationHome",
+        "platform": "pc",
+        "role": "page",
+        "viewport": "pc-1280x800",
+        "slot": "host",
+        "status": "NOT_COVERED",
+        "code": "NO_COMPOSITION_HOST",
+        "evidence": {
+          "reason": "本交付没有组合式工作台宿主（contract.composition 里没有 record 关系），sequence-cancel-switch、sequence-confirm-switch、sequence-input-protection、sequence-save-persist、sequence-cancel-discard 这五条按 PC 的\"宿主内换记录\"形状没有发生的场所；需求若承诺了它们，就不能把本层的\"结构断言全过\"读成这些行为被验证过；本轮在同一交付上真断的序列行是 sequence-search、sequence-advanced-search、sequence-browse、sequence-edit、sequence-save-landing，要对照的是那些行而不是这五条的缺席",
+          "judgedThisRun": [
+            "sequence-search",
+            "sequence-advanced-search",
+            "sequence-browse",
+            "sequence-edit",
+            "sequence-save-landing"
+          ],
+          "entry": "AutomationHome",
+          "composition": null,
+          "pages": [
+            "AutomationHome",
+            "AutomationFlowList",
+            "AutomationFlowDetail",
+            "AutomationFlowEdit",
+            "AutomationRunList",
+            "RunLogDetail",
+            "catalog",
+            "AutomationHome"
+          ]
+        }
+      },
+      {
+        "id": "viewport-not-run",
+        "page": null,
+        "platform": "pc",
+        "role": "viewport",
+        "viewport": "pc-1440x900",
+        "status": "NOT_COVERED",
+        "code": "VIEWPORT_NOT_RUN",
+        "evidence": {
+          "reason": "单视口交互档未验证此视口；多视口检查需运行 full"
+        }
+      },
+      {
+        "id": "viewport-not-run",
+        "page": null,
+        "platform": "pc",
+        "role": "viewport",
+        "viewport": "pc-960",
+        "status": "NOT_COVERED",
+        "code": "VIEWPORT_NOT_RUN",
+        "evidence": {
+          "reason": "单视口交互档未验证此视口；多视口检查需运行 full"
+        }
+      },
+      {
+        "id": "viewport-not-run",
+        "page": null,
+        "platform": "pc",
+        "role": "viewport",
+        "viewport": "pc-720",
+        "status": "NOT_COVERED",
+        "code": "VIEWPORT_NOT_RUN",
+        "evidence": {
+          "reason": "单视口交互档未验证此视口；多视口检查需运行 full"
+        }
+      }
+    ]
+  },
+  "parity": {
+    "status": "NOT_RUN",
+    "note": "像素/结构等价未签核（D7），浏览器通过不等于还原通过"
+  },
+  "notCovered": [
+    {
+      "page": "AutomationHome",
+      "action": "open-page",
+      "viewport": "pc-1280x800",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "page": "AutomationHome",
+      "action": "recent",
+      "viewport": "pc-1280x800",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "page": "AutomationFlowEdit",
+      "action": "add-row",
+      "viewport": "pc-1280x800",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "page": "AutomationFlowEdit",
+      "action": "delete-row",
+      "viewport": "pc-1280x800",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "page": "AutomationHome",
+      "action": "open-page",
+      "viewport": "pc-1280x800",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "page": "AutomationHome",
+      "action": "recent",
+      "viewport": "pc-1280x800",
+      "code": "NO_ACTION_JUDGEMENT"
+    },
+    {
+      "page": "AutomationHome",
+      "viewport": "pc-1280x800",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "page": "AutomationHome",
+      "viewport": "pc-1280x800",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "page": "AutomationHome",
+      "viewport": "pc-1280x800",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "page": "AutomationHome",
+      "viewport": "pc-1280x800",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "page": "AutomationHome",
+      "viewport": "pc-1280x800",
+      "code": "NO_COMPOSITION_HOST"
+    },
+    {
+      "page": null,
+      "viewport": "pc-1440x900",
+      "code": "VIEWPORT_NOT_RUN"
+    },
+    {
+      "page": null,
+      "viewport": "pc-960",
+      "code": "VIEWPORT_NOT_RUN"
+    },
+    {
+      "page": null,
+      "viewport": "pc-720",
+      "code": "VIEWPORT_NOT_RUN"
+    }
+  ],
+  "timing": {
+    "totalMs": 33922,
+    "budgetMs": 180000,
+    "overBudget": false,
+    "cleanup": {
+      "strategy": "graceful",
+      "graceMs": 1000,
+      "elapsedMs": 162,
+      "terminationRequested": false,
+      "contextsBeforeCleanup": 0,
+      "processId": 78244,
+      "processExited": true,
+      "exitCode": 0,
+      "signal": null
+    },
+    "slowest": [
+      {
+        "page": "AutomationHome",
+        "viewport": "pc-1280x800",
+        "ms": 5401,
+        "requests": 0
+      },
+      {
+        "page": "AutomationFlowList",
+        "viewport": "pc-1280x800",
+        "ms": 1661,
+        "requests": 0
+      },
+      {
+        "page": "AutomationRunList",
+        "viewport": "pc-1280x800",
+        "ms": 677,
+        "requests": 0
+      },
+      {
+        "page": "AutomationFlowDetail",
+        "viewport": "pc-1280x800",
+        "ms": 634,
+        "requests": 0
+      },
+      {
+        "page": "AutomationFlowEdit",
+        "viewport": "pc-1280x800",
+        "ms": 606,
+        "requests": 0
+      }
+    ],
+    "perTarget": [
+      {
+        "page": "AutomationHome",
+        "viewport": "pc-1280x800",
+        "ms": 5401,
+        "requests": 0
+      },
+      {
+        "page": "AutomationFlowList",
+        "viewport": "pc-1280x800",
+        "ms": 1661,
+        "requests": 0
+      },
+      {
+        "page": "AutomationFlowDetail",
+        "viewport": "pc-1280x800",
+        "ms": 634,
+        "requests": 0
+      },
+      {
+        "page": "AutomationFlowEdit",
+        "viewport": "pc-1280x800",
+        "ms": 606,
+        "requests": 0
+      },
+      {
+        "page": "AutomationRunList",
+        "viewport": "pc-1280x800",
+        "ms": 677,
+        "requests": 0
+      },
+      {
+        "page": "RunLogDetail",
+        "viewport": "pc-1280x800",
+        "ms": 606,
+        "requests": 0
+      },
+      {
+        "page": "catalog",
+        "viewport": "pc-1280x800",
+        "ms": 345,
+        "requests": 0
+      },
+      {
+        "page": "AutomationHome",
+        "viewport": "pc-1280x800",
+        "ms": 603,
+        "requests": 0
+      }
+    ]
+  }
+}

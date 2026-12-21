@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["id", "business_task", "user_roles", "page_skeleton", "closest_template", "structural_differences", "decision", "mastergo_sources", "component_gaps", "reuse_value", "expected_reuse_count", "validation_plan", "evidence_status"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "business_task": { "type": "string", "minLength": 1 },
+    "user_roles": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "page_skeleton": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "closest_template": { "type": "string", "minLength": 1 },
+    "structural_differences": { "type": "array", "items": { "type": "string" } },
+    "decision": { "type": "string", "enum": ["reuse_existing", "extend_existing", "add_composite_component", "add_template", "not_supported"] },
+    "mastergo_sources": { "type": "array", "items": { "type": "string" } },
+    "component_gaps": { "type": "array", "items": { "type": "string" } },
+    "reuse_value": { "type": "string", "minLength": 1 },
+    "expected_reuse_count": { "type": "number" },
+    "validation_plan": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "evidence_status": { "type": "string", "enum": ["verified", "pending"] }
+  },
+  "additionalProperties": false
+}

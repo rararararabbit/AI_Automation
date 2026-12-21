@@ -1,0 +1,7 @@
+interface:
+  display_name: "BIP交互页面生成"
+  short_description: "确认线框后生成BIP页面"
+  default_prompt: "使用 $bip-interactive-page-builder 仅在阶段 1、阶段 2 均已明确确认后执行阶段 3，自动匹配 BIP 运行态能力生成标准可交互页面和独立 HTML；页面产出后执行阶段 4，针对 HTML 交互方案使用明确中文名称生成交互设计说明，不展示内部编号、组件标识或设计策略追溯。"
+
+policy:
+  allow_implicit_invocation: true
