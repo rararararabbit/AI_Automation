@@ -138,7 +138,7 @@
     var kind = props.kind;
     var st = window.React.useState(true);
     var folded = st[0], setFolded = st[1];
-    var m = kind === 'flow' ? bridge.flowQuery() : (kind === 'try' ? bridge.tryQuery() : (kind === 'todo' ? bridge.todoQuery() : bridge.runQuery()));
+    var m = kind === 'flow' ? bridge.flowQuery() : (kind === 'todo' ? bridge.todoQuery() : bridge.runQuery());
 
     function Field(label, control) {
       return e('label', { className: 'tq-field', key: label },
@@ -177,18 +177,6 @@
       resetAct = function () { bridge.act('flow-reset'); };
       saveAct = function () { bridge.act('flow-scheme-add'); };
       removeChip = function (field) { bridge.removeFlowChip(field); };
-      chips = m.chips || [];
-    } else if (kind === 'try') {
-      fields.push(Field('搜索', e(TN.Input, {
-        value: m.keyword, placeholder: '请输入关键词', style: { width: '100%' }, fieldid: 'try-query-keyword',
-        onChange: function (v) { bridge.setTryKeyword(valueOf(v)); },
-        onKeyDown: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); bridge.act('try-query'); } }
-      })));
-      fields.push(Field('所属场景', sel(m.sceneValue, m.sceneOptions, function (v) { bridge.setTryScene(valueOf(v)); })));
-      searchAct = function () { bridge.act('try-query'); };
-      resetAct = function () { bridge.act('try-reset'); };
-      saveAct = function () { bridge.act('flow-scheme-add'); };
-      removeChip = function (field) { bridge.removeTryChip(field); };
       chips = m.chips || [];
     } else if (kind === 'todo') {
       fields.push(Field('自动化名称', e(TN.Input, {
@@ -531,91 +519,42 @@
     return e('div', { className: 'aw-todo-view', ref: tw[0] }, bar, content);
   }
 
-  function trySwitchGroup(currentView, bridge) {
-    var e = window.React.createElement;
-    var TN = window.TinperNext;
-    return e(TN.Radio.Group, {
-      className: 'aw-todo-view-switch',
-      selectedValue: currentView || 'card',
-      fieldid: 'try-view-switch',
-      onChange: function (v) {
-        var val = typeof v === 'string' ? v : (v && v.target ? v.target.value : '');
-        if (val === 'card' || val === 'table') bridge.setTryView(val);
-      }
-    },
-      e(TN.Radio.Button, { value: 'card', title: '卡片视图', 'aria-label': '卡片视图' },
-        e('span', { className: 'bip-glyph', 'aria-hidden': true }, '\ue6a1')),
-      e(TN.Radio.Button, { value: 'table', title: '表格视图', 'aria-label': '表格视图' },
-        e('span', { className: 'bip-glyph', 'aria-hidden': true }, '\ue6be'))
-    );
-  }
-
-  function TryViewSwitchView(props) {
-    var e = window.React.createElement;
-    var bridge = window.AWTinperBridge;
-    var m = bridge.tryExamples();
-    return trySwitchGroup(m.view, bridge);
-  }
-
   function TrySectionView(props) {
     var e = window.React.createElement;
     var TN = window.TinperNext;
     var bridge = window.AWTinperBridge;
     var m = bridge.tryExamples();
-    var view = m.view || 'card';
     var selPair = window.React.useState(null);
     var selKey = selPair[0], setSelKey = selPair[1];
-    var tw = useTableWidth();
     function onFill(item) {
       setSelKey(item.id);
       bridge.fillWelcomePrompt(item.prompt);
     }
-    var body = null;
-    if (!m.items.length) {
-      body = e(TN.Empty, { description: '暂无匹配的示例' });
-    } else if (view === 'table') {
-      var tcol = TN.Table.Column;
-      var descW = Math.max(180, Math.round(tw[1] - 220 - 112 - 112 - 96));
-      var tcols = [
-        e(tcol, { key: 'title', dataIndex: 'title', title: '示例名称', width: 220, render: function (v, row) {
-          return linkButton({ label: v, fieldid: 'try-row-name-' + row.id, onClick: function () { onFill(row); } }, bridge);
-        } }),
-        e(tcol, { key: 'kind', dataIndex: 'kind', title: '类型', width: 112, render: function (v, row) { return statusTag(v, row.tone); } }),
-        e(tcol, { key: 'scene', dataIndex: 'scene', title: '所属场景', width: 112 }),
-        e(tcol, { key: 'desc', dataIndex: 'desc', title: '需求描述', width: descW, render: function (v) { return e('span', { className: 'aw-tn-desc', title: v }, v); } }),
-        e(tcol, { key: 'ops', title: '操作', width: 96, align: 'left', render: function (_, row) {
-          return linkButton({ label: '使用', fieldid: 'try-row-fill-' + row.id, onClick: function () { onFill(row); } }, bridge);
-        } })
-      ];
-      body = e('div', { className: 'aw-tn-table-wrap' },
-        e(TN.Table, { data: m.items, rowKey: 'id', pagination: false, size: 'sm', locale: { emptyText: e(TN.Empty, { description: '暂无匹配的示例' }) } }, tcols));
-    } else {
-      body = e('div', { className: 'aw-try-card-grid' }, m.items.map(function (item) {
-        return e('div', {
-          key: item.id,
-          className: 'aw-spec-card' + (selKey === item.id ? ' is-selected' : ''),
-          role: 'button',
-          tabIndex: 0,
-          fieldid: 'try-card-' + item.id,
-          onClick: function () { onFill(item); }
-        },
-          e('div', { className: 'aw-spec-card-main' },
-            e('div', { className: 'aw-spec-card-head aw-spec-card-head-lead' },
-              e('span', { className: 'yw-cap-tag', 'data-tone': item.tone }, item.kind),
-              e('span', { className: 'aw-spec-card-title' }, item.title)),
-            e('div', { className: 'aw-spec-card-meta' },
-              e('span', { className: 'aw-spec-card-line', title: item.desc }, item.desc))),
-          e('div', { className: 'aw-spec-card-foot', onClick: function (ev) { ev.stopPropagation(); } },
-            e('div', { className: 'aw-spec-card-btns' },
-              e('button', {
-                type: 'button',
-                className: 'aw-spec-card-btn',
-                fieldid: 'try-card-fill-' + item.id,
-                onClick: function (ev) { ev.preventDefault(); onFill(item); }
-              }, '填入需求'))));
-      }));
-    }
-    return e('div', { className: 'aw-try-section', ref: tw[0] }, body);
+    if (!m.items.length) return e(TN.Empty, { description: '暂无示例' });
+    return e('div', { className: 'aw-try-card-grid' }, m.items.map(function (item) {
+      return e('div', {
+        key: item.id,
+        className: 'aw-spec-card' + (selKey === item.id ? ' is-selected' : ''),
+        role: 'button',
+        tabIndex: 0,
+        fieldid: 'try-card-' + item.id,
+        onClick: function () { onFill(item); }
+      },
+        e('div', { className: 'aw-spec-card-main' },
+          e('div', { className: 'aw-spec-card-head aw-spec-card-head-lead' },
+            e('span', { className: 'yw-cap-tag', 'data-tone': item.tone }, item.kind),
+            e('span', { className: 'aw-spec-card-title' }, item.title)),
+          e('div', { className: 'aw-spec-card-meta' },
+            e('span', { className: 'aw-spec-card-line', title: item.desc }, item.desc))),
+        e('div', { className: 'aw-spec-card-foot', onClick: function (ev) { ev.stopPropagation(); } },
+          e('div', { className: 'aw-spec-card-btns' },
+            e('button', {
+              type: 'button',
+              className: 'aw-spec-card-btn',
+              fieldid: 'try-card-fill-' + item.id,
+              onClick: function (ev) { ev.preventDefault(); onFill(item); }
+            }, '填入需求'))));
+    }));
   }
 
   function BtnView(props) {
@@ -653,7 +592,7 @@
       var bridge = window.AWTinperBridge;
       var e = window.React.createElement;
       var host = scope && scope.querySelectorAll ? scope : document;
-      var slots = host.querySelectorAll('[data-region=tinper-status-select],[data-region=tinper-sort-select],[data-region=tinper-run-select],[data-region=tinper-flow-select],[data-region=tinper-bulk],[data-region=tn-btn],[data-region=tn-tag],[data-region=tinper-flow-query],[data-region=run-tq-query],[data-region=tinper-flow-table],[data-region=tinper-run-query],[data-region=tinper-run-table],[data-region=tinper-todo-cards],[data-region=tinper-try-section],[data-region=tinper-try-query],[data-region=tinper-todo-query],[data-region=tinper-try-view-switch],[data-region=tinper-empty]');
+      var slots = host.querySelectorAll('[data-region=tinper-status-select],[data-region=tinper-sort-select],[data-region=tinper-run-select],[data-region=tinper-flow-select],[data-region=tinper-bulk],[data-region=tn-btn],[data-region=tn-tag],[data-region=tinper-flow-query],[data-region=run-tq-query],[data-region=tinper-flow-table],[data-region=tinper-run-query],[data-region=tinper-run-table],[data-region=tinper-todo-cards],[data-region=tinper-try-section],[data-region=tinper-todo-query],[data-region=tinper-empty]');
       Array.prototype.forEach.call(slots, function (slot) {
         var region = slot.getAttribute('data-region');
         var el = null;
@@ -715,10 +654,6 @@
           el = e(TodoCardsView, {});
         } else if (region === 'tinper-try-section' && bridge && typeof bridge.tryExamples === 'function') {
           el = e(TrySectionView, {});
-        } else if (region === 'tinper-try-view-switch' && bridge && typeof bridge.tryExamples === 'function') {
-          el = e(TryViewSwitchView, {});
-        } else if (region === 'tinper-try-query') {
-          el = e(TqQueryBar, { kind: 'try' });
         } else if (region === 'tinper-todo-query') {
           el = e(TqQueryBar, { kind: 'todo' });
         } else if (region === 'tinper-empty' && window.TinperNext.Empty) {

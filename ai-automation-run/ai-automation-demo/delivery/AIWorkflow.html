@@ -533,8 +533,7 @@ dialog.aw-code-modal footer .aw-spacer{flex:1}
 .aw-home-subtabs>[role=tabpanel]{padding:0;min-width:0}
 .aw-home-subtabs>#aw-home-panel-todo{padding-top:0}
 #aw-home-panel-todo .aw-tq-wrap{margin-bottom:0}
-#aw-home-panel-try .aw-tq-wrap{margin-bottom:0}
-#aw-home-panel-todo .aw-todo{margin-top:0;margin-bottom:0}.aw-home-subtabs>#aw-home-panel-try{padding-top:0}
+#aw-home-panel-todo .aw-todo{margin-top:0;margin-bottom:0}.aw-home-subtabs>#aw-home-panel-try{padding-top:12px}
 .aw-home-subtabs>[role=tabpanel][hidden]{display:none}
 .aw-home-subtabs .yw-cap{margin:0}
 .aw-home-subtabs .yw-cap-head{margin:8px 0 8px}
@@ -924,11 +923,6 @@ dialog.aw-code-modal footer .aw-spacer{flex:1}
 .aw-todo-view-switch .wui-radio-button{min-width:32px;padding:0 8px}
 .aw-todo-view-switch .wui-radio-button .wui-radio-button-label{padding:0;margin:0}
 .aw-todo-view-switch .bip-glyph{font-size:14px;line-height:1}
-.aw-try-query-wrap{margin:0}
-.aw-try-query-wrap .bip-business-query-shell{margin-bottom:0}
-.aw-try-view-bar{display:flex;align-items:center;justify-content:flex-end;margin:0;padding:8px 0}
-.aw-try-view-bar>div{display:flex;align-items:center}
-.aw-try-query-wrap .bip-query{border-bottom:1px solid var(--yd-list-line,#e5e7eb)}
 .aw-try-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
 
 @media (max-width:900px){.aw-try-card-grid{grid-template-columns:1fr}}
@@ -1122,7 +1116,7 @@ dialog.yd-modal .yd-title > h2{margin:0;font-size:var(--ynfw-font-size-title-mod
 <script src="assets/vendor/tn-runtime/react.production.min.js"></script>
 <script src="assets/vendor/tn-runtime/react-dom.production.min.js"></script>
 <script src="assets/vendor/tn-runtime/tinper-next.min.js?v=tn2"></script>
-<script src="assets/js/aw-tinper-islands.js?v=tn22"></script>
+<script src="assets/js/aw-tinper-islands.js?v=tn23"></script>
 <script>
 (function () {
   'use strict';
@@ -3344,11 +3338,6 @@ dialog.yd-modal .yd-title > h2{margin:0;font-size:var(--ynfw-font-size-title-mod
     if (window.AWTinperIslands) window.AWTinperIslands.refresh(panel || root);
   }
 
-  function refreshTrySection() {
-    var panel = root.querySelector('#aw-home-panel-try');
-    if (window.AWTinperIslands) window.AWTinperIslands.refresh(panel || root);
-  }
-
   function ywCapabilityHtml() {
     var cards = [];
     YW_CAPABILITY.forEach(function (col) {
@@ -3822,8 +3811,6 @@ dialog.yd-modal .yd-title > h2{margin:0;font-size:var(--ynfw-font-size-title-mod
           '</div></div></div>' +
         '</div>' +
         '<div id="aw-home-panel-try" role="tabpanel" data-panel="try" aria-labelledby="aw-home-tab-try">' +
-          '<div data-region="tinper-try-query"></div>' +
-          '<div class="aw-try-view-bar"><div data-region="tinper-try-view-switch"></div></div>' +
           '<div data-region="welcome-cap-host">' + ywCapabilityHtml() + '</div>' +
         '</div>' +
         '<div id="aw-home-panel-todo" role="tabpanel" data-panel="todo" aria-labelledby="aw-home-tab-todo" hidden>' +
@@ -4606,21 +4593,8 @@ dialog.yd-modal .yd-title > h2{margin:0;font-size:var(--ynfw-font-size-title-mod
       startNewFlow(genBox ? genBox.value : '');
       return;
     }
-    if (act === 'try-reset') {
-      state.tryKeyword = '';
-      state.tryScene = 'all';
-      refreshTrySection();
-      return;
-    }
-    if (act === 'try-query') { refreshTrySection(); return; }
     if (act === 'todo-query') { refreshTodoSection(); return; }
     if (act === 'todo-reset') { state.todoKeyword = ''; state.todoKind = 'all'; refreshTodoSection(); return; }
-    if (act === 'try-chip-x') {
-      if (target.dataset.field === 'kw') state.tryKeyword = '';
-      else if (target.dataset.field === 'scene') state.tryScene = 'all';
-      refreshTrySection();
-      return;
-    }
     if (act === 'flow-query') { updateWelcomeList(); return; }
     if (act === 'flow-reset') {
       state.welcomeKeyword = '';
@@ -4806,11 +4780,6 @@ dialog.yd-modal .yd-title > h2{margin:0;font-size:var(--ynfw-font-size-title-mod
       state.runQ[target.dataset.runQ] = target.value;
       state.runPage = 1;
       updateRunList();
-      return;
-    }
-    if (target.dataset.tryQ === 'kw') {
-      state.tryKeyword = target.value;
-      refreshTrySection();
       return;
     }
     if (target.dataset.flowQ) {
@@ -5128,27 +5097,6 @@ dialog.yd-modal .yd-title > h2{margin:0;font-size:var(--ynfw-font-size-title-mod
         return passKw && passKind;
       }) };
     },
-    tryQuery: function () {
-      var scene = state.tryScene || 'all';
-      var chips = [];
-      if (String(state.tryKeyword || '').trim()) chips.push({ field: 'kw', label: '搜索', value: state.tryKeyword });
-      if (scene !== 'all') chips.push({ field: 'scene', label: '所属场景', value: scene });
-      return {
-        keyword: state.tryKeyword || '',
-        sceneValue: scene,
-        sceneOptions: [{ value: 'all', label: '全部' }].concat(FLOW_SCENES.map(function (sc) { return { value: sc, label: sc }; })),
-        chips: chips
-      };
-    },
-    setTryKeyword: function (value) {
-      state.tryKeyword = String(value || '');
-      refreshTrySection();
-    },
-    removeTryChip: function (field) {
-      if (field === 'kw') state.tryKeyword = '';
-      else if (field === 'scene') state.tryScene = 'all';
-      refreshTrySection();
-    },
     tryExamples: function () {
       var chipScenes = ['人事调配', '离职交接', '合同履约'];
       var items = [];
@@ -5178,22 +5126,7 @@ dialog.yd-modal .yd-title > h2{margin:0;font-size:var(--ynfw-font-size-title-mod
           });
         });
       });
-      var kw = String(state.tryKeyword || '').trim();
-      var scene = state.tryScene || 'all';
-      var filtered = items.filter(function (item) {
-        var passKw = !kw || (item.title + ' ' + item.desc + ' ' + item.prompt).indexOf(kw) >= 0;
-        var passScene = scene === 'all' || item.scene === scene;
-        return passKw && passScene;
-      });
-      return { items: filtered, scenes: FLOW_SCENES, kw: state.tryKeyword || '', scene: scene, view: state.tryView || 'card' };
-    },
-    setTryView: function (view) {
-      state.tryView = view === 'table' ? 'table' : 'card';
-      refreshTrySection();
-    },
-    setTryScene: function (scene) {
-      state.tryScene = scene && scene !== 'all' ? scene : 'all';
-      refreshTrySection();
+      return { items: items, scenes: FLOW_SCENES };
     },
     fillWelcomePrompt: function (text) {
       var box = root.querySelector('[data-region=welcome-input]');
