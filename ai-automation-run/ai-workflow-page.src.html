@@ -185,7 +185,7 @@
 .aw-welcome{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;padding:0;background:#fbfbfc;container-type:inline-size;
 --yw-text-primary:#0f172a;--yw-text-secondary:#475569;--yw-text-tertiary:#64748b;--yw-text-disabled:#94a3b8;--yw-border-subtle:#e8eaed;--yw-border-default:#e2e8f0;--yw-border-strong:#cbd5e1;--yw-border-focus:#1d4ed8;--yw-bg-hover:#f1f5f9;--yw-brand:#e60012;--yw-brand-hover:#c40010}
 .aw-welcome[hidden]{display:none}
-.aw-welcome-tabs{display:flex;flex:1 1 auto;flex-direction:column;min-height:100%}
+.aw-welcome-tabs{--wui-tabs-color-text-trapezoid:#6b7280;--wui-tabs-color-text-trapezoid-selected:#111827;display:flex;flex:1 1 auto;flex-direction:column;min-height:100%}
 .aw-welcome-tabs .wui-tabs-bar{position:sticky;top:0;z-index:6;flex:0 0 auto;background:#eff6ff;border:0;padding-top:6px}
 .aw-welcome-tabs .wui-tabs-nav-container{box-sizing:border-box;position:relative;background:#eff6ff;font-size:var(--wui-text-base,14px);line-height:var(--wui-tabs-line-height-trapezoid,22px);outline:none;overflow:hidden;white-space:nowrap}
 .aw-welcome-tabs .wui-tabs-nav-wrap{overflow:hidden;padding-left:10px}
@@ -306,7 +306,6 @@
 .aw-row-status .bip-state-tag[data-tone=danger]{color:var(--yd-danger);border-color:var(--yd-danger);background:var(--yd-surface)}
 /*ROW-PROGRESS-REMOVED*/
 .aw-empty{padding:24px;text-align:center;font-size:var(--wui-text-sm,13px);color:var(--yw-text-tertiary)}
-.aw-list-foot{margin-top:12px;font-size:var(--wui-text-xs,12px);color:var(--yw-text-disabled);text-align:center}
 /*LIST-INTERACTIONS-APPLIED*/
 .aw-row-check{width:16px;height:16px;margin:0;cursor:pointer;accent-color:var(--yw-brand)}
 .aw-row[data-selected=true]{box-shadow:inset 3px 0 0 var(--yw-brand)}
@@ -478,7 +477,58 @@
 .aw-cp-composer[data-ready=true] .aw-cp-send{background:var(--yd-control-primary,#e1251b)}
 .aw-cp-composer[data-ready=false] .aw-cp-send{display:none}
 .aw-cp-disclaimer{margin:8px 0 0;font-size:var(--wui-text-xs,12px);line-height:1.45;text-align:center;color:var(--aw-cp-sec);text-wrap:balance}
-.aw-side .aw-config,.aw-side .aw-test{background:var(--yd-surface,#fff)}
+.aw-side .aw-config,.aw-side .aw-test{background:transparent}
+/*COPILOT-YONCLAW-WEB-ALIGNED*/
+.aw-cp-head{min-height:60px;padding:12px 8px 10px;background:transparent;border:0;box-shadow:none}
+.aw-cp-title{margin:0 0 0 4px;font-size:15px;font-weight:600;letter-spacing:-.2px;line-height:1.25;color:#0f172a}
+.aw-cp-head-actions{gap:0}
+.aw-cp-icon{width:38px;height:38px;border-radius:4px;color:#64748b}
+.aw-cp-icon svg,.aw-cp-tool svg{width:24px!important;height:24px!important;display:block;flex-shrink:0;transform:none;stroke-width:1.6}
+.aw-cp-icon[data-act=cp-pin][aria-pressed=true]{color:#334155}
+.aw-cp-icon[data-act=cp-pin][aria-pressed=true] svg{fill:currentColor;stroke-width:1.4}
+.aw-cp-icon--tight{margin-left:-6px}
+.aw-side .aw-tabs{display:none}
+.aw-side .aw-chat{padding:14px 16px;gap:24px;background:transparent}
+.aw-side .aw-msg--ai+.aw-msg--ai{margin-top:8px}
+.aw-side .aw-msg--me .aw-bubble{max-width:100%;padding:10px 32px 10px 14px;border-radius:8px;background:#f1f5f9;color:#0f172a;font-size:15px;line-height:1.55}
+.aw-cp-edit{top:calc(10px + (15px * 1.55 - 16px) / 2);right:8px;width:16px;height:16px}
+.aw-cp-avatar{width:20px;height:20px;border-radius:4px;border:1px solid rgba(252,44,74,.12);background:#fff}
+.aw-cp-agent-head strong{font-size:14px;font-weight:600;color:#0f172a}
+.aw-cp-think-toggle{padding:6px 10px;border-radius:8px;background:transparent;color:#334155;font-size:13px;font-weight:500;line-height:1.35}
+.aw-cp-think-toggle:hover{color:#334155;background-image:linear-gradient(var(--aw-cp-hover),var(--aw-cp-hover))}
+.aw-cp-chev svg{width:12px;height:12px}
+.aw-cp-think-body{margin-top:8px}
+.aw-cp-think-rail{position:relative;margin-left:12px;padding-left:16px;box-sizing:border-box}
+.aw-cp-think-rail::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:#e2e8f0;pointer-events:none}
+.aw-cp-think-narrative{margin:0 0 10px;padding:0;font-size:13px;line-height:1.6;color:#0f172a;white-space:pre-wrap;word-break:break-word}
+.aw-cp-think-group{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%}
+.aw-cp-think-group-toggle{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:0;border-radius:8px;background:transparent;color:#334155;font-size:13px;font-weight:500;line-height:1.35;cursor:default}
+.aw-cp-think-group-rail{position:relative;width:100%;margin-left:10px;padding:2px 0 2px 18px;box-sizing:border-box}
+.aw-cp-think-group-rail::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:1px;background:#e2e8f0;pointer-events:none}
+.aw-cp-step{position:relative;width:100%;padding:4px 0;display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:8px;align-items:flex-start}
+.aw-cp-step-ico{position:relative;z-index:1;width:14px;height:14px;margin-top:2px;margin-left:-19px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#f8fafc}
+.aw-cp-step-ico svg{width:14px;height:14px;display:block}
+.aw-cp-step-text{min-width:0;font-size:13px;font-weight:400;line-height:1.55;color:#0f172a;word-break:break-word}
+.aw-cp-step-chev{flex:none;margin-top:3px;color:#cbd5e1;transform:rotate(-90deg)}
+.aw-cp-step-chev svg{width:12px;height:12px;display:block}
+.aw-cp-text{font-size:15px;line-height:1.6;color:#0f172a}
+.aw-cp-text p{margin:0 0 10px}
+.aw-side .aw-card{margin-top:8px;border:1px solid var(--aw-cp-stroke);border-radius:12px;background:#fff}
+.aw-side .aw-card-h{padding:12px 16px 10px;border-bottom:1px solid var(--aw-cp-stroke-soft);font-size:15px;font-weight:700;color:#0f172a}
+.aw-side .aw-card-b{padding:0 16px 12px;font-size:13px;line-height:1.6;color:#334155}
+.aw-side .aw-card-f{gap:8px;padding:8px 16px 12px;border-top:1px solid var(--aw-cp-stroke-soft);background:transparent}
+.aw-side .aw-card .bip-button.aw-mini{height:32px;padding:0 12px;border-radius:8px;border-color:var(--aw-cp-stroke);color:#334155;font-size:12px;line-height:30px}
+.aw-side .aw-sugg{gap:8px;padding:4px 16px 0;border-top:0;background:transparent}
+.aw-side .aw-sugg button{height:auto;padding:8px 12px;border:0;border-radius:8px;background:rgba(148,163,184,.08);color:#334155;font-size:12px;font-weight:500;line-height:1.45}
+.aw-cp-dock{flex:none;padding:10px 16px max(8px,env(safe-area-inset-bottom,8px));background:transparent;border:0;box-shadow:none}
+.aw-cp-composer{min-height:48px;padding:8px!important;box-sizing:border-box;border-radius:12px}
+.aw-cp-composer .aw-cp-icon,.aw-cp-tool{width:32px;height:32px}
+.aw-cp-composer .aw-cp-icon svg{width:24px!important;height:24px!important}
+.aw-cp-field{height:22px;min-height:22px;max-height:22px;padding:0;margin:0;font-size:14.5px;line-height:1.5}
+.aw-cp-send{width:32px;height:32px;margin:0}
+.aw-cp-send svg{width:14px;height:14px}
+.aw-cp-composer[data-ready=true] .aw-cp-send{background:#fc2c4a}
+.aw-cp-disclaimer{margin:8px 8px 0;font-size:11px;line-height:1.45;color:#64748b;text-wrap:initial}
 </style>
 <script>
 (function () {
@@ -1415,7 +1465,7 @@
     var title, columns, rows;
     if (state.mode === 'executions') {
       var run = currentRun();
-      title = '运行日志 · ' + (run ? run.no + ' · ' + run.status + ' · ' + run.duration : '无运行');
+      title = '运行记录 · ' + (run ? run.no + ' · ' + run.status + ' · ' + run.duration : '无运行');
       columns = ['样例 / 输入', '角色', '输入输出', '断言', '耗时', '审计'];
       rows = run ? run.logs.map(function (log) {
         var node = nodeByName(log.name);
@@ -1540,6 +1590,13 @@
     return '<button type="button" class="bip-button' + (cls || '') + '" data-act="' + act + '">' + label + '</button>';
   }
 
+  function bulkToggleAction(keys) {
+    var pause = keys.some(function (key) { return !FLOWS[key].paused; });
+    return pause
+      ? { act: 'welcome-bulk-pause', label: '停用' }
+      : { act: 'welcome-bulk-resume', label: '启用' };
+  }
+
   function bulkBarHtml() {
     var keys = selectedKeys();
     if (!keys.length) return '';
@@ -1549,15 +1606,10 @@
         '<div class="aw-bulk-actions">' + bulkBtn('welcome-bulk-delete-confirm', '确认删除 ' + n + ' 条', ' bip-danger') +
         bulkBtn('welcome-bulk-cancel', '取消') + '</div></div>';
     }
-    var canPause = keys.filter(function (key) { return FLOWS[key].status !== '草稿' && !FLOWS[key].paused; }).length;
-    var canResume = keys.filter(function (key) { return !!FLOWS[key].paused; }).length;
-    var allSelected = flowList().every(function (f) { return keys.indexOf(f.key) >= 0; });
+    var toggle = bulkToggleAction(keys);
     return '<div class="aw-bulk"><span>已选 <b>' + n + '</b> 项</span><div class="aw-bulk-actions">' +
-      (allSelected ? '' : bulkBtn('welcome-select-all', '全选当前列表')) +
-      (canResume ? bulkBtn('welcome-bulk-resume', '恢复触发') : '') +
-      (canPause ? bulkBtn('welcome-bulk-pause', '停用') : '') +
-      bulkBtn('welcome-bulk-delete', '删除', ' bip-danger') +
-      bulkBtn('welcome-bulk-clear', '取消选择') + '</div></div>';
+      bulkBtn(toggle.act, toggle.label) +
+      bulkBtn('welcome-bulk-delete', '删除', ' bip-danger') + '</div></div>';
   }
 
   function bulkToggle(mode) {
@@ -1575,7 +1627,7 @@
     });
     state.welcomeBulkConfirm = false;
     refreshWelcome();
-    var msg = mode === 'pause' ? '已停用 ' + changed + ' 条自动化' : '已恢复触发 ' + changed + ' 条自动化';
+    var msg = mode === 'pause' ? '已停用 ' + changed + ' 条自动化' : '已启用 ' + changed + ' 条自动化';
     if (skipped) msg += '，' + skipped + ' 条草稿未发布，已跳过';
     toast(msg);
   }
@@ -1638,8 +1690,6 @@
     var host = root.querySelector('[data-region=welcome-todo]');
     if (host) host.innerHTML = todoHtml();
   }
-
-  var NEXT_RUN = { 'flow-4': '01/01 10:00', 'flow-6': '12/21 09:00' };
 
   function rowStatusText(f) { return f.paused ? '已停用' : f.status; }
 
@@ -1715,7 +1765,6 @@
       var meta = f.online
         ? ['负责人 ' + (f.owner || '—'), '线上 ' + f.online, '累计 ' + (f.runCount || 0) + ' 次', '成功率 ' + (f.okRate || '—')]
         : ['负责人 ' + (f.owner || '—'), '未发布'];
-      var nextRun = f.paused ? '已暂停触发' : (NEXT_RUN[f.key] || '事件触发');
       var actions = '';
       if (f.paused) {
         actions = rowActionBtn('welcome-toggle', f.key, '恢复触发');
@@ -1724,14 +1773,14 @@
           rowActionBtn('welcome-open', f.key, '流程预览', { open: 'canvas' });
       } else if (running) {
         actions = rowActionBtn('welcome-stop', f.key, '停止', { danger: true }) +
-          rowActionBtn('welcome-open', f.key, '运行日志', { open: 'logs' });
+          rowActionBtn('welcome-open', f.key, '运行记录', { open: 'logs' });
       } else if (f.status === '草稿') {
         actions = rowActionBtn('welcome-open', f.key, '继续完善', { open: 'ai' }) +
           rowActionBtn('welcome-open', f.key, '流程预览', { open: 'canvas' });
       } else {
         actions = rowActionBtn('welcome-open', f.key, 'AI 设计', { open: 'ai' }) +
           rowActionBtn('welcome-open', f.key, '流程预览', { open: 'canvas' }) +
-          rowActionBtn('welcome-open', f.key, '运行日志', { open: 'logs' });
+          rowActionBtn('welcome-open', f.key, '运行记录', { open: 'logs' });
       }
       actions += '<button type="button" class="bip-row-more-trigger aw-more-btn" data-act="welcome-more" data-key="' + key + '" aria-label="更多操作" aria-expanded="' + (s.menuKey === f.key) + '">更多<span class="bip-glyph" aria-hidden="true">&#xe609;</span></button>';
       var selected = !!(state.welcomeSel || {})[f.key];
@@ -1745,7 +1794,7 @@
         '<div class="aw-row-main"><div class="aw-row-name">' + esc(f.name) + '</div>' +
           '<div class="aw-row-desc">' + esc(f.desc || '') + '</div>' +
           '<div class="aw-row-meta">' + esc(meta.join(' · ')) + '</div></div>' +
-        '<div class="aw-row-cell"><span>触发</span>' + esc(f.trigger) + '<em>' + esc(nextRun) + '</em></div>' +
+        '<div class="aw-row-cell"><span>触发</span>' + esc(f.trigger) + '</div>' +
         '<div class="aw-row-status"><span class="bip-state-tag" data-tone="' + stateTone(rowStatusText(f)) + '">' + esc(rowStatusText(f)) + '</span>' + switchHtml + '</div>' +
         '<div class="aw-row-cell"><span>最近运行</span>' + esc(running ? '正在运行' : (f.lastRun || '—')) + '</div>' +
         '<div class="aw-row-actions">' + actions + '</div>' +
@@ -1799,7 +1848,7 @@
         prompt: '每月 1 日 10:00 汇总上月迟到与缺卡记录，按员工和月份生成月报并覆盖写入，再发给各部门负责人；重跑时覆盖原月报，不要新增第二条。' },
       { text: '失败自动重试，超时告警并留痕',
         example: '接口超时重试 3 次后告警',
-        prompt: '库存变动后读取安全库存，接口超时自动重试 3 次；仍失败时把失败步骤和原因写入运行日志，并通知流程负责人。' }
+        prompt: '库存变动后读取安全库存，接口超时自动重试 3 次；仍失败时把失败步骤和原因写入运行记录，并通知流程负责人。' }
     ] },
     { key: 'confirm', tone: 'warning', title: '需你确认', hint: '点示例回填到输入框', items: [
       { text: '会写入生产数据的写操作',
@@ -2212,7 +2261,6 @@
         '<div data-region="welcome-bulk-host">' + bulkBarHtml() + '</div>' +
         '<div class="aw-rows" data-region="welcome-rows">' + welcomeRowsHtml() + '</div>' +
         '<div class="aw-row-menu-host" data-region="welcome-row-menu"></div>' +
-        '<div class="aw-list-foot">列表只展示结果与状态；新增、修改、排查都通过右侧对话完成</div>' +
       '</div>' +
       '</section>' +
       '<section class="aw-tabpanel" id="aw-panel-runs" role="tabpanel" aria-labelledby="aw-tab-runs" data-panel="runs" hidden>' +
@@ -3004,7 +3052,6 @@
     if (act === 'welcome-bulk-delete') { state.welcomeBulkConfirm = true; updateWelcomeList(); return; }
     if (act === 'welcome-bulk-cancel') { state.welcomeBulkConfirm = false; updateWelcomeList(); return; }
     if (act === 'welcome-bulk-delete-confirm') { bulkDelete(); return; }
-    if (act === 'welcome-bulk-clear') { state.welcomeSel = {}; state.welcomeBulkConfirm = false; updateWelcomeList(); return; }
     if (act === 'welcome-new' || act === 'welcome-back') {
       state.flowMenuOpen = false;
       state.publishOpen = false;

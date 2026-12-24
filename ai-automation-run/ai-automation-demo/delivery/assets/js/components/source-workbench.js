@@ -1214,7 +1214,7 @@
       title: '通知公告',
       kind: 'list',
       items: [
-        { title: 'YonWork 副驾已接入 AI 工作流', meta: '今天 09:00' },
+        { title: 'YonWork 副驾已接入 AI 自动化', meta: '今天 09:00' },
         { title: '智能工作台使用说明已更新', meta: '12-18' },
         { title: '系统将于本周日 02:00 维护', meta: '12-15' },
       ],
@@ -1223,7 +1223,7 @@
       title: '帮助中心',
       kind: 'list',
       items: [
-        { title: 'AI 工作流使用指引' },
+        { title: 'AI 自动化使用指引' },
         { title: '智能工作台常见问题' },
         { title: 'YonWork 副驾快捷操作' },
       ],
@@ -1235,7 +1235,7 @@
         { title: '采购申请单' },
         { title: '审批记录' },
         { title: '合同附件' },
-        { title: '运行日志' },
+        { title: '运行记录' },
       ],
     },
   };
