@@ -172,7 +172,7 @@
       fields.push(Field('状态', sel(m.statusValue, m.statusOptions, function (v) { bridge.setStatus(valueOf(v)); })));
       fields.push(Field('排序', sel(m.sortValue, m.sorts, function (v) { bridge.setSort(valueOf(v)); })));
       fields.push(Field('负责人', sel(m.ownerValue, m.ownerOptions, function (v) { bridge.setFlowOwner(valueOf(v)); })));
-      fields.push(Field('所属场景', sel(m.sceneValue, m.sceneOptions, function (v) { bridge.setFlowScene(valueOf(v)); })));
+      fields.push(Field('分类', sel(m.sceneValue, m.sceneOptions, function (v) { bridge.setFlowScene(valueOf(v)); })));
       searchAct = function () { bridge.act('flow-query'); };
       resetAct = function () { bridge.act('flow-reset'); };
       saveAct = function () { bridge.act('flow-scheme-add'); };
@@ -256,6 +256,196 @@
           }, e(TN.Icon, { type: 'uf-arrow-down' })))));
   }
 
+  function FlowSideMenuView(props) {
+    var e = window.React.createElement;
+    var TN = window.TinperNext;
+    var bridge = window.AWTinperBridge;
+    var m = bridge.flowSideMenu();
+    var kwPair = window.React.useState('');
+    var kw = kwPair[0], setKw = kwPair[1];
+    var colPair = window.React.useState(false);
+    var collapsed = colPair[0], setCollapsed = colPair[1];
+    var actPair = window.React.useState('all');
+    var activeKey = actPair[0], setActiveKey = actPair[1];
+    var sortPair = window.React.useState('default');
+    var sortBy = sortPair[0], setSortBy = sortPair[1];
+    var openPair = window.React.useState(false);
+    var modalOpen = openPair[0], setModalOpen = openPair[1];
+    var namePair = window.React.useState(['']);
+    var names = namePair[0], setNames = namePair[1];
+    var errPair = window.React.useState('');
+    var formErr = errPair[0], setFormErr = errPair[1];
+    var editPair = window.React.useState(null);
+    var editingCat = editPair[0], setEditingCat = editPair[1];
+    var enPair = window.React.useState('');
+    var editName = enPair[0], setEditName = enPair[1];
+
+    var handle = e('button', {
+      type: 'button',
+      className: 'aw-flow-side-handle' + (collapsed ? ' is-open' : ''),
+      title: collapsed ? '展开左侧菜单' : '收起左侧菜单',
+      'aria-label': collapsed ? '展开左侧菜单' : '收起左侧菜单',
+      'aria-expanded': collapsed ? 'false' : 'true',
+      onClick: function () { setCollapsed(!collapsed); }
+    }, e('svg', { width: 10, height: 10, viewBox: '0 0 10 10', fill: 'none', 'aria-hidden': true },
+      e('path', { d: collapsed ? 'M4 2.2L6.8 5L4 7.8' : 'M6 2.2L3.2 5L6 7.8', stroke: '#4b5563', strokeWidth: 1.2, strokeLinecap: 'round', strokeLinejoin: 'round' })));
+
+    if (collapsed) return e('div', { className: 'aw-flow-side-wrap is-collapsed' }, handle);
+
+    var kwTrim = kw.trim();
+    var items = m.items.filter(function (it) { return !kwTrim || it.label.indexOf(kwTrim) >= 0; });
+    if (sortBy === 'name') {
+      items = items.slice().sort(function (x, y) {
+        if (x.key === 'all') return -1;
+        if (y.key === 'all') return 1;
+        return x.label.localeCompare(y.label, 'zh-Hans-CN');
+      });
+    }
+
+    var schemeMenu = e(TN.Menu, { onClick: function (info) {
+      if (info && info.key === 'clear') setKw('');
+      else bridge.setFlowSideCats([]);
+    } },
+      e(TN.Menu.Item, { key: 'default' }, '默认方案'),
+      e(TN.Menu.Item, { key: 'clear' }, '清空搜索'));
+    var filterMenu = e(TN.Menu, { onClick: function (info) {
+      if (info && info.key) setSortBy(info.key);
+    } },
+      e(TN.Menu.Item, { key: 'default', selected: sortBy === 'default' }, '默认顺序'),
+      e(TN.Menu.Item, { key: 'name', selected: sortBy === 'name' }, '按分类名称排序'));
+    function closeModal() { setModalOpen(false); setFormErr(''); }
+    function submitCat() {
+      var res = bridge.addFlowCategories(names);
+      if (res && res.ok) { setModalOpen(false); setFormErr(''); }
+      else setFormErr((res && res.msg) || '新增失败');
+    }
+    var moreMenu = e(TN.Menu, { onClick: function (info) {
+      if (!info) return;
+      if (info.key === 'add') { setNames(['']); setFormErr(''); setModalOpen(true); return; }
+      if (info.key === 'all') bridge.setFlowSideCats([]);
+      else if (info.key === 'selectAll') bridge.setFlowSideCats(m.allCats);
+      else if (info.key === 'clearKw') setKw('');
+    } },
+      e(TN.Menu.Item, { key: 'add' }, '新增'),
+      e(TN.Menu.Item, { key: 'all' }, '全部分类'),
+      e(TN.Menu.Item, { key: 'selectAll' }, '全选所有分类'),
+      e(TN.Menu.Item, { key: 'clearKw' }, '清空搜索'));
+
+    var list = items.length ? e('div', { className: 'aw-flow-side-list' }, items.map(function (item) {
+      var isActive = activeKey === item.key && !item.checked;
+      var cls = 'aw-flow-side-item' + (isActive ? ' is-active' : '') + (item.checked ? ' is-checked' : '');
+      var rowChildren = [
+        e('span', { key: 'chk', className: 'aw-flow-side-check', onClick: function (ev) { ev.stopPropagation(); } },
+          e(TN.Checkbox, {
+            checked: !!item.checked,
+            onChange: function (v) { bridge.toggleFlowSideCategory(item.key, checkedOf(v, !item.checked)); }
+          })),
+        e('div', { key: 'title', className: 'aw-flow-side-title', title: item.label }, item.label)
+      ];
+      if (item.key !== 'all') {
+        rowChildren.push(e('button', {
+          key: 'edit', type: 'button', className: 'aw-flow-side-edit-btn', title: '编辑分类', 'aria-label': '编辑分类 ' + item.label,
+          onClick: function (ev) { ev.stopPropagation(); setEditingCat(item.key); setEditName(item.label); setFormErr(''); }
+        }, e(TN.Icon, { type: 'uf-pencil-s' })));
+      }
+      return e('div', {
+        key: item.key,
+        className: cls,
+        onClick: function () { setActiveKey(item.key); }
+      }, rowChildren);
+    })) : e('div', { className: 'aw-flow-side-empty' }, '暂无匹配的分类');
+
+    var panelNode = e('div', { className: 'aw-flow-side-wrap' },
+      handle,
+      e('div', { className: 'aw-flow-side' },
+        e('div', { className: 'aw-flow-side-top' },
+          e(TN.Dropdown, { overlay: schemeMenu, trigger: ['click'] },
+            e('button', { type: 'button', className: 'aw-flow-side-scheme-btn' },
+              '默认方案', e('span', { className: 'bip-glyph', style: { fontSize: 10 }, 'aria-hidden': true }, ''))),
+          e(TN.Dropdown, { overlay: filterMenu, trigger: ['click'] },
+            e('button', { type: 'button', className: 'aw-flow-side-filter-btn', title: '分类排序', 'aria-label': '分类排序' },
+              e('span', { className: 'bip-glyph', 'aria-hidden': true }, '')))),
+        e('div', { className: 'aw-flow-side-search' },
+          e('input', { type: 'text', value: kw, placeholder: '请输入分类名称', 'aria-label': '搜索分类', onChange: function (ev) { setKw(ev.target.value); } }),
+          e('span', { className: 'bip-glyph', 'aria-hidden': true }, '')),
+        e('div', { className: 'aw-flow-side-ops' },
+          e('div', { className: 'aw-flow-side-ops-r' },
+            e('button', { type: 'button', className: 'aw-flow-side-tool', title: '重置分类', 'aria-label': '重置分类筛选', onClick: function () { setKw(''); setSortBy('default'); bridge.setFlowSideCats([]); } },
+              e(TN.Icon, { type: 'uf-shuaxin' })),
+            e(TN.Dropdown, { overlay: moreMenu, trigger: ['click'] },
+              e('button', { type: 'button', className: 'aw-flow-side-tool', title: '更多', 'aria-label': '更多菜单操作' },
+                e('span', { className: 'bip-glyph', 'aria-hidden': true }, ''))))),
+        list));
+
+    function updateRow(idx, val) {
+      setNames(function (prev) { return prev.map(function (x, i) { return i === idx ? val : x; }); });
+      if (formErr) setFormErr('');
+    }
+    function removeRow(idx) {
+      setNames(function (prev) { return prev.filter(function (_, i) { return i !== idx; }); });
+      if (formErr) setFormErr('');
+    }
+    function addRow() { setNames(function (prev) { return prev.concat(['']); }); }
+
+    var rowNodes = names.map(function (val, idx) {
+      var children = [
+        idx === 0
+          ? e('label', { key: 'lbl', className: 'aw-add-cat-label', htmlFor: 'aw-new-cat-input-' + idx }, '新增分类')
+          : e('span', { key: 'sp', className: 'aw-add-cat-label', 'aria-hidden': true }),
+        e(TN.Input, {
+          key: 'inp', id: 'aw-new-cat-input-' + idx, fieldid: 'new-category-input-' + idx, value: val,
+          placeholder: '请输入分类名称', style: { flex: 1, minWidth: 0 }, autoFocus: idx === 0,
+          onChange: function (v) { updateRow(idx, valueOf(v)); },
+          onKeyDown: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); submitCat(); } }
+        })
+      ];
+      if (idx === 0) children.push(e('span', { key: 'slot', className: 'aw-add-cat-del-space', 'aria-hidden': true }));
+      if (idx > 0) {
+        children.push(e('button', {
+          key: 'del', type: 'button', className: 'aw-add-cat-del', title: '删除该行', 'aria-label': '删除第' + (idx + 1) + '行分类',
+          onClick: function () { removeRow(idx); }
+        }, e(TN.Icon, { type: 'uf-close' })));
+      }
+      return e('div', { key: 'row-' + idx, className: 'aw-add-cat-row' }, children);
+    });
+    var modalNode = modalOpen ? e(TN.Modal, {
+      key: 'add-cat-modal', visible: true, show: true, centered: true, width: 480,
+      title: '新增分类', okText: '确定', cancelText: '取消',
+      className: 'aw-add-cat-modal', fieldid: 'add-category-modal',
+      getContainer: function () { return document.querySelector('#awRoot') || document.body; },
+      onOk: submitCat, onCancel: closeModal, onClose: closeModal, onHide: closeModal
+    },
+      rowNodes,
+      formErr ? e('div', { key: 'err', className: 'aw-add-cat-err' }, formErr) : null,
+      e('div', { key: 'more', className: 'aw-add-cat-more-wrap' },
+        e(TN.Button, { type: 'link', className: 'aw-add-cat-more-btn', fieldid: 'add-more-category-row', onClick: addRow }, '添加更多'))
+    ) : null;
+    function closeEditModal() { setEditingCat(null); setFormErr(''); }
+    function submitEditModal() {
+      var res = bridge.renameFlowCategory(editingCat, editName);
+      if (res && res.ok) { setEditingCat(null); setFormErr(''); }
+      else setFormErr((res && res.msg) || '修改失败');
+    }
+    var editModalNode = editingCat !== null ? e(TN.Modal, {
+      key: 'edit-cat-modal', visible: true, show: true, centered: true, width: 400,
+      title: '编辑分类', okText: '确定', cancelText: '取消',
+      className: 'aw-add-cat-modal aw-edit-cat-modal', fieldid: 'edit-category-modal',
+      getContainer: function () { return document.querySelector('#awRoot') || document.body; },
+      onOk: submitEditModal, onCancel: closeEditModal, onClose: closeEditModal, onHide: closeEditModal
+    },
+      e('div', { className: 'aw-add-cat-row' },
+        e('label', { className: 'aw-add-cat-label', htmlFor: 'aw-edit-cat-input' }, '分类名称'),
+        e(TN.Input, {
+          id: 'aw-edit-cat-input', fieldid: 'edit-category-input', value: editName, placeholder: '请输入分类名称',
+          style: { flex: 1, minWidth: 0 }, autoFocus: true,
+          onChange: function (v) { setEditName(valueOf(v)); if (formErr) setFormErr(''); },
+          onKeyDown: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); submitEditModal(); } }
+        })),
+      formErr ? e('div', { className: 'aw-add-cat-err' }, formErr) : null
+    ) : null;
+    return e(window.React.Fragment, null, panelNode, modalNode, editModalNode);
+  }
+
   function FlowQueryView() {
     return window.React.createElement(TqQueryBar, { kind: 'flow' });
   }
@@ -287,6 +477,55 @@
     return visible;
   }
 
+  function FlowInfoEditForm(props) {
+    var e = window.React.createElement;
+    var TN = window.TinperNext;
+    var bridge = window.AWTinperBridge;
+    var m = props.m;
+    var np = window.React.useState(m.name);
+    var name = np[0], setName = np[1];
+    var sp = window.React.useState(m.scene);
+    var scene = sp[0], setScene = sp[1];
+    var ep = window.React.useState('');
+    var err = ep[0], setErr = ep[1];
+    function close() { bridge.closeFlowInfoEdit(); }
+    function submit() {
+      var res = bridge.saveFlowInfoEdit(m.flowKey, name, scene);
+      if (!res.ok) setErr(res.msg || '保存失败');
+    }
+    return e(TN.Modal, {
+      key: 'flow-info-edit-modal', visible: true, show: true, centered: true, width: 480,
+      title: '编辑自动化', okText: '确定', cancelText: '取消',
+      className: 'aw-add-cat-modal aw-edit-flow-modal', fieldid: 'flow-info-edit-modal',
+      getContainer: function () { return document.querySelector('#awRoot') || document.body; },
+      onOk: submit, onCancel: close, onClose: close, onHide: close
+    },
+      e('div', { key: 'r1', className: 'aw-add-cat-row' },
+        e('label', { className: 'aw-add-cat-label', htmlFor: 'aw-edit-flow-name' }, e('span', { className: 'aw-req-star', 'aria-hidden': true }, '*'), '自动化名称'),
+        e(TN.Input, {
+          id: 'aw-edit-flow-name', fieldid: 'edit-flow-name-input', value: name, placeholder: '请输入自动化名称',
+          style: err ? { flex: 1, minWidth: 0, borderColor: '#e60012' } : { flex: 1, minWidth: 0 }, autoFocus: true,
+          onChange: function (v) { setName(valueOf(v)); if (err) setErr(''); },
+          onKeyDown: function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); submit(); } }
+        })),
+      e('div', { key: 'r2', className: 'aw-add-cat-row' },
+        e('label', { className: 'aw-add-cat-label', htmlFor: 'aw-edit-flow-cat' }, '分类'),
+        e(TN.Select, {
+          value: scene, allowClear: false, style: { flex: 1, minWidth: 0 },
+          fieldid: 'edit-flow-category-select', placeholder: '请选择分类',
+          onChange: function (v) { setScene(valueOf(v, scene)); if (err) setErr(''); }
+        }, m.categories.map(function (c) {
+          return e(TN.Select.Option, { key: c.value, value: c.value }, c.label);
+        }))),
+      err ? e('div', { key: 'err', className: 'aw-add-cat-err' }, err) : null);
+  }
+
+  function FlowInfoEditModalView(props) {
+    var m = window.AWTinperBridge.flowInfoEditModal();
+    if (!m.open) return null;
+    return window.React.createElement(FlowInfoEditForm, { m: m });
+  }
+
   function FlowTableView(props) {
     var e = window.React.createElement;
     var bridge = window.AWTinperBridge;
@@ -298,12 +537,13 @@
       } }),
       e(col, { key: 'desc', dataIndex: 'desc', title: '描述', width: 360, render: function (v) { return e('span', { className: 'aw-tn-desc' }, v); } }),
       e(col, { key: 'trigger', dataIndex: 'trigger', title: '触发方式', width: 190 }),
-      e(col, { key: 'scene', dataIndex: 'scene', title: '所属场景', width: 128 }),
-      e(col, { key: 'status', dataIndex: 'statusText', title: '状态', width: 116, render: function (v, row) { return statusTag(v, row.statusTone); } }),
+      e(col, { key: 'scene', dataIndex: 'scene', title: '分类', width: 128 }),
+      e(col, { key: 'flowStatus', dataIndex: 'flowStatus', title: '流程状态', width: 104, render: function (v, row) { return statusTag(v, row.flowStatusTone); } }),
+      e(col, { key: 'switchStatus', dataIndex: 'switchText', title: '启停状态', width: 96, render: function (v, row) { return v === '—' ? e('span', { className: 'aw-tn-muted' }, '—') : statusTag(v, row.switchTone); } }),
       e(col, { key: 'perm', dataIndex: 'permText', title: '权限', width: 108 }),
       e(col, { key: 'recent', dataIndex: 'recent', title: '最近运行', width: 144 }),
       e(col, { key: 'owner', dataIndex: 'owner', title: '负责人', width: 108 }),
-      e(col, { key: 'actions', title: '操作', width: 204, fixed: 'right', align: 'left', render: function (_, row) {
+      e(col, { key: 'actions', title: '操作', width: 236, fixed: 'right', align: 'left', render: function (_, row) {
         return e('div', { className: 'aw-tn-row-actions', onClick: function (ev) { if (ev && ev.stopPropagation) ev.stopPropagation(); } }, flowActions(row, bridge));
       } })
     ];
@@ -320,7 +560,7 @@
           columnWidth: 36,
           fixed: 'left'
         },
-        scroll: { x: 1594 },
+        scroll: { x: 1710 },
         locale: { emptyText: e(window.TinperNext.Empty, { description: '暂无数据' }) }
       }, cols),
       m.total ? e('footer', {
@@ -592,7 +832,7 @@
       var bridge = window.AWTinperBridge;
       var e = window.React.createElement;
       var host = scope && scope.querySelectorAll ? scope : document;
-      var slots = host.querySelectorAll('[data-region=tinper-status-select],[data-region=tinper-sort-select],[data-region=tinper-run-select],[data-region=tinper-flow-select],[data-region=tinper-bulk],[data-region=tn-btn],[data-region=tn-tag],[data-region=tinper-flow-query],[data-region=run-tq-query],[data-region=tinper-flow-table],[data-region=tinper-run-query],[data-region=tinper-run-table],[data-region=tinper-todo-cards],[data-region=tinper-try-section],[data-region=tinper-todo-query],[data-region=tinper-empty]');
+      var slots = host.querySelectorAll('[data-region=tinper-status-select],[data-region=tinper-sort-select],[data-region=tinper-run-select],[data-region=tinper-flow-select],[data-region=tinper-bulk],[data-region=tn-btn],[data-region=tn-tag],[data-region=tinper-flow-query],[data-region=run-tq-query],[data-region=tinper-flow-table],[data-region=tinper-run-query],[data-region=tinper-run-table],[data-region=tinper-todo-cards],[data-region=tinper-try-section],[data-region=tinper-todo-query],[data-region=tinper-empty],[data-region=tinper-flow-side-menu],[data-region=tinper-flow-info-modal]');
       Array.prototype.forEach.call(slots, function (slot) {
         var region = slot.getAttribute('data-region');
         var el = null;
@@ -656,6 +896,10 @@
           el = e(TrySectionView, {});
         } else if (region === 'tinper-todo-query') {
           el = e(TqQueryBar, { kind: 'todo' });
+        } else if (region === 'tinper-flow-side-menu' && bridge && typeof bridge.flowSideMenu === 'function') {
+          el = e(FlowSideMenuView, {});
+        } else if (region === 'tinper-flow-info-modal') {
+          el = e(FlowInfoEditModalView, {});
         } else if (region === 'tinper-empty' && window.TinperNext.Empty) {
           var ep = { description: slot.getAttribute('data-empty-desc') || '暂无数据' };
           if (slot.getAttribute('data-empty-image')) ep.image = slot.getAttribute('data-empty-image');
